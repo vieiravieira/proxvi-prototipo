@@ -96,15 +96,16 @@ document.addEventListener('click',e=>{
     case 'inatFechar':ui.inat=null;break;
     case 'inatOk':{const x=ui.inat,s=get('skus',x.s);if(x.op==='todos'){s.ativo=false;log(`Inativou ${s.nome} em todos os PDVs`);ui.msg=`${s.nome} inativado em todos os PDVs.`;}else{(S.mix[x.l]=S.mix[x.l]||[]).push(s.id);log(`Inativou ${s.nome} só na ${nomeLoja(x.l)}`);ui.msg=`${s.nome} inativado só neste PDV.`;}ui.inat=null;break;}
     case 'pdvAdd':{const l=$('addPdvId').value,m=get('marcas',$('addPdvMarca').value);if(!l){ui.erro='Escolha o PDV.';break;}if(!m){ui.erro='Escolha a marca.';break;}if((m.lojas||[]).includes(l)){ui.erro=`${m.nome} já está neste PDV.`;break;}
-      m.lojas=(m.lojas||[]).concat(l);const ids=S.skus.filter(x=>x.marcaId===m.id).map(x=>x.id);S.mix[l]=(S.mix[l]||[]).filter(x=>!ids.includes(x));log(`Vinculou ${m.nome} ao PDV ${nomeLoja(l)}`);ui.addPdv=null;ui.pdvOpen=Object.assign(ui.pdvOpen||{},{[l]:true});ui.msg=`${nomeLoja(l)} adicionado com ${m.nome}.`;break;}
-    case 'pdvAddNovo':{const n=ui.nl||{},er=validaNl(n),m=get('marcas',$('addPdvMarca').value);if(er){ui.erro=er;break;}if(!m){ui.erro='Escolha a marca.';break;}const nid=uid(),l={id:nid,ativo:true};aplicaNl(l,n);S.lojas.push(l);m.lojas=(m.lojas||[]).concat(nid);log(`Cadastrou o PDV ${l.nome} com a marca ${m.nome}`);ui.addPdv=null;ui.pdvOpen=Object.assign(ui.pdvOpen||{},{[nid]:true});ui.msg=`“${l.nome}” cadastrado com ${m.nome}.`;break;}
+      m.lojas=(m.lojas||[]).concat(l);pdvVazio(l,m);log(`Vinculou ${m.nome} ao PDV ${nomeLoja(l)}`);ui.addPdv=null;ui.esc=l;ui.pdvOpen=Object.assign(ui.pdvOpen||{},{[l]:true});ui.msg=`${nomeLoja(l)} adicionado com ${m.nome}.`;break;}
+    case 'pdvAddNovo':{const n=ui.nl||{},er=validaNl(n),m=get('marcas',$('addPdvMarca').value);if(er){ui.erro=er;break;}if(!m){ui.erro='Escolha a marca.';break;}const nid=uid(),l={id:nid,ativo:true};aplicaNl(l,n);S.lojas.push(l);m.lojas=(m.lojas||[]).concat(nid);pdvVazio(nid,m);ui.esc=nid;log(`Cadastrou o PDV ${l.nome} com a marca ${m.nome}`);ui.addPdv=null;ui.pdvOpen=Object.assign(ui.pdvOpen||{},{[nid]:true});ui.msg=`“${l.nome}” cadastrado com ${m.nome}.`;break;}
     case 'dCard':ui.dCard=ui.dCard===b.dataset.k?null:b.dataset.k;break;
     case 'pdvSalvar':{const n=ui.nl||{},er=validaNl(n);if(er){ui.erro=er;break;}const nid=uid(),l={id:nid,ativo:true};aplicaNl(l,n);S.lojas.push(l);log(`Cadastrou o PDV ${l.nome}`);ui.novaMerc=false;ui.pdvOpen=Object.assign(ui.pdvOpen||{},{[nid]:true});ui.msg=`“${l.nome}” cadastrado. Agora vincule os clientes atendidos nele.`;break;}
     case 'pdvNovoCliTog':ui.pdvNovoCli=id||null;break;
+    case 'escTog':ui.esc=b.dataset.k||null;break;
     case 'secTog':{ui.secAberta=ui.secAberta||{};ui.secAberta[b.dataset.k]=!ui.secAberta[b.dataset.k];break;}
     case 'editDados':ui.editDados=!ui.editDados;break;
     case 'novaLojaTog':ui.novaLoja=!ui.novaLoja;if(b.dataset.m)ui.marcaCtx=b.dataset.m;ui.nl={raio:'150'};ui.nlSel=[];ui.nlQ='';ui.nlCat='';ui.nlTodos=false;break;
-    case 'itemNovo':{if(b.dataset.cli)ui.cliSel=b.dataset.cli;const cats=S.marcas.filter(m=>m.clienteId===ui.cliSel&&m.ativo);ui.it={cat:b.dataset.m||ui.marcaCtx||ui.nlCat||(cats[0]||{}).id||'__nova'};ui.itErro='';ui.itemModal=true;break;}
+    case 'itemNovo':{if(b.dataset.cli)ui.cliSel=b.dataset.cli;ui.itPdv=b.dataset.l||null;const cats=S.marcas.filter(m=>m.clienteId===ui.cliSel&&m.ativo);ui.it={cat:b.dataset.m||ui.marcaCtx||ui.nlCat||(cats[0]||{}).id||'__nova'};ui.itErro='';ui.itemModal=true;break;}
     case 'itFechar':ui.itemModal=false;break;
     case 'itemEditar':{if(b.dataset.cli)ui.cliSel=b.dataset.cli;const x=get('skus',id);ui.it={id:x.id,nome:x.nome,ean:x.ean,dun:x.dun,min:String(x.min),pallet:x.pallet?String(x.pallet):'',img:x.img,cat:x.marcaId,catTxt:x.cat||''};ui.itErro='';ui.itemModal=true;break;}
     case 'wzPdv':ui.wzPdv=ui.wzPdv===id?null:id;ui.lojaCfg=ui.wzPdv;break;
@@ -117,6 +118,7 @@ document.addEventListener('click',e=>{
       let cat=it.cat;if(!cat||cat==='__nova'){const n=String(it.novaCat||'').trim();if(!n){ui.itErro='Escolha ou crie a marca.';break;}cat=uid();S.marcas.push({id:cat,clienteId:ui.cliSel,nome:n,ativo:true,lojas:[]});}
       if(it.id){const x=get('skus',it.id);Object.assign(x,{marcaId:cat,cat:String(it.catTxt||'').trim()||null,ean,dun,pallet:it.pallet?+it.pallet:null,img:it.img||null,nome,min:+it.min||0});log(`Editou o item ${nome} (${nomeCM(cat)})`);ui.itemModal=false;ui.msg=`Item ${nome} atualizado.`;break;}
       const nid=uid();S.skus.push({id:nid,marcaId:cat,cat:String(it.catTxt||'').trim()||null,ean,dun,pallet:it.pallet?+it.pallet:null,img:it.img||null,nome,min:+it.min||0,ativo:true});
+      {const mk=get('marcas',cat);((mk&&mk.lojas)||[]).filter(l=>l!==ui.itPdv).forEach(l=>{const a=S.mix[l]=S.mix[l]||[];if(!a.includes(nid))a.push(nid);});}
       if(ui.novaLoja||ui.editLoja){ui.nlSel=(ui.nlSel||[]).concat(nid);((get('marcas',cat)||{}).lojas||[]).filter(l=>l!==ui.editLoja).forEach(l=>{(S.mix[l]=S.mix[l]||[]).push(nid);});}
       log(`Cadastrou o item ${nome} (${nomeCM(cat)})`);ui.itemModal=false;ui.msg=`Item ${nome} cadastrado.`;break;}
     case 'nlMarcar':{const ids=[...document.querySelectorAll('[data-a=nlItem]')].map(e=>e.dataset.id);ui.nlSel=b.dataset.v==='1'?[...new Set((ui.nlSel||[]).concat(ids))]:(ui.nlSel||[]).filter(x=>!ids.includes(x));break;}
@@ -217,10 +219,11 @@ document.addEventListener('change',e=>{
   else if(a==='lojaCfg'){ui.lojaCfg=t.value;}
   else if(a==='lojaQ'){ui.lojaQ=t.value;}
   else if(a==='mkQ'){ui.mkQ=t.value;}
+  else if(a==='pdvItemAdd'){const L=t.dataset.l;S.mix[L]=(S.mix[L]||[]).filter(x=>x!==t.dataset.id);log(`Incluiu ${get('skus',t.dataset.id).nome} na ${nomeLoja(L)}`);}
   else if(a==='pdvQ'){ui.pdvQ=t.value;}
   else if(a==='pdvSt'){ui.pdvSt=t.value;}
   else if(a==='inatOp'){ui.inat.op=t.value;}
-  else if(a==='pdvVincMarca'){const m=get('marcas',t.value),l=t.dataset.l;if(m){m.lojas=(m.lojas||[]).concat(l);const ids=S.skus.filter(x=>x.marcaId===m.id).map(x=>x.id);S.mix[l]=(S.mix[l]||[]).filter(x=>!ids.includes(x));log(`Vinculou ${m.nome} ao PDV ${nomeLoja(l)}`);}}
+  else if(a==='pdvVincMarca'){const m=get('marcas',t.value),l=t.dataset.l;if(m){m.lojas=(m.lojas||[]).concat(l);pdvVazio(l,m);ui.aj=l+'|'+m.clienteId;ui.esc=l+'|'+m.clienteId;ui.lojaCfg=l;log(`Vinculou ${m.nome} ao PDV ${nomeLoja(l)}`);}}
   else if(t.dataset.vn){const k=t.dataset.vn;ui.vn=ui.vn||{};ui.vn[k]=t.value;if(k==='prom'){ui.vn.loja='';ui.vn.marca='';}if(k==='loja')ui.vn.marca='';}
   else if(t.dataset.vnd!=null){ui.vn=ui.vn||{};const d=+t.dataset.vnd,ds=ui.vn.dias||[];ui.vn.dias=t.checked?[...new Set(ds.concat(d))]:ds.filter(x=>x!==d);}
   else if(a==='mkSt'){ui.mkSt=t.value;}

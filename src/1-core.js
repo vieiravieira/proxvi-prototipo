@@ -76,6 +76,7 @@ const cliDaMarca=id=>get('clientes',get('marcas',id)?.clienteId);
 const nomeMarca=id=>cliDaMarca(id)?.nome||'—';
 const nomeCat=id=>get('marcas',id)?.nome||'—';
 const nomeCM=id=>{const a=nomeMarca(id),b=nomeCat(id);return a===b?a:a+' · '+b;};
+function pdvVazio(l,m){const ids=S.skus.filter(x=>x.marcaId===m.id).map(x=>x.id);S.mix[l]=[...new Set((S.mix[l]||[]).concat(ids))];}
 function marcaDoCli(cid){let m=S.marcas.find(x=>x.clienteId===cid&&x.ativo)||S.marcas.find(x=>x.clienteId===cid);if(!m){const c=get('clientes',cid);m={id:uid(),clienteId:cid,nome:c?c.nome:'',ativo:true,lojas:[]};S.marcas.push(m);}return m;}
 const cliNomes=arr=>[...new Set(arr.map(nomeMarca))];
 const cliTags=arr=>cliNomes(arr).map(n=>`<span class="tag">${esc(n)}</span>`).join('');
