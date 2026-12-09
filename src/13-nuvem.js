@@ -1,0 +1,48 @@
+/* ---------- NUVEM (Supabase): login real, dados compartilhados, tempo real ---------- */
+const SB_URL='https://fjhalcxkmyzvrpyfkuog.supabase.co';
+const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZqaGFsY3hrbXl6dnJweWZrdW9nIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4MzIxNTUsImV4cCI6MjExMjQwODE1NX0.JNtepiMukMoX7KWbRbZpPd5b4YWbycuM9i1FyRW58qU';
+var NV={sb:null,ag:null,agNome:'',papel:null,snap:{},timer:null,status:'',ch:null,carregando:false,vazio:false};
+try{if(window.supabase&&window.supabase.createClient)NV.sb=window.supabase.createClient(SB_URL,SB_KEY);}catch(e){NV.sb=null;}
+function vazio(){return {clientes:[],marcas:[],skus:[],lojas:[],mix:{},minLoja:{},forms:[],promotores:[],usuarios:[],grupos:[],rotinas:[],visitas:[],audit:[]};}
+function nvLinhas(){const out=[];
+  Object.keys(S).forEach(k=>{const v=S[k];
+    if(Array.isArray(v)&&v.every(x=>x&&typeof x==='object')){v.forEach(x=>{if(!x.id)x.id=uid();out.push([k,String(x.id),x]);});}
+    else out.push(['obj',k,v]);});
+  return out;}
+function nvSalvar(){if(!NV.ag)return;clearTimeout(NV.timer);NV.timer=setTimeout(nvFlush,600);}
+async function nvFlush(){if(!NV.ag||!NV.sb)return;
+  const rows=[];nvLinhas().forEach(([t,id,d])=>{const j=JSON.stringify(d),k=t+'|'+id;if(NV.snap[k]!==j){rows.push({agencia_id:NV.ag,tipo:t,id,dados:d,atualizado_em:new Date().toISOString(),_k:k,_j:j});}});
+  if(!rows.length)return;nvStatus('Salvando…');
+  for(let i=0;i<rows.length;i+=400){const lote=rows.slice(i,i+400);
+    const {error}=await NV.sb.from('registros').upsert(lote.map(({_k,_j,...r})=>r));
+    if(error){nvStatus('Erro ao salvar — verifique a internet');return;}
+    lote.forEach(r=>{NV.snap[r._k]=r._j;});}
+  nvStatus('Salvo na nuvem ✓');}
+function nvStatus(t){NV.status=t;const el=document.getElementById('nvst');if(el)el.textContent=t;}
+async function nvCarregar(){
+  const rows=[];for(let de=0;;de+=1000){const {data,error}=await NV.sb.from('registros').select('tipo,id,dados').eq('agencia_id',NV.ag).range(de,de+999);if(error)throw error;rows.push(...data);if(data.length<1000)break;}
+  NV.snap={};const s=vazio();
+  rows.forEach(r=>{NV.snap[r.tipo+'|'+r.id]=JSON.stringify(r.dados);if(r.tipo==='obj')s[r.id]=r.dados;else (s[r.tipo]=s[r.tipo]||[]).push(r.dados);});
+  return [s,rows.length];}
+function nvAplicar(r){const k=r.tipo+'|'+r.id,j=JSON.stringify(r.dados);if(NV.snap[k]===j)return;NV.snap[k]=j;
+  if(r.tipo==='obj')S[r.id]=r.dados;else{const a=S[r.tipo]=S[r.tipo]||[];const i=a.findIndex(x=>String(x.id)===r.id);if(i>=0)a[i]=r.dados;else a.push(r.dados);}
+  if(!document.activeElement||!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName))render();}
+function nvTempoReal(){if(NV.ch)NV.sb.removeChannel(NV.ch);
+  NV.ch=NV.sb.channel('reg-'+NV.ag).on('postgres_changes',{event:'*',schema:'public',table:'registros',filter:'agencia_id=eq.'+NV.ag},p=>{if(p.new&&p.new.tipo)nvAplicar(p.new);}).subscribe();}
+async function nvEntrar(){
+  const {data:u}=await NV.sb.auth.getUser();if(!u||!u.user)return false;
+  const {data:m,error}=await NV.sb.from('membros').select('agencia_id,papel,nome,agencias(nome)').eq('user_id',u.user.id).maybeSingle();
+  if(error||!m){ui.erro='Seu usuário ainda não está ligado a uma agência (tabela membros).';await NV.sb.auth.signOut();return false;}
+  NV.ag=m.agencia_id;NV.papel=m.papel;NV.agNome=(m.agencias&&m.agencias.nome)||'Minha agência';NV.nome=m.nome||u.user.email;
+  NV.carregando=true;render();
+  try{const [s,n]=await nvCarregar();S=s;NV.vazio=n===0;}catch(e){NV.carregando=false;ui.erro='Não consegui carregar os dados da nuvem.';render();return false;}
+  NV.carregando=false;ui.perfil=NV.papel==='gestor'?'gestor':NV.papel;ui.tela='inicio';nvTempoReal();nvStatus('Conectado ✓');render();return true;}
+function nvTelaCarregando(){return `<div class="login"><div class="r" style="flex:1"><div class="card" style="max-width:420px;padding:28px;gap:12px;text-align:center"><div class="lvlogo" style="color:#10231C">PROX<span>VI</span></div><p>Carregando os dados da ${esc(NV.agNome||'agência')}…</p></div></div></div>`;}
+function nvTelaVazio(){return `<div class="login"><div class="r" style="flex:1"><div class="card" style="max-width:520px;padding:28px;gap:14px"><div class="lvlogo" style="color:#10231C">PROX<span>VI</span></div>
+  <h2 style="font-size:22px">Bem-vinda, ${esc(NV.nome||'')}!</h2><p>A <strong>${esc(NV.agNome)}</strong> ainda não tem nenhum dado. Como quer começar?</p>
+  <button class="btn" data-a="nvVazio">Começar do zero (cadastro real)</button>
+  <button class="btn ghost" data-a="nvExemplo">Carregar dados de exemplo para conhecer</button>
+  <p class="muted">Os dados de exemplo ficam salvos na nuvem como se fossem reais. Use só para testar.</p></div></div></div>`;}
+async function nvSair(){try{if(NV.sb)await NV.sb.auth.signOut();}catch(e){}location.reload();}
+
+if(NV.sb){NV.sb.auth.getSession().then(({data})=>{if(data&&data.session)nvEntrar();}).catch(()=>{});}

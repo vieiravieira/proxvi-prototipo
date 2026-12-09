@@ -67,7 +67,7 @@ function seed(){
 function novaVisita(promotorId,lojaId,marcas,data,hora,rotinaId){return {id:uid(),promotorId,lojaId,marcas:[...marcas],data,hora,rotinaId:rotinaId||null,status:'Planejada',checkin:null,skus:{},respostas:{},hist:[],refazer:[]};}
 
 let S; try{S=JSON.parse(localStorage.getItem(KEY));}catch(e){} if(!S||!S.visitas)S=seed();
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function save(){if(typeof NV!=='undefined'&&NV&&NV.ag){nvSalvar();return;}try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 const ui={perfil:null,tela:null,marcaSel:null,editProm:null,erro:'',msg:'',promLogin:null,marcaLogin:null,agTab:'avulsa',semana:null,fMarca:'',fProm:'',valId:null,valTab:'fila',execId:null,foto:null,relTab:'sku',eqPer:'sem',carMes:'atual',trocaId:null,carCli:[],carLoja:[],carSt:'ativos',carQ:'',carSel:null,catSel:null,lojaCfg:null,relCats:[],cliSel:null,cliTab:'dados',mixLoja:null,cliLogin:null,relMarcas:[],eq:{},eqProms:[],eqMarcas:[],valMarcas:[],valSts:[],valQ:'',dd:null,relSku:null,rel:{},formEd:null};
 const QUEM={admin:'Super Admin',gestor:'Gestor (Agência Exemplo)'};
 function log(acao){S.audit.unshift({t:new Date().toLocaleString('pt-BR'),quem:ui.perfil==='promotor'?(get('promotores',ui.promLogin)?.nome||'Promotor'):(QUEM[ui.perfil]||ui.perfil),acao});}
@@ -112,7 +112,7 @@ function syncLojas(){S.marcas.forEach(m=>{if(!m.lojas)m.lojas=[...((get('cliente
 function doRender(){
   if(typeof S!=='undefined'&&S&&S.marcas)syncLojas();
   const r=document.getElementById('root');
-  const tela=!ui.perfil?login():{admin,gestor,promotor,cliente}[ui.perfil]();
+  const tela=NV.carregando?nvTelaCarregando():NV.ag&&NV.vazio?nvTelaVazio():!ui.perfil?login():({admin,gestor,promotor,cliente}[ui.perfil]||login)();
   r.innerHTML=`<div class="app">${tela}${footer}</div>`+(ui.foto?`<div class="ov" data-a="fecharFoto"><img src="${ui.foto}" alt="Foto ampliada"></div>`:'');
 }
 function login(){
@@ -121,10 +121,10 @@ function login(){
   <p style="margin:0;color:#C5D0DC;font-size:17px;line-height:1.5">Agenda, execução no PDV, validação e relatórios por cliente — num só lugar.</p><ul style="list-style:none;padding:0;margin:8px 0 0;display:flex;flex-direction:column;gap:12px"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Check-in por GPS e fotos só pela câmera ao vivo: fim das visitas “de fachada”.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Validação por produto antes do cliente ver — a imagem da sua agência protegida.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Conformidade, no-show e ruptura em tempo real, por cliente e por promotor.</span></li></ul></div>
   <p style="margin:0;font-size:13px;color:#9FB0C2">App de exemplo · dados salvos só neste navegador · <button class="lnk" style="color:#9FB0C2" data-a="resetar">restaurar dados de exemplo</button></p></div>
   <div class="r"><div class="card" style="width:100%;max-width:420px;padding:28px;gap:16px">
-  <h2 style="font-size:20px">Entrar</h2>
-  <label class="f">E-mail<input type="email" placeholder="voce@agencia.com.br"></label>
-  <label class="f">Senha<input type="password" placeholder="••••••••"></label>
-  <p class="muted">Neste exemplo, entre direto por um dos perfis:</p>
+  <h2 style="font-size:20px">Entrar</h2>${ui.erro?`<div class="err">${esc(ui.erro)}</div>`:''}
+  ${NV.sb?`<form data-f="nvLogin" style="display:flex;flex-direction:column;gap:12px"><label class="f">E-mail<input type="email" name="email" required autocomplete="username" placeholder="voce@agencia.com.br" value="${esc(ui.lgEmail||'')}"></label>
+  <label class="f">Senha<input type="password" name="senha" required autocomplete="current-password" placeholder="••••••••"></label><button class="btn">Entrar</button></form>`:'<p class="muted">Sem conexão com o servidor agora.</p>'}
+  <p class="muted" style="border-top:1px solid #E6EBE8;padding-top:12px">Só quer conhecer? Veja a demonstração (não salva na nuvem):</p>
   <div class="demo">
    <button data-a="entrar" data-p="admin"><strong>Super Admin</strong><small>dona da plataforma</small></button>
    <button data-a="entrar" data-p="gestor"><strong>Gestor</strong><small>Agência Exemplo</small></button>

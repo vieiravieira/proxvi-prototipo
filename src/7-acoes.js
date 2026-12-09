@@ -22,7 +22,9 @@ document.addEventListener('click',e=>{
   ui.erro='';ui.msg='';
   switch(a){
     case 'entrar':ui.perfil=b.dataset.p;ui.tela=null;ui.execId=null;ui.valId=null;ui.relSku=null;break;
-    case 'sair':ui.perfil=null;ui.editProm=null;ui.formEd=null;break;
+    case 'nvVazio':S=vazio();NV.vazio=false;ui.perfil='gestor';ui.tela='inicio';break;
+    case 'nvExemplo':S=seed();NV.vazio=false;ui.perfil='gestor';ui.tela='inicio';break;
+    case 'sair':if(NV.ag){nvSair();return;}ui.perfil=null;ui.editProm=null;ui.formEd=null;break;
     case 'resetar':S=seed();break;
     case 'tela':ui.tela=b.dataset.k;ui.wz=null;ui.marcaCtx=null;ui.itemModal=false;if(b.dataset.k==='cliente'){ui.cliOpen=null;ui.formEd=null;}if(b.dataset.k==='mercado'){ui.mercOpen=null;ui.lojaCfg=null;ui.novaMerc=false;}if(b.dataset.k==='relatorios'){ui.relMarcas=[];ui.relCats=[];}if(b.dataset.k==='equipe')ui.eqProms=[];ui.editProm=null;ui.valId=null;ui.formEd=null;break;
     case 'marca':ui.marcaSel=id;break;
@@ -260,6 +262,7 @@ document.addEventListener('submit',e=>{
   const f=e.target.closest('form[data-f]');if(!f)return;e.preventDefault();
   const d=new FormData(f),v=k=>String(d.get(k)||'').trim();ui.erro='';ui.msg='';
   switch(f.dataset.f){
+    case 'nvLogin':{const em=v('email');ui.lgEmail=em;const se=String(d.get('senha')||'');(async()=>{const {error}=await NV.sb.auth.signInWithPassword({email:em,password:se});if(error){ui.erro='E-mail ou senha incorretos.';render();return;}ui.erro='';await nvEntrar();})();return;}
     case 'novoGrupo':{const id=uid();S.grupos=S.grupos||[];S.grupos.push({id,nome:v('nome'),inicio:v('inicio'),ativo:true});log(`Criou o grupo de rota ${v('nome')}`);ui.grp=id;ui.vn={};ui.msg='Grupo criado. Agora adicione os promotores.';break;}
     case 'novaAgencia':S.agencias.push({id:uid(),nome:v('nome'),cnpj:v('cnpj'),plano:v('plano'),limite:+v('limite'),valor:v('valor'),status:v('status'),gestor:v('gestor')});log(`Criou a agência ${v('nome')} e convidou ${v('gestor')}`);ui.msg='Agência criada.';break;
     case 'novoCliente':{const id=uid();S.clientes.push({id,nome:v('nome'),cnpj:'',endereco:'',contato:'',telefone:'',email:'',ativo:true,lojas:[]});const mid=uid();S.marcas.push({id:mid,clienteId:id,nome:v('nome'),ativo:true,lojas:[]});ui.marcaOpen=mid;ui.cliSel=id;ui.cliOpen=id;ui.tela='cliente';ui.cliTab='dados';log(`Cadastrou o cliente ${v('nome')}`);break;}
