@@ -245,7 +245,7 @@ function modalConfMercado(){
 const VINC=['CLT','Diarista','MEI','Freelancer'];
 const MOTIVOS=['Pediu desligamento','Desligado pela agência','Fim de contrato','Faltas','Outro'];
 function telaPromotores(){
-  const ag=S.agencias[0], ativos=S.promotores.filter(p=>p.ativo).length;
+  const ag=(S.agencias||[])[0]||{limite:30}, ativos=S.promotores.filter(p=>p.ativo).length;
   const ed=get('promotores',ui.editProm);
   const sel=(n,ops,v)=>`<select name="${n}">${ops.map(o=>`<option ${v===o?'selected':''}>${o}</option>`).join('')}</select>`;
   return `<section class="col"><div><p class="muted" style="font-size:16px">${ativos} ativos de ${ag.limite} do plano · ${S.promotores.length-ativos} inativos. Só o promotor ativo conta na cobrança.</p></div>

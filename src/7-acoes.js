@@ -34,7 +34,7 @@ document.addEventListener('click',e=>{
     case 'usuarioAtivo':{const x=get('usuarios',id);x.status=x.status==='Inativo'?'Ativo':'Inativo';log(`${x.status==='Ativo'?'Reativou':'Desativou'} o usuário ${x.email}`);break;}
     case 'lojaAtivo':{const x=get('lojas',id);x.ativo=!x.ativo;log(`${x.ativo?'Reativou':'Inativou'} o PDV ${x.nome}`);break;}
     case 'promAtivo':{const x=get('promotores',id);
-      if(!x.ativo&&S.promotores.filter(p=>p.ativo).length>=S.agencias[0].limite){ui.erro='Limite de promotores ativos do plano atingido.';break;}
+      if(!x.ativo&&S.promotores.filter(p=>p.ativo).length>=((S.agencias||[])[0]||{limite:30}).limite){ui.erro='Limite de promotores ativos do plano atingido.';break;}
       x.ativo=!x.ativo;if(x.ativo)x.motivo='';else{x.inativoEm=hoje();x.motivo=x.motivo||'Não informado';}log(`${x.ativo?'Reativou':'Inativou'} o promotor ${x.nome}`);break;}
     case 'editProm':ui.editProm=id;break;
     case 'cancelEdit':ui.editProm=null;break;
@@ -280,9 +280,9 @@ document.addEventListener('submit',e=>{
       if(!marcas.length){ui.erro='Marque pelo menos um cliente.';break;}
       const ed=get('promotores',ui.editProm);
       const extra={sexo:v('sexo'),nasc:v('nasc'),vinculo:v('vinculo'),valor:+v('valor')||0,cnpj:v('cnpj')};
-      if(ed){const at=v('ativo')!=='0';if(!at&&ed.ativo){ed.inativoEm=hoje();}if(at)ed.motivo='';else ed.motivo=v('motivo')||ed.motivo||'Não informado';if(at&&!ed.ativo&&S.promotores.filter(p=>p.ativo).length>=S.agencias[0].limite){ui.erro='Limite de promotores ativos do plano atingido.';break;}Object.assign(ed,{nome:v('nome'),cel:v('cel'),email:v('email'),marcas,ativo:at},extra);log(`Editou o promotor ${ed.nome} (clientes: ${marcas.map(id=>get('clientes',id)?.nome).join(', ')})`);ui.editProm=null;}
+      if(ed){const at=v('ativo')!=='0';if(!at&&ed.ativo){ed.inativoEm=hoje();}if(at)ed.motivo='';else ed.motivo=v('motivo')||ed.motivo||'Não informado';if(at&&!ed.ativo&&S.promotores.filter(p=>p.ativo).length>=((S.agencias||[])[0]||{limite:30}).limite){ui.erro='Limite de promotores ativos do plano atingido.';break;}Object.assign(ed,{nome:v('nome'),cel:v('cel'),email:v('email'),marcas,ativo:at},extra);log(`Editou o promotor ${ed.nome} (clientes: ${marcas.map(id=>get('clientes',id)?.nome).join(', ')})`);ui.editProm=null;}
       else{
-        if(S.promotores.filter(p=>p.ativo).length>=S.agencias[0].limite){ui.erro='Limite de promotores ativos do plano atingido.';break;}
+        if(S.promotores.filter(p=>p.ativo).length>=((S.agencias||[])[0]||{limite:30}).limite){ui.erro='Limite de promotores ativos do plano atingido.';break;}
         S.promotores.push(Object.assign({id:uid(),nome:v('nome'),cel:v('cel'),email:v('email'),marcas,ativo:true,entrada:hoje()},extra));log(`Cadastrou o promotor ${v('nome')} (clientes: ${marcas.map(id=>get('clientes',id)?.nome).join(', ')})`);}
       break;}
     case 'novaAvulsa':{

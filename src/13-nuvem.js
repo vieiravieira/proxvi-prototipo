@@ -3,7 +3,7 @@ const SB_URL='https://fjhalcxkmyzvrpyfkuog.supabase.co';
 const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZqaGFsY3hrbXl6dnJweWZrdW9nIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4MzIxNTUsImV4cCI6MjExMjQwODE1NX0.JNtepiMukMoX7KWbRbZpPd5b4YWbycuM9i1FyRW58qU';
 var NV={sb:null,ag:null,agNome:'',papel:null,snap:{},timer:null,status:'',ch:null,carregando:false,vazio:false};
 try{if(window.supabase&&window.supabase.createClient)NV.sb=window.supabase.createClient(SB_URL,SB_KEY);}catch(e){NV.sb=null;}
-function vazio(){return {clientes:[],marcas:[],skus:[],lojas:[],mix:{},minLoja:{},forms:[],promotores:[],usuarios:[],grupos:[],rotinas:[],visitas:[],audit:[]};}
+function vazio(){return {agencias:[{id:'ag1',nome:NV.agNome||'Minha agência',plano:'Piloto',limite:30,status:'Ativa'}],clientes:[],marcas:[],skus:[],lojas:[],mix:{},minLoja:{},forms:[],promotores:[],usuarios:[],grupos:[],rotinas:[],visitas:[],audit:[]};}
 function nvLinhas(){const out=[];
   Object.keys(S).forEach(k=>{const v=S[k];
     if(Array.isArray(v)&&v.every(x=>x&&typeof x==='object')){v.forEach(x=>{if(!x.id)x.id=uid();out.push([k,String(x.id),x]);});}
