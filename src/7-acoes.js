@@ -106,7 +106,7 @@ document.addEventListener('click',e=>{
     case 'novaLojaTog':ui.novaLoja=!ui.novaLoja;if(b.dataset.m)ui.marcaCtx=b.dataset.m;ui.nl={raio:'150'};ui.nlSel=[];ui.nlQ='';ui.nlCat='';ui.nlTodos=false;break;
     case 'itemNovo':{if(b.dataset.cli)ui.cliSel=b.dataset.cli;const cats=S.marcas.filter(m=>m.clienteId===ui.cliSel&&m.ativo);ui.it={cat:b.dataset.m||ui.marcaCtx||ui.nlCat||(cats[0]||{}).id||'__nova'};ui.itErro='';ui.itemModal=true;break;}
     case 'itFechar':ui.itemModal=false;break;
-    case 'itemEditar':{const x=get('skus',id);ui.it={id:x.id,nome:x.nome,ean:x.ean,dun:x.dun,min:String(x.min),pallet:x.pallet?String(x.pallet):'',img:x.img,cat:x.marcaId,catTxt:x.cat||''};ui.itErro='';ui.itemModal=true;break;}
+    case 'itemEditar':{if(b.dataset.cli)ui.cliSel=b.dataset.cli;const x=get('skus',id);ui.it={id:x.id,nome:x.nome,ean:x.ean,dun:x.dun,min:String(x.min),pallet:x.pallet?String(x.pallet):'',img:x.img,cat:x.marcaId,catTxt:x.cat||''};ui.itErro='';ui.itemModal=true;break;}
     case 'wzPdv':ui.wzPdv=ui.wzPdv===id?null:id;ui.lojaCfg=ui.wzPdv;break;
     case 'itSalvar':{const it=ui.it||{},nome=String(it.nome||'').trim(),ean=String(it.ean||'').trim(),dun=String(it.dun||'').trim();
       if(!nome){ui.itErro='Informe o nome do item.';break;}
