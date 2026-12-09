@@ -51,7 +51,7 @@ function relatorio(modo){
   const d=dadosRel(modo), r=ui.rel;
   if(!d.marcaId)return '<section class="col"><div class="card"><p class="muted">Nenhum cliente ativo.</p></div></section>';
   const filtros=`<div class="card"><div class="row" style="align-items:flex-end">
-   ${modo==='gestor'?ddMulti('relMarcas','Clientes','Todos os clientes',S.clientes.map(c=>[c.id,c.nome]))+ddMulti('relCats','Categorias','Todas as marcas',d.ms.filter(m=>!ui.relMarcas.length||ui.relMarcas.includes(m.clienteId)).map(m=>[m.id,nomeCM(m.id)])):''}
+   ${modo==='gestor'?ddMulti('relMarcas','Clientes','Todos os clientes',S.clientes.map(c=>[c.id,c.nome])):''}
    <div class="f" style="flex:2 1 360px;display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:500"><span>Período</span><div class="perbtn">${[['7','7 dias'],['30','30 dias'],['mes','Este mês'],['custom','Escolher datas']].map(([k,t])=>`<button class="${(r.per||'30')===k?'on':''}" data-a="relPer" data-k="${k}" style="min-height:44px;font-size:16px;padding:0 14px">${t}</button>`).join('')}</div></div>
    ${r.per==='custom'?`<label class="f" style="flex:1 1 140px">De<input type="date" value="${r.de}" data-a="relF" data-k="de"></label><label class="f" style="flex:1 1 140px">Até<input type="date" value="${r.ate}" data-a="relF" data-k="ate"></label>`:''}
    <label class="f" style="flex:1 1 170px">PDV<select data-a="relF" data-k="loja"><option value="">Todos os PDVs</option>${S.lojas.map(l=>`<option value="${l.id}" ${r.loja===l.id?'selected':''}>${esc(l.nome)}</option>`).join('')}</select></label>

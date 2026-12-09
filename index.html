@@ -466,7 +466,7 @@ function auditoria(global){
 /* ---------- GESTOR: estrutura ---------- */
 function gestor(){
   ui.tela=ui.tela||'inicio';
-  const m={inicio:telaInicio,painel:telaPainel,agenda:telaAgendaRotas,validacao:telaValidacao,relatorios:()=>relatorio('gestor'),equipe:telaEquipe,cliente:telaCliente,mercado:telaMercado,marca:telaMarca,perguntas:telaPerguntas,promotor:telaPromotor,historico:()=>auditoria(false)}[ui.tela]||telaInicio;
+  const m={inicio:telaInicio,painel:telaPainel,agenda:telaAgendaRotas,validacao:telaValidacao,relatorios:()=>relatorio('gestor'),equipe:telaEquipe,cliente:telaCliente,mercado:telaPdvs,marca:telaMarca,perguntas:telaPerguntas,promotor:telaPromotor,historico:()=>auditoria(false)}[ui.tela]||telaInicio;
   return `<div class="body lv">${navGestor()}<div class="mainwrap">${crumb()}<main>${m()}</main></div></div>`;
 }
 
@@ -1088,7 +1088,7 @@ function relatorio(modo){
   const d=dadosRel(modo), r=ui.rel;
   if(!d.marcaId)return '<section class="col"><div class="card"><p class="muted">Nenhum cliente ativo.</p></div></section>';
   const filtros=`<div class="card"><div class="row" style="align-items:flex-end">
-   ${modo==='gestor'?ddMulti('relMarcas','Clientes','Todos os clientes',S.clientes.map(c=>[c.id,c.nome]))+ddMulti('relCats','Categorias','Todas as marcas',d.ms.filter(m=>!ui.relMarcas.length||ui.relMarcas.includes(m.clienteId)).map(m=>[m.id,nomeCM(m.id)])):''}
+   ${modo==='gestor'?ddMulti('relMarcas','Clientes','Todos os clientes',S.clientes.map(c=>[c.id,c.nome])):''}
    <div class="f" style="flex:2 1 360px;display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:500"><span>Período</span><div class="perbtn">${[['7','7 dias'],['30','30 dias'],['mes','Este mês'],['custom','Escolher datas']].map(([k,t])=>`<button class="${(r.per||'30')===k?'on':''}" data-a="relPer" data-k="${k}" style="min-height:44px;font-size:16px;padding:0 14px">${t}</button>`).join('')}</div></div>
    ${r.per==='custom'?`<label class="f" style="flex:1 1 140px">De<input type="date" value="${r.de}" data-a="relF" data-k="de"></label><label class="f" style="flex:1 1 140px">Até<input type="date" value="${r.ate}" data-a="relF" data-k="ate"></label>`:''}
    <label class="f" style="flex:1 1 170px">PDV<select data-a="relF" data-k="loja"><option value="">Todos os PDVs</option>${S.lojas.map(l=>`<option value="${l.id}" ${r.loja===l.id?'selected':''}>${esc(l.nome)}</option>`).join('')}</select></label>
@@ -1248,18 +1248,18 @@ const ICO={
  cadastros:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>'
 };
 const ico=(k,s=24)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">${ICO[k]}</svg>`;
-const TIT={inicio:['Gestão','Início'],agenda:['Gestão','Agenda'],validacao:['Gestão','Aprovar visitas'],equipe:['Gestão','Minha equipe'],relatorios:['Gestão','Relatório dos clientes'],painel:['Gestão','Painel'],cliente:['Cadastro','Clientes'],mercado:['Cadastro','PDV'],marca:['Cadastro','Marca'],perguntas:['Cadastro','Forms'],promotor:['Minha equipe','Promotores'],historico:['Gestão','Histórico de ações']};
+const TIT={inicio:['Gestão','Início'],agenda:['Gestão','Agenda'],validacao:['Gestão','Aprovar visitas'],equipe:['Gestão','Minha equipe'],relatorios:['Gestão','Relatório dos clientes'],painel:['Gestão','Painel'],cliente:['Cadastro','Clientes'],mercado:['Cadastro','PDVs'],marca:['Cadastro','Marca'],perguntas:['Cadastro','Forms'],promotor:['Minha equipe','Promotores'],historico:['Gestão','Histórico de ações']};
 function crumb(){const [a,b]=TIT[ui.tela]||TIT.inicio;
   return `<div class="crumb"><div class="row" style="gap:10px">${ico(a==='Cadastro'?'cadastros':'inicio')}<span style="color:#475467">${a}</span><span style="color:#98A2B3">›</span><strong>${b}</strong></div><div class="row" style="gap:18px"><span style="color:#475467"><span class="dot"></span>${NV.ag?`${esc(NV.agNome)} · <span id="nvst">${esc(NV.status)}</span>`:'Simulação'}</span><button class="lnk" data-a="sair">Sair</button></div></div>`;}
 function navGestor(){
   const fila=S.visitas.filter(v=>v.status==='Em análise').length;
   const it=[['inicio','Início'],['agenda','Agenda'],['validacao','Aprovar visitas',fila],['equipe','Minha equipe'],['relatorios','Relatório dos clientes']];
   const item=([k,t,b])=>`<button class="${ui.tela===k||(k==='equipe'&&ui.tela==='promotor')?'on':''}" data-a="tela" data-k="${k}"><span style="display:flex;align-items:center;gap:12px">${ico(k)}${t}</span>${b?`<span class="badge" style="font-size:14px;padding:2px 9px">${b}</span>`:ui.tela===k?'<span aria-hidden="true">›</span>':''}</button>`;
-  const emCad=['cliente','perguntas'].includes(ui.tela), aberto=emCad||ui.navCad;
+  const emCad=['cliente','mercado','perguntas'].includes(ui.tela), aberto=emCad||ui.navCad;
   return `<nav class="side bignav"><div class="lvbrand"><div class="lvlogo">PROX<span>VI</span></div><div class="lvsub">Gestão de trade marketing</div></div>
    <div class="sub">Área de gestão</div>${it.map(item).join('')}
    <button class="${emCad&&!aberto?'on':''}" data-a="navCad" aria-expanded="${!!aberto}"><span style="display:flex;align-items:center;gap:12px">${ico('cadastros')}Cadastro</span><span aria-hidden="true">${aberto?'▴':'▾'}</span></button>
-   ${aberto?[['cliente','Clientes'],['perguntas','Forms']].map(([k,t])=>`<button class="${ui.tela===k?'on':''}" data-a="tela" data-k="${k}" style="padding-left:50px;min-height:46px">${t}${ui.tela===k?'<span aria-hidden="true">›</span>':''}</button>`).join(''):''}
+   ${aberto?[['cliente','Clientes'],['mercado','PDVs'],['perguntas','Forms']].map(([k,t])=>`<button class="${ui.tela===k?'on':''}" data-a="tela" data-k="${k}" style="padding-left:50px;min-height:46px">${t}${ui.tela===k?'<span aria-hidden="true">›</span>':''}</button>`).join(''):''}
    <div style="flex:1"></div><button data-a="tela" data-k="historico" class="${ui.tela==='historico'?'on':''}" style="font-size:14px;min-height:40px;color:#98A2B3">Histórico de ações</button>
    <div class="lvag"><div class="lvagic">${ico('cadastros')}</div><div><strong>${NV.ag?esc(NV.agNome):'Agência Exemplo'}</strong><div>${NV.ag?esc(NV.nome||''):'Ambiente de simulação'}</div></div></div></nav>`;
 }
@@ -1435,6 +1435,38 @@ function lerNlDeLoja(l){const cid=(l.cidade||'').split('/');return {nome:l.nome,
 function validaNl(n){const req=['nome','rede','cidade','uf','raio','lat','lng'];const falta=req.filter(k=>!String(n[k]||'').trim());if(falta.length)return 'Preencha: '+falta.map(k=>({nome:'nome',rede:'rede/bandeira',cidade:'cidade',uf:'UF',raio:'raio',lat:'latitude',lng:'longitude'}[k])).join(', ')+'.';
   const la=parseFloat(String(n.lat).replace(',','.')),ln=parseFloat(String(n.lng).replace(',','.'));if(!isFinite(la)||!isFinite(ln)||Math.abs(la)>90||Math.abs(ln)>180)return 'Latitude/longitude inválidas.';return '';}
 function aplicaNl(l,n){const uf=String(n.uf).trim().toUpperCase();Object.assign(l,{nome:n.nome.trim(),rede:n.rede.trim(),cidade:`${n.cidade.trim()}/${uf}`,uf,lat:parseFloat(String(n.lat).replace(',','.')),lng:parseFloat(String(n.lng).replace(',','.')),raio:+n.raio||150});}
+
+/* ---------- CADASTRO › PDVs: PDV → clientes → itens ---------- */
+function telaPdvs(){
+  const q=(ui.pdvQ||'').toLowerCase(), op=ui.pdvOpen||{}, cls=S.clientes.filter(c=>c.ativo);
+  const ls=S.lojas.filter(l=>(ui.pdvSt==='inativos'?!l.ativo:l.ativo)&&(!q||(l.nome+' '+l.rede+' '+l.cidade).toLowerCase().includes(q))).sort((a,b)=>a.nome.localeCompare(b.nome));
+  const nl=ui.nl||{}, inp=(k,lb,extra)=>`<label class="f" style="flex:1 1 180px">${lb}<input data-nl="${k}" value="${esc(nl[k]??(k==='raio'?'150':''))}" ${extra||''}></label>`;
+  const novo=ui.novaMerc?`<div class="addbox"><strong>Cadastrar PDV</strong>
+     <div class="row">${inp('nome','Nome do PDV')}${inp('rede','Rede / bandeira')}</div>
+     <div class="row">${inp('cidade','Cidade')}<label class="f" style="flex:0 1 100px">UF<input data-nl="uf" maxlength="2" value="${esc(nl.uf||'')}" style="text-transform:uppercase"></label>${inp('raio','Raio do check-in (m)','type="number" min="30"')}</div>
+     <div class="row" style="align-items:flex-end">${inp('lat','Latitude','id="lojaLat"')}${inp('lng','Longitude','id="lojaLng"')}<button type="button" class="btn ghost" data-a="minhaPos">Usar minha localização</button></div><span id="geoMsg" class="muted"></span>
+     <div class="row"><button class="btn" data-a="pdvSalvar">Salvar PDV</button><button class="lnk" data-a="novaMercTog">cancelar</button></div></div>`:'';
+  const bloco=l=>{const ab=!!op[l.id],ex=S.mix[l.id]||[],ov=S.minLoja[l.id]||{};
+    const dentro=cls.filter(c=>(marcaDoCli(c.id).lojas||[]).includes(l.id)), fora=cls.filter(c=>!dentro.includes(c));
+    const linhaC=c=>{const m=marcaDoCli(c.id),sk=S.skus.filter(s=>s.marcaId===m.id),n=sk.filter(s=>s.ativo&&!ex.includes(s.id)).length,k=l.id+'|'+c.id,aj=ui.aj===k;
+      const item=s=>{const off=!s.ativo,offL=s.ativo&&ex.includes(s.id),o=ov[s.id];
+        return `<div class="ajit ${off||offL?'off':''}"><span style="flex:1 1 240px"><strong>${esc(s.nome)}</strong>${off?' <span class="pill gray">Inativo em todos os PDVs</span>':offL?' <span class="pill gray">Inativo neste PDV</span>':''}</span>
+         ${off||offL?'':`<label style="display:flex;align-items:center;gap:6px;font-size:14px">Mín. aqui <input type="number" min="0" value="${o!=null?o:s.min}" data-b="minLoja" data-id="${s.id}" data-l="${l.id}" style="width:76px;height:38px"></label>`}
+         ${off?`<button class="lnk" data-a="skuAtivo" data-id="${s.id}">reativar</button>`:offL?`<button class="lnk" data-a="pdvItemReat" data-id="${s.id}" data-l="${l.id}">reativar</button>`:`<button class="lnk" style="color:#B42318" data-a="inatAbrir" data-id="${s.id}" data-l="${l.id}">inativar</button>`}</div>`;};
+      return `<div class="pdvm"><div class="row" style="gap:12px">${ini(c.nome)}<strong style="flex:1;font-size:16px">${esc(c.nome)}</strong><span style="min-width:80px;color:#475467">${n} SKU${n!==1?'s':''}</span><button class="btn ghost" style="min-height:38px" data-a="ajTog" data-k="${k}" data-l="${l.id}">${aj?'Fechar ▴':'Ajustar'}</button></div>
+       ${aj?`<div class="ajbox">${sk.map(item).join('')||'<span class="muted">Nenhum item cadastrado para este cliente.</span>'}
+        <div class="row" style="justify-content:space-between;margin-top:6px"><button class="btn ghost" data-a="itemNovo" data-m="${m.id}" data-cli="${c.id}">+ Adicionar item novo</button><button class="lnk" style="color:#B42318" data-a="marcaTiraPdv" data-id="${l.id}" data-m="${m.id}">tirar este cliente do PDV</button></div></div>`:''}</div>`;};
+    return `<div class="pdvcard ${ab?'on':''}"><button type="button" class="pdvhead" data-a="pdvTog" data-id="${l.id}" aria-expanded="${ab}"><span class="ini" style="background:#F2F4F7;color:#475467">${ICO_PDV}</span><span style="flex:1"><strong style="font-size:17px">${esc(l.nome)}</strong> <span class="muted">· ${esc(l.rede)} · ${esc(l.cidade)}</span></span><span style="color:#475467">${dentro.length} cliente${dentro.length!==1?'s':''}</span><span style="font-size:18px;color:#667085">${ab?'▾':'▸'}</span></button>
+     ${ab?`<div class="pdvbody">${dentro.map(linhaC).join('')||'<span class="muted">Nenhum cliente neste PDV ainda.</span>'}
+      ${fora.length?`<label style="display:flex;align-items:center;gap:8px;font-size:15px;margin-top:4px">+ Vincular cliente neste PDV <select data-a="pdvVincMarca" data-l="${l.id}" style="width:auto;height:40px"><option value="">Escolha…</option>${fora.map(c=>`<option value="${marcaDoCli(c.id).id}">${esc(c.nome)}</option>`).join('')}</select></label>`:cls.length?'':'<span class="muted">Cadastre os clientes em Cadastro › Clientes.</span>'}
+      <div class="row" style="justify-content:flex-end"><button class="lnk" style="color:#B42318" data-a="lojaAtivo" data-id="${l.id}">${l.ativo?'inativar PDV':'reativar PDV'}</button></div></div>`:''}</div>`;};
+  return `<section class="col" style="flex-basis:100%;gap:18px">
+   <div class="row between"><div><h1>PDVs</h1><p class="muted" style="font-size:16px;margin-top:6px">Clique num PDV para ver os clientes atendidos nele e os itens de cada um.</p></div><button class="btn" data-a="novaMercTog">+ Cadastrar PDV</button></div>${msgs()}
+   ${novo}
+   <div class="row"><input placeholder="Buscar PDV, rede ou cidade" value="${esc(ui.pdvQ||'')}" data-a="pdvQ" style="flex:3 1 260px;width:auto" aria-label="Buscar PDV"><select data-a="pdvSt" style="flex:1 1 140px;width:auto" aria-label="Situação"><option value="ativos">Ativos</option><option value="inativos" ${ui.pdvSt==='inativos'?'selected':''}>Inativos</option></select></div>
+   ${ls.map(bloco).join('')||'<p class="muted">Nenhum PDV encontrado.</p>'}
+   ${ui.inat?modalInat():''}${ui.itemModal?modalItem(get('clientes',ui.cliSel)||S.clientes[0]):''}</section>`;
+}
 
 /* ---------- CADASTRO › MARCA (assistente em 3 etapas) ---------- */
 function telaMarca(){
@@ -1762,10 +1794,11 @@ document.addEventListener('click',e=>{
       m.lojas=(m.lojas||[]).concat(l);const ids=S.skus.filter(x=>x.marcaId===m.id).map(x=>x.id);S.mix[l]=(S.mix[l]||[]).filter(x=>!ids.includes(x));log(`Vinculou ${m.nome} ao PDV ${nomeLoja(l)}`);ui.addPdv=null;ui.pdvOpen=Object.assign(ui.pdvOpen||{},{[l]:true});ui.msg=`${nomeLoja(l)} adicionado com ${m.nome}.`;break;}
     case 'pdvAddNovo':{const n=ui.nl||{},er=validaNl(n),m=get('marcas',$('addPdvMarca').value);if(er){ui.erro=er;break;}if(!m){ui.erro='Escolha a marca.';break;}const nid=uid(),l={id:nid,ativo:true};aplicaNl(l,n);S.lojas.push(l);m.lojas=(m.lojas||[]).concat(nid);log(`Cadastrou o PDV ${l.nome} com a marca ${m.nome}`);ui.addPdv=null;ui.pdvOpen=Object.assign(ui.pdvOpen||{},{[nid]:true});ui.msg=`“${l.nome}” cadastrado com ${m.nome}.`;break;}
     case 'dCard':ui.dCard=ui.dCard===b.dataset.k?null:b.dataset.k;break;
+    case 'pdvSalvar':{const n=ui.nl||{},er=validaNl(n);if(er){ui.erro=er;break;}const nid=uid(),l={id:nid,ativo:true};aplicaNl(l,n);S.lojas.push(l);log(`Cadastrou o PDV ${l.nome}`);ui.novaMerc=false;ui.pdvOpen=Object.assign(ui.pdvOpen||{},{[nid]:true});ui.msg=`“${l.nome}” cadastrado. Agora vincule os clientes atendidos nele.`;break;}
     case 'secTog':{ui.secAberta=ui.secAberta||{};ui.secAberta[b.dataset.k]=!ui.secAberta[b.dataset.k];break;}
     case 'editDados':ui.editDados=!ui.editDados;break;
     case 'novaLojaTog':ui.novaLoja=!ui.novaLoja;if(b.dataset.m)ui.marcaCtx=b.dataset.m;ui.nl={raio:'150'};ui.nlSel=[];ui.nlQ='';ui.nlCat='';ui.nlTodos=false;break;
-    case 'itemNovo':{const cats=S.marcas.filter(m=>m.clienteId===ui.cliSel&&m.ativo);ui.it={cat:b.dataset.m||ui.marcaCtx||ui.nlCat||(cats[0]||{}).id||'__nova'};ui.itErro='';ui.itemModal=true;break;}
+    case 'itemNovo':{if(b.dataset.cli)ui.cliSel=b.dataset.cli;const cats=S.marcas.filter(m=>m.clienteId===ui.cliSel&&m.ativo);ui.it={cat:b.dataset.m||ui.marcaCtx||ui.nlCat||(cats[0]||{}).id||'__nova'};ui.itErro='';ui.itemModal=true;break;}
     case 'itFechar':ui.itemModal=false;break;
     case 'itemEditar':{const x=get('skus',id);ui.it={id:x.id,nome:x.nome,ean:x.ean,dun:x.dun,min:String(x.min),pallet:x.pallet?String(x.pallet):'',img:x.img,cat:x.marcaId,catTxt:x.cat||''};ui.itErro='';ui.itemModal=true;break;}
     case 'wzPdv':ui.wzPdv=ui.wzPdv===id?null:id;ui.lojaCfg=ui.wzPdv;break;
@@ -1878,6 +1911,8 @@ document.addEventListener('change',e=>{
   else if(a==='lojaCfg'){ui.lojaCfg=t.value;}
   else if(a==='lojaQ'){ui.lojaQ=t.value;}
   else if(a==='mkQ'){ui.mkQ=t.value;}
+  else if(a==='pdvQ'){ui.pdvQ=t.value;}
+  else if(a==='pdvSt'){ui.pdvSt=t.value;}
   else if(a==='inatOp'){ui.inat.op=t.value;}
   else if(a==='pdvVincMarca'){const m=get('marcas',t.value),l=t.dataset.l;if(m){m.lojas=(m.lojas||[]).concat(l);const ids=S.skus.filter(x=>x.marcaId===m.id).map(x=>x.id);S.mix[l]=(S.mix[l]||[]).filter(x=>!ids.includes(x));log(`Vinculou ${m.nome} ao PDV ${nomeLoja(l)}`);}}
   else if(t.dataset.vn){const k=t.dataset.vn;ui.vn=ui.vn||{};ui.vn[k]=t.value;if(k==='prom'){ui.vn.loja='';ui.vn.marca='';}if(k==='loja')ui.vn.marca='';}

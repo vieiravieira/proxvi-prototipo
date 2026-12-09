@@ -178,6 +178,6 @@ function auditoria(global){
 /* ---------- GESTOR: estrutura ---------- */
 function gestor(){
   ui.tela=ui.tela||'inicio';
-  const m={inicio:telaInicio,painel:telaPainel,agenda:telaAgendaRotas,validacao:telaValidacao,relatorios:()=>relatorio('gestor'),equipe:telaEquipe,cliente:telaCliente,mercado:telaMercado,marca:telaMarca,perguntas:telaPerguntas,promotor:telaPromotor,historico:()=>auditoria(false)}[ui.tela]||telaInicio;
+  const m={inicio:telaInicio,painel:telaPainel,agenda:telaAgendaRotas,validacao:telaValidacao,relatorios:()=>relatorio('gestor'),equipe:telaEquipe,cliente:telaCliente,mercado:telaPdvs,marca:telaMarca,perguntas:telaPerguntas,promotor:telaPromotor,historico:()=>auditoria(false)}[ui.tela]||telaInicio;
   return `<div class="body lv">${navGestor()}<div class="mainwrap">${crumb()}<main>${m()}</main></div></div>`;
 }

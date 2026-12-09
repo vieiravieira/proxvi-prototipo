@@ -54,3 +54,35 @@ function lerNlDeLoja(l){const cid=(l.cidade||'').split('/');return {nome:l.nome,
 function validaNl(n){const req=['nome','rede','cidade','uf','raio','lat','lng'];const falta=req.filter(k=>!String(n[k]||'').trim());if(falta.length)return 'Preencha: '+falta.map(k=>({nome:'nome',rede:'rede/bandeira',cidade:'cidade',uf:'UF',raio:'raio',lat:'latitude',lng:'longitude'}[k])).join(', ')+'.';
   const la=parseFloat(String(n.lat).replace(',','.')),ln=parseFloat(String(n.lng).replace(',','.'));if(!isFinite(la)||!isFinite(ln)||Math.abs(la)>90||Math.abs(ln)>180)return 'Latitude/longitude inválidas.';return '';}
 function aplicaNl(l,n){const uf=String(n.uf).trim().toUpperCase();Object.assign(l,{nome:n.nome.trim(),rede:n.rede.trim(),cidade:`${n.cidade.trim()}/${uf}`,uf,lat:parseFloat(String(n.lat).replace(',','.')),lng:parseFloat(String(n.lng).replace(',','.')),raio:+n.raio||150});}
+
+/* ---------- CADASTRO › PDVs: PDV → clientes → itens ---------- */
+function telaPdvs(){
+  const q=(ui.pdvQ||'').toLowerCase(), op=ui.pdvOpen||{}, cls=S.clientes.filter(c=>c.ativo);
+  const ls=S.lojas.filter(l=>(ui.pdvSt==='inativos'?!l.ativo:l.ativo)&&(!q||(l.nome+' '+l.rede+' '+l.cidade).toLowerCase().includes(q))).sort((a,b)=>a.nome.localeCompare(b.nome));
+  const nl=ui.nl||{}, inp=(k,lb,extra)=>`<label class="f" style="flex:1 1 180px">${lb}<input data-nl="${k}" value="${esc(nl[k]??(k==='raio'?'150':''))}" ${extra||''}></label>`;
+  const novo=ui.novaMerc?`<div class="addbox"><strong>Cadastrar PDV</strong>
+     <div class="row">${inp('nome','Nome do PDV')}${inp('rede','Rede / bandeira')}</div>
+     <div class="row">${inp('cidade','Cidade')}<label class="f" style="flex:0 1 100px">UF<input data-nl="uf" maxlength="2" value="${esc(nl.uf||'')}" style="text-transform:uppercase"></label>${inp('raio','Raio do check-in (m)','type="number" min="30"')}</div>
+     <div class="row" style="align-items:flex-end">${inp('lat','Latitude','id="lojaLat"')}${inp('lng','Longitude','id="lojaLng"')}<button type="button" class="btn ghost" data-a="minhaPos">Usar minha localização</button></div><span id="geoMsg" class="muted"></span>
+     <div class="row"><button class="btn" data-a="pdvSalvar">Salvar PDV</button><button class="lnk" data-a="novaMercTog">cancelar</button></div></div>`:'';
+  const bloco=l=>{const ab=!!op[l.id],ex=S.mix[l.id]||[],ov=S.minLoja[l.id]||{};
+    const dentro=cls.filter(c=>(marcaDoCli(c.id).lojas||[]).includes(l.id)), fora=cls.filter(c=>!dentro.includes(c));
+    const linhaC=c=>{const m=marcaDoCli(c.id),sk=S.skus.filter(s=>s.marcaId===m.id),n=sk.filter(s=>s.ativo&&!ex.includes(s.id)).length,k=l.id+'|'+c.id,aj=ui.aj===k;
+      const item=s=>{const off=!s.ativo,offL=s.ativo&&ex.includes(s.id),o=ov[s.id];
+        return `<div class="ajit ${off||offL?'off':''}"><span style="flex:1 1 240px"><strong>${esc(s.nome)}</strong>${off?' <span class="pill gray">Inativo em todos os PDVs</span>':offL?' <span class="pill gray">Inativo neste PDV</span>':''}</span>
+         ${off||offL?'':`<label style="display:flex;align-items:center;gap:6px;font-size:14px">Mín. aqui <input type="number" min="0" value="${o!=null?o:s.min}" data-b="minLoja" data-id="${s.id}" data-l="${l.id}" style="width:76px;height:38px"></label>`}
+         ${off?`<button class="lnk" data-a="skuAtivo" data-id="${s.id}">reativar</button>`:offL?`<button class="lnk" data-a="pdvItemReat" data-id="${s.id}" data-l="${l.id}">reativar</button>`:`<button class="lnk" style="color:#B42318" data-a="inatAbrir" data-id="${s.id}" data-l="${l.id}">inativar</button>`}</div>`;};
+      return `<div class="pdvm"><div class="row" style="gap:12px">${ini(c.nome)}<strong style="flex:1;font-size:16px">${esc(c.nome)}</strong><span style="min-width:80px;color:#475467">${n} SKU${n!==1?'s':''}</span><button class="btn ghost" style="min-height:38px" data-a="ajTog" data-k="${k}" data-l="${l.id}">${aj?'Fechar ▴':'Ajustar'}</button></div>
+       ${aj?`<div class="ajbox">${sk.map(item).join('')||'<span class="muted">Nenhum item cadastrado para este cliente.</span>'}
+        <div class="row" style="justify-content:space-between;margin-top:6px"><button class="btn ghost" data-a="itemNovo" data-m="${m.id}" data-cli="${c.id}">+ Adicionar item novo</button><button class="lnk" style="color:#B42318" data-a="marcaTiraPdv" data-id="${l.id}" data-m="${m.id}">tirar este cliente do PDV</button></div></div>`:''}</div>`;};
+    return `<div class="pdvcard ${ab?'on':''}"><button type="button" class="pdvhead" data-a="pdvTog" data-id="${l.id}" aria-expanded="${ab}"><span class="ini" style="background:#F2F4F7;color:#475467">${ICO_PDV}</span><span style="flex:1"><strong style="font-size:17px">${esc(l.nome)}</strong> <span class="muted">· ${esc(l.rede)} · ${esc(l.cidade)}</span></span><span style="color:#475467">${dentro.length} cliente${dentro.length!==1?'s':''}</span><span style="font-size:18px;color:#667085">${ab?'▾':'▸'}</span></button>
+     ${ab?`<div class="pdvbody">${dentro.map(linhaC).join('')||'<span class="muted">Nenhum cliente neste PDV ainda.</span>'}
+      ${fora.length?`<label style="display:flex;align-items:center;gap:8px;font-size:15px;margin-top:4px">+ Vincular cliente neste PDV <select data-a="pdvVincMarca" data-l="${l.id}" style="width:auto;height:40px"><option value="">Escolha…</option>${fora.map(c=>`<option value="${marcaDoCli(c.id).id}">${esc(c.nome)}</option>`).join('')}</select></label>`:cls.length?'':'<span class="muted">Cadastre os clientes em Cadastro › Clientes.</span>'}
+      <div class="row" style="justify-content:flex-end"><button class="lnk" style="color:#B42318" data-a="lojaAtivo" data-id="${l.id}">${l.ativo?'inativar PDV':'reativar PDV'}</button></div></div>`:''}</div>`;};
+  return `<section class="col" style="flex-basis:100%;gap:18px">
+   <div class="row between"><div><h1>PDVs</h1><p class="muted" style="font-size:16px;margin-top:6px">Clique num PDV para ver os clientes atendidos nele e os itens de cada um.</p></div><button class="btn" data-a="novaMercTog">+ Cadastrar PDV</button></div>${msgs()}
+   ${novo}
+   <div class="row"><input placeholder="Buscar PDV, rede ou cidade" value="${esc(ui.pdvQ||'')}" data-a="pdvQ" style="flex:3 1 260px;width:auto" aria-label="Buscar PDV"><select data-a="pdvSt" style="flex:1 1 140px;width:auto" aria-label="Situação"><option value="ativos">Ativos</option><option value="inativos" ${ui.pdvSt==='inativos'?'selected':''}>Inativos</option></select></div>
+   ${ls.map(bloco).join('')||'<p class="muted">Nenhum PDV encontrado.</p>'}
+   ${ui.inat?modalInat():''}${ui.itemModal?modalItem(get('clientes',ui.cliSel)||S.clientes[0]):''}</section>`;
+}

@@ -8,18 +8,18 @@ const ICO={
  cadastros:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>'
 };
 const ico=(k,s=24)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">${ICO[k]}</svg>`;
-const TIT={inicio:['Gestão','Início'],agenda:['Gestão','Agenda'],validacao:['Gestão','Aprovar visitas'],equipe:['Gestão','Minha equipe'],relatorios:['Gestão','Relatório dos clientes'],painel:['Gestão','Painel'],cliente:['Cadastro','Clientes'],mercado:['Cadastro','PDV'],marca:['Cadastro','Marca'],perguntas:['Cadastro','Forms'],promotor:['Minha equipe','Promotores'],historico:['Gestão','Histórico de ações']};
+const TIT={inicio:['Gestão','Início'],agenda:['Gestão','Agenda'],validacao:['Gestão','Aprovar visitas'],equipe:['Gestão','Minha equipe'],relatorios:['Gestão','Relatório dos clientes'],painel:['Gestão','Painel'],cliente:['Cadastro','Clientes'],mercado:['Cadastro','PDVs'],marca:['Cadastro','Marca'],perguntas:['Cadastro','Forms'],promotor:['Minha equipe','Promotores'],historico:['Gestão','Histórico de ações']};
 function crumb(){const [a,b]=TIT[ui.tela]||TIT.inicio;
   return `<div class="crumb"><div class="row" style="gap:10px">${ico(a==='Cadastro'?'cadastros':'inicio')}<span style="color:#475467">${a}</span><span style="color:#98A2B3">›</span><strong>${b}</strong></div><div class="row" style="gap:18px"><span style="color:#475467"><span class="dot"></span>${NV.ag?`${esc(NV.agNome)} · <span id="nvst">${esc(NV.status)}</span>`:'Simulação'}</span><button class="lnk" data-a="sair">Sair</button></div></div>`;}
 function navGestor(){
   const fila=S.visitas.filter(v=>v.status==='Em análise').length;
   const it=[['inicio','Início'],['agenda','Agenda'],['validacao','Aprovar visitas',fila],['equipe','Minha equipe'],['relatorios','Relatório dos clientes']];
   const item=([k,t,b])=>`<button class="${ui.tela===k||(k==='equipe'&&ui.tela==='promotor')?'on':''}" data-a="tela" data-k="${k}"><span style="display:flex;align-items:center;gap:12px">${ico(k)}${t}</span>${b?`<span class="badge" style="font-size:14px;padding:2px 9px">${b}</span>`:ui.tela===k?'<span aria-hidden="true">›</span>':''}</button>`;
-  const emCad=['cliente','perguntas'].includes(ui.tela), aberto=emCad||ui.navCad;
+  const emCad=['cliente','mercado','perguntas'].includes(ui.tela), aberto=emCad||ui.navCad;
   return `<nav class="side bignav"><div class="lvbrand"><div class="lvlogo">PROX<span>VI</span></div><div class="lvsub">Gestão de trade marketing</div></div>
    <div class="sub">Área de gestão</div>${it.map(item).join('')}
    <button class="${emCad&&!aberto?'on':''}" data-a="navCad" aria-expanded="${!!aberto}"><span style="display:flex;align-items:center;gap:12px">${ico('cadastros')}Cadastro</span><span aria-hidden="true">${aberto?'▴':'▾'}</span></button>
-   ${aberto?[['cliente','Clientes'],['perguntas','Forms']].map(([k,t])=>`<button class="${ui.tela===k?'on':''}" data-a="tela" data-k="${k}" style="padding-left:50px;min-height:46px">${t}${ui.tela===k?'<span aria-hidden="true">›</span>':''}</button>`).join(''):''}
+   ${aberto?[['cliente','Clientes'],['mercado','PDVs'],['perguntas','Forms']].map(([k,t])=>`<button class="${ui.tela===k?'on':''}" data-a="tela" data-k="${k}" style="padding-left:50px;min-height:46px">${t}${ui.tela===k?'<span aria-hidden="true">›</span>':''}</button>`).join(''):''}
    <div style="flex:1"></div><button data-a="tela" data-k="historico" class="${ui.tela==='historico'?'on':''}" style="font-size:14px;min-height:40px;color:#98A2B3">Histórico de ações</button>
    <div class="lvag"><div class="lvagic">${ico('cadastros')}</div><div><strong>${NV.ag?esc(NV.agNome):'Agência Exemplo'}</strong><div>${NV.ag?esc(NV.nome||''):'Ambiente de simulação'}</div></div></div></nav>`;
 }
