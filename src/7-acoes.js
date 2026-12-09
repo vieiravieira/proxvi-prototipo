@@ -100,6 +100,7 @@ document.addEventListener('click',e=>{
     case 'pdvAddNovo':{const n=ui.nl||{},er=validaNl(n),m=get('marcas',$('addPdvMarca').value);if(er){ui.erro=er;break;}if(!m){ui.erro='Escolha a marca.';break;}const nid=uid(),l={id:nid,ativo:true};aplicaNl(l,n);S.lojas.push(l);m.lojas=(m.lojas||[]).concat(nid);log(`Cadastrou o PDV ${l.nome} com a marca ${m.nome}`);ui.addPdv=null;ui.pdvOpen=Object.assign(ui.pdvOpen||{},{[nid]:true});ui.msg=`“${l.nome}” cadastrado com ${m.nome}.`;break;}
     case 'dCard':ui.dCard=ui.dCard===b.dataset.k?null:b.dataset.k;break;
     case 'pdvSalvar':{const n=ui.nl||{},er=validaNl(n);if(er){ui.erro=er;break;}const nid=uid(),l={id:nid,ativo:true};aplicaNl(l,n);S.lojas.push(l);log(`Cadastrou o PDV ${l.nome}`);ui.novaMerc=false;ui.pdvOpen=Object.assign(ui.pdvOpen||{},{[nid]:true});ui.msg=`“${l.nome}” cadastrado. Agora vincule os clientes atendidos nele.`;break;}
+    case 'pdvNovoCliTog':ui.pdvNovoCli=id||null;break;
     case 'secTog':{ui.secAberta=ui.secAberta||{};ui.secAberta[b.dataset.k]=!ui.secAberta[b.dataset.k];break;}
     case 'editDados':ui.editDados=!ui.editDados;break;
     case 'novaLojaTog':ui.novaLoja=!ui.novaLoja;if(b.dataset.m)ui.marcaCtx=b.dataset.m;ui.nl={raio:'150'};ui.nlSel=[];ui.nlQ='';ui.nlCat='';ui.nlTodos=false;break;
@@ -265,6 +266,7 @@ document.addEventListener('submit',e=>{
   const f=e.target.closest('form[data-f]');if(!f)return;e.preventDefault();
   const d=new FormData(f),v=k=>String(d.get(k)||'').trim();ui.erro='';ui.msg='';const fKeep={f:f.dataset.f,vals:[...d.entries()].filter(([,x])=>typeof x==='string')};
   switch(f.dataset.f){
+    case 'pdvNovoCli':{const l=f.dataset.l,nome=v('nome');const id=uid();S.clientes.push({id,nome,cnpj:'',endereco:'',contato:'',telefone:'',email:'',ativo:true,lojas:[]});const mid=uid();S.marcas.push({id:mid,clienteId:id,nome,ativo:true,lojas:[l]});log(`Cadastrou o cliente ${nome} no PDV ${nomeLoja(l)}`);ui.pdvNovoCli=null;ui.aj=l+'|'+id;ui.lojaCfg=l;ui.cliSel=id;ui.msg=`${nome} cadastrado neste PDV. Agora adicione os itens dele.`;break;}
     case 'nvLogin':{const em=v('email');ui.lgEmail=em;const se=String(d.get('senha')||'');(async()=>{const {error}=await NV.sb.auth.signInWithPassword({email:em,password:se});if(error){ui.erro='E-mail ou senha incorretos.';render();return;}ui.erro='';await nvEntrar();})();return;}
     case 'novoGrupo':{const id=uid();S.grupos=S.grupos||[];S.grupos.push({id,nome:v('nome'),inicio:v('inicio'),ativo:true});log(`Criou o grupo de rota ${v('nome')}`);ui.grp=id;ui.vn={};ui.msg='Grupo criado. Agora adicione os promotores.';break;}
     case 'novaAgencia':S.agencias.push({id:uid(),nome:v('nome'),cnpj:v('cnpj'),plano:v('plano'),limite:+v('limite'),valor:v('valor'),status:v('status'),gestor:v('gestor')});log(`Criou a agência ${v('nome')} e convidou ${v('gestor')}`);ui.msg='Agência criada.';break;
