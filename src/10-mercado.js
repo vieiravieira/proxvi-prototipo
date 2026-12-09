@@ -1,0 +1,56 @@
+/* ---------- CADASTRO › MERCADO ---------- */
+function telaMercado(){
+  const L=get('lojas',ui.mercOpen);
+  if(L)return telaMercadoFicha(L);
+  const q=(ui.mercQ||'').toLowerCase();
+  const ls=S.lojas.filter(l=>(ui.mercSt==='todos'||(ui.mercSt==='inativos'?!l.ativo:l.ativo))&&(!q||(l.nome+' '+l.rede+' '+l.cidade).toLowerCase().includes(q))).sort((a,b)=>a.nome.localeCompare(b.nome));
+  const tip=(tit,arr)=>arr.length?`<span class="tipn" tabindex="0" data-tip="${esc(JSON.stringify({t:tit,i:arr}))}">${arr.length}</span>`:'<span class="muted">0</span>';
+  const nl=ui.nl||{}, inp=(k,lb,extra)=>`<label class="f" style="flex:1 1 200px">${lb}<input data-nl="${k}" value="${esc(nl[k]??(k==='raio'?'150':''))}" ${extra||''}></label>`;
+  return `<section class="col" style="flex-basis:100%;gap:16px">
+   <div class="row between"><div><h1 style="font-size:28px">PDVs</h1><p style="margin:6px 0 0;font-size:17px;color:#475467">Clique num PDV para ver as marcas atendidas nele e vincular novas.</p></div>${ui.novaMerc?'':'<button class="btn" data-a="novaMercTog">+ Cadastrar PDV</button>'}</div>${msgs()}
+   ${ui.novaMerc?`<div class="card" style="border:2px solid #0B6E4F"><h2 style="font-size:20px">Cadastrar PDV</h2>
+     <div class="row">${inp('nome','Nome do PDV')}${inp('rede','Rede / bandeira')}</div>
+     <div class="row">${inp('cidade','Cidade')}<label class="f" style="flex:0 1 110px">UF<input data-nl="uf" maxlength="2" value="${esc(nl.uf||'')}" style="text-transform:uppercase"></label>${inp('raio','Raio do check-in (m)','type="number" min="30"')}</div>
+     <div class="row" style="align-items:flex-end">${inp('lat','Latitude','id="lojaLat"')}${inp('lng','Longitude','id="lojaLng"')}<button type="button" class="btn ghost" data-a="minhaPos">Usar minha localização</button></div><span id="geoMsg" class="muted"></span>
+     <div class="row"><button class="btn" data-a="salvarMercSolo">Salvar PDV</button><button class="lnk" data-a="novaMercTog">cancelar</button></div></div>`:''}
+   <div class="card"><div class="row" style="align-items:flex-end"><label class="f" style="flex:2 1 260px">Buscar PDV<input placeholder="Nome, rede ou cidade" value="${esc(ui.mercQ||'')}" data-a="mercQ"></label>
+    <label class="f" style="flex:1 1 140px">Situação<select data-a="mercSt"><option value="ativos" ${ui.mercSt!=='inativos'&&ui.mercSt!=='todos'?'selected':''}>Ativos</option><option value="inativos" ${ui.mercSt==='inativos'?'selected':''}>Inativos</option><option value="todos" ${ui.mercSt==='todos'?'selected':''}>Todos</option></select></label></div></div>
+   <div class="card" style="padding:0"><div class="tbl"><table><thead><tr><th>PDV</th><th>Rede</th><th>Cidade</th><th>Raio</th><th>Marcas atendidas</th><th>Situação</th></tr></thead><tbody>
+   ${ls.map(l=>{const cs=S.marcas.filter(m=>(m.lojas||[]).includes(l.id)).map(m=>({nome:m.nome+' · '+nomeMarca(m.id)}));return `<tr class="click ${l.ativo?'':'off'}" data-a="mercAbrir" data-id="${l.id}"><td><strong>${esc(l.nome)}</strong></td><td>${esc(l.rede)}</td><td>${esc(l.cidade)}</td><td>${l.raio} m</td><td>${(()=>{const mm=S.marcas.filter(m=>(m.lojas||[]).includes(l.id));return mm.length?`<span style="display:flex;gap:6px;align-items:center">${mm.slice(0,4).map(m=>ini(m.nome)).join('')}${mm.length>4?`<span class="muted">+${mm.length-4}</span>`:''}</span>`:'<span class="muted">Nenhuma</span>';})()}</td><td>${st(l.ativo,'Ativo','Inativo')}</td></tr>`;}).join('')||'<tr><td colspan="6" class="muted">Nenhum PDV encontrado.</td></tr>'}
+   </tbody></table></div></div></section>`;
+}
+function telaMercadoFicha(L){
+  const nl=ui.nl||{}, inp=(k,lb,extra)=>`<label class="f" style="flex:1 1 200px">${lb}<input data-nl="${k}" value="${esc(nl[k]??'')}" ${extra||''}></label>`;
+  const cls=S.marcas.filter(m=>(m.lojas||[]).includes(L.id)), outros=S.marcas.filter(m=>m.ativo&&!(m.lojas||[]).includes(L.id));
+  const ex=S.mix[L.id]||[], ov=S.minLoja[L.id]||{};
+  const linhaMarca=c=>{const cats=[c],sk=S.skus.filter(x=>x.ativo&&x.marcaId===c.id),vende=sk.filter(x=>!ex.includes(x.id)),open=ui.mercCli===c.id;
+    return `<div style="border:1px solid ${open?'#0B6E4F':'#EAECF0'};border-radius:12px;overflow:hidden"><div class="row" style="padding:12px 16px;gap:12px">${ini(c.nome)}<div style="flex:1 1 240px"><strong style="font-size:17px">${esc(c.nome)}</strong> <span class="muted">· ${esc(nomeMarca(c.id))}</span><div class="muted"><strong style="color:#101828">${vende.length}</strong> de ${sk.length} produtos vendidos neste PDV</div></div>
+     <button class="btn ${open?'':'ghost'}" data-a="mercCli" data-id="${c.id}">${open?'Fechar produtos':'Produtos neste PDV'}</button><button class="btn ghost" data-a="carAbrir" data-id="${c.clienteId}" data-m="${c.id}">Editar marca</button><button class="lnk" style="color:#B42318" data-a="mercDesvincular" data-id="${c.id}">desvincular</button></div>
+     ${open?`<div style="border-top:1px solid #EAECF0;padding:12px 16px;display:flex;flex-direction:column;gap:8px;background:#F9FAFB">${cats.map(m=>`<div class="row between"><strong>Produtos</strong><span class="row"><button class="lnk" data-a="catTudo" data-id="${m.id}" data-v="1">vende tudo</button><button class="lnk" data-a="catTudo" data-id="${m.id}" data-v="0">não vende nada</button></span></div>
+      ${sk.filter(x=>x.marcaId===m.id).map(x=>{const tem=!ex.includes(x.id),o=ov[x.id];return `<div class="row" style="gap:12px"><button class="pill ${tem?'ok':'gray'}" style="border:0;cursor:pointer;font-size:14px;padding:8px 12px;min-width:110px" data-a="mixToggle" data-id="${x.id}">${tem?'✓ Vende':'Não vende'}</button><span style="flex:1 1 200px;${tem?'':'color:#667085'}">${esc(x.nome)}</span>${tem?`<label style="display:flex;align-items:center;gap:6px;font-size:14px">Mín. aqui <input type="number" min="0" value="${o!=null?o:x.min}" data-b="minLoja" data-id="${x.id}" style="width:72px;height:36px"></label>${o!=null?'<span class="pill warn">só aqui</span>':''}`:''}</div>`;}).join('')}`).join('')||'<p class="muted">Esta marca ainda não tem produtos cadastrados.</p>'}</div>`:''}</div>`;};
+  return `<section class="col" style="flex-basis:100%;gap:16px">
+   <button class="lnk" style="font-size:17px;align-self:flex-start" data-a="mercVoltar">‹ PDVs</button>
+   <div class="row between"><h1 style="font-size:28px">${esc(L.nome)} ${L.ativo?'':'<span class="pill gray">Inativo</span>'}</h1><button class="lnk" style="color:#B42318" data-a="lojaAtivo" data-id="${L.id}">${L.ativo?'Inativar PDV':'Reativar PDV'}</button></div>${msgs()}
+   <div class="card"><h2 style="font-size:20px">Dados do PDV</h2>
+    <div class="row">${inp('nome','Nome do PDV')}${inp('rede','Rede / bandeira')}</div>
+    <div class="row">${inp('cidade','Cidade')}<label class="f" style="flex:0 1 110px">UF<input data-nl="uf" maxlength="2" value="${esc(nl.uf||'')}" style="text-transform:uppercase"></label>${inp('raio','Raio do check-in (m)','type="number" min="30"')}</div>
+    <div class="row" style="align-items:flex-end">${inp('lat','Latitude','id="lojaLat"')}${inp('lng','Longitude','id="lojaLng"')}<button type="button" class="btn ghost" data-a="minhaPos">Usar minha localização</button></div><span id="geoMsg" class="muted"></span>
+    <div><button class="btn" data-a="salvarDadosMerc">Salvar dados do PDV</button></div></div>
+   <div class="card"><div class="row between"><h2 style="font-size:20px">Marcas atendidas neste PDV (${cls.length})</h2></div>
+    ${cls.map(linhaMarca).join('')||'<p class="muted">Nenhuma marca atendida neste PDV ainda.</p>'}
+    <div style="border-top:1px solid #EAECF0;padding-top:12px;display:flex;flex-direction:column;gap:10px">
+     ${outros.length?`<div class="row" style="align-items:flex-end"><label class="f" style="flex:1 1 260px">Vincular marca já cadastrada<select id="mercVinc"><option value="">Escolha…</option>${outros.map(c=>`<option value="${c.id}">${esc(c.nome)} · ${esc(nomeMarca(c.id))}</option>`).join('')}</select></label><button class="btn ghost" data-a="mercVincular">Vincular</button></div>`:''}
+     <div class="row" style="align-items:flex-end"><label class="f" style="flex:1 1 260px">Cliente novo, ainda não cadastrado (cria o cliente e a marca com o mesmo nome)<input id="mercNovaMarca" placeholder="Nome do cliente / marca"></label><button class="btn ghost" data-a="mercNovaMarca">Cadastrar e vincular</button></div>
+     <p class="muted">Ao vincular, a marca começa vendendo todos os produtos dela neste PDV. Ajuste em "Produtos neste PDV".</p></div></div>
+   ${ui.confMerc2?modalConfMerc2(L,cls):''}</section>`;
+}
+function modalConfMerc2(L,cls){
+  return `<div class="ov" style="align-items:flex-start;overflow:auto"><div class="card" role="dialog" aria-label="Confirmar alteração do PDV" style="width:100%;max-width:560px;margin:60px auto;gap:14px">
+   <div style="display:flex;gap:12px;align-items:flex-start"><span class="insic warn" style="flex:none">!</span><div><h2 style="font-size:20px">Essa alteração vale para todas as marcas deste PDV</h2><p class="muted" style="margin-top:4px">${esc(L.nome)} atende ${cls.length} marcas. Os dados novos aparecem para todas elas.</p></div></div>
+   <div style="border:1px solid #EAECF0;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px"><strong style="font-size:13px;color:#475467;text-transform:uppercase;letter-spacing:.04em">Marcas vinculadas</strong>${cls.map(c=>`<div style="font-size:15px">• ${esc(c.nome)} · ${esc(nomeMarca(c.id))}</div>`).join('')}</div>
+   <div class="row"><button class="btn" data-a="salvarDadosMercOk">Sim, alterar para todas</button><button class="btn ghost" data-a="confMerc2Fechar">Voltar e revisar</button></div></div></div>`;
+}
+function lerNlDeLoja(l){const cid=(l.cidade||'').split('/');return {nome:l.nome,rede:l.rede,cidade:cid[0],uf:l.uf||cid[1]||'',raio:String(l.raio),lat:String(l.lat),lng:String(l.lng)};}
+function validaNl(n){const req=['nome','rede','cidade','uf','raio','lat','lng'];const falta=req.filter(k=>!String(n[k]||'').trim());if(falta.length)return 'Preencha: '+falta.map(k=>({nome:'nome',rede:'rede/bandeira',cidade:'cidade',uf:'UF',raio:'raio',lat:'latitude',lng:'longitude'}[k])).join(', ')+'.';
+  const la=parseFloat(String(n.lat).replace(',','.')),ln=parseFloat(String(n.lng).replace(',','.'));if(!isFinite(la)||!isFinite(ln)||Math.abs(la)>90||Math.abs(ln)>180)return 'Latitude/longitude inválidas.';return '';}
+function aplicaNl(l,n){const uf=String(n.uf).trim().toUpperCase();Object.assign(l,{nome:n.nome.trim(),rede:n.rede.trim(),cidade:`${n.cidade.trim()}/${uf}`,uf,lat:parseFloat(String(n.lat).replace(',','.')),lng:parseFloat(String(n.lng).replace(',','.')),raio:+n.raio||150});}
