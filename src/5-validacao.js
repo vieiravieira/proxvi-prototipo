@@ -11,9 +11,9 @@ function telaValidacao(){
   const lista=ui.valTab==='fila'?fila:ref;
   const cartao=x=>{const hot=x.status==='Em análise'&&horasDesde(x.analiseDesde)>=24;const n=Object.keys(x.skus).length;
     return `<div class="ins" style="${hot?'border:2px solid #E4A39C;background:#FFF8F7':''}"><div style="flex:1 1 320px;display:flex;flex-direction:column;gap:4px"><strong style="font-size:20px">${esc(nomeLoja(x.lojaId))} · ${br(x.data)}</strong><span style="font-size:17px;color:#475467">${esc(nomeProm(quem(x)))} · ${cliNomes(x.marcas).map(esc).join(', ')} · ${n} produto${n!==1?'s':''}</span>
-    ${x.status==='Em análise'?`<span style="font-size:16px;font-weight:600;color:${hot?'#9B1C12':'#475467'}">${hot?'Parada há '+tempoTxt(x.analiseDesde)+' — o cliente está esperando':'Chegou há '+tempoTxt(x.analiseDesde)}</span>`:`<span style="font-size:16px;color:#9B1C12;font-weight:600">Refazer: ${x.refazer.map(id=>esc(get('skus',id)?.nome)).join(', ')}</span>`}</div>
+    ${x.status==='Em análise'?`<span style="font-size:16px;font-weight:600;color:${hot?'#9B1C12':'#475467'}">${hot?'Parada há '+tempoTxt(x.analiseDesde)+' — a marca está esperando':'Chegou há '+tempoTxt(x.analiseDesde)}</span>`:`<span style="font-size:16px;color:#9B1C12;font-weight:600">Refazer: ${x.refazer.map(id=>esc(get('skus',id)?.nome)).join(', ')}</span>`}</div>
     <button class="act" data-a="abrirVal" data-id="${x.id}">${x.status==='Em análise'?'Revisar':'Ver'}</button></div>`;};
-  return `<section class="col" style="flex-basis:100%;gap:18px"><div><h1 style="font-size:28px">Aprovar visitas</h1><p style="margin:6px 0 0;font-size:18px;color:#475467">O cliente só vê a visita depois que você aprova.</p></div>${msgs()}
+  return `<section class="col" style="flex-basis:100%;gap:18px"><div><h1 style="font-size:28px">Aprovar visitas</h1><p style="margin:6px 0 0;font-size:18px;color:#475467">A marca só vê a visita depois que você aprova.</p></div>${msgs()}
   <div class="perbtn" style="align-self:flex-start"><button class="${ui.valTab==='fila'?'on':''}" data-a="valTab" data-k="fila">Esperando você (${fila.length})</button><button class="${ui.valTab==='ref'?'on':''}" data-a="valTab" data-k="ref">Com o promotor para refazer (${ref.length})</button></div>
   ${lista.map(cartao).join('')||`<div class="ins"><span class="insic ok">✓</span><p><strong>${ui.valTab==='fila'?'Nenhuma visita esperando aprovação.':'Nada com o promotor para refazer.'}</strong></p></div>`}</section>`;
 }
@@ -66,5 +66,5 @@ function concluirVal(v){
   const t=agora();
   if(rep.length){v.status='Refazer';v.refazer=rep;v.hist.push({t,txt:`Reprovada: ${rep.length} SKU(s) para refazer`});log(`Reprovou ${rep.length} SKU(s) da visita em ${nomeLoja(v.lojaId)} (${br(v.data)})`);}
   else{v.status='Aprovada';v.aprovadaEm=t;v.hist.push({t,txt:'Aprovada pelo gestor'});log(`Aprovou a visita em ${nomeLoja(v.lojaId)} (${br(v.data)})`);}
-  ui.erro='';ui.msg=v.status==='Aprovada'?'Visita aprovada. O cliente já pode ver.':'Visita devolvida ao promotor para refazer.';ui.valId=null;
+  ui.erro='';ui.msg=v.status==='Aprovada'?'Visita aprovada. A marca já pode ver.':'Visita devolvida ao promotor para refazer.';ui.valId=null;
 }

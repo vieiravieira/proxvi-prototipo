@@ -307,11 +307,11 @@ function seed(){
   const c1=uid(),c2=uid(),c3=uid(),mC=uid(),mA=uid(),mD=mA,mB=uid(),a1=uid(),a2=uid(),b1=uid(),l1=uid(),l2=uid(),p1=uid(),p2=uid(),p3=uid(),p4=uid();
   const S={
     agencias:[{id:uid(),nome:'Agência Exemplo',cnpj:'00.000.000/0001-00',plano:'Profissional',limite:10,valor:'',status:'Ativa',gestor:'gestor@agenciaexemplo.com.br'}],
-    clientes:[{id:c1,visitasMes:16,valorMes:3500,nome:'Cliente Exemplo 1',cnpj:'00.000.000/0001-01',endereco:'Rua Exemplo, 10 — Itajaí/SC',contato:'Contato Exemplo 1',telefone:'(47) 90000-1001',email:'trade@cliente1.com.br',ativo:true,lojas:[l1,l2]},{id:c2,visitasMes:12,valorMes:2400,nome:'Cliente Exemplo 2',cnpj:'00.000.000/0001-02',endereco:'Av. Exemplo, 200 — Blumenau/SC',contato:'Contato Exemplo 2',telefone:'(47) 90000-1002',email:'trade@cliente2.com.br',ativo:true,lojas:[l1,l2]},{id:c3,visitasMes:4,valorMes:900,nome:'Cliente Exemplo 3',cnpj:'00.000.000/0001-03',endereco:'Rua Exemplo, 30 — Itajaí/SC',contato:'Contato Exemplo 3',telefone:'(47) 90000-1003',email:'trade@cliente3.com.br',ativo:true,lojas:[l2]}],
+    clientes:[{id:c1,visitasMes:16,valorMes:3500,nome:'Marca Exemplo 1',cnpj:'00.000.000/0001-01',endereco:'Rua Exemplo, 10 — Itajaí/SC',contato:'Contato Exemplo 1',telefone:'(47) 90000-1001',email:'trade@marca1.com.br',ativo:true,lojas:[l1,l2]},{id:c2,visitasMes:12,valorMes:2400,nome:'Marca Exemplo 2',cnpj:'00.000.000/0001-02',endereco:'Av. Exemplo, 200 — Blumenau/SC',contato:'Contato Exemplo 2',telefone:'(47) 90000-1002',email:'trade@marca2.com.br',ativo:true,lojas:[l1,l2]},{id:c3,visitasMes:4,valorMes:900,nome:'Marca Exemplo 3',cnpj:'00.000.000/0001-03',endereco:'Rua Exemplo, 30 — Itajaí/SC',contato:'Contato Exemplo 3',telefone:'(47) 90000-1003',email:'trade@marca3.com.br',ativo:true,lojas:[l2]}],
     mix:{[l2]:[a2]},minLoja:{},
-    marcas:[{id:mA,clienteId:c1,nome:'Cliente Exemplo 1',formId:'fpos',ativo:true,lojas:[l1,l2]},{id:mB,clienteId:c2,nome:'Cliente Exemplo 2',ativo:true,lojas:[l1,l2]},{id:mC,clienteId:c3,nome:'Cliente Exemplo 3',ativo:true,lojas:[l2]}],
+    marcas:[{id:mA,clienteId:c1,nome:'Marca Exemplo 1',formId:'fpos',ativo:true,lojas:[l1,l2]},{id:mB,clienteId:c2,nome:'Marca Exemplo 2',ativo:true,lojas:[l1,l2]},{id:mC,clienteId:c3,nome:'Marca Exemplo 3',ativo:true,lojas:[l2]}],
     skus:[{id:a1,marcaId:mA,ean:'7890000000001',cat:'Energético',nome:'Energético Tradicional 473 ml',min:12,ativo:true},{id:a2,marcaId:mA,ean:'7890000000002',cat:'Energético',nome:'Energético Tropical 473 ml',min:6,ativo:true},{id:b1,marcaId:mB,ean:'7890000000101',cat:'Cerveja',nome:'Cerveja Pilsen 350 ml',min:20,ativo:true},{id:uid(),marcaId:mD,ean:'7890000000301',cat:'Isotônico',nome:'Isotônico Limão 500 ml',min:8,ativo:true},{id:uid(),marcaId:mC,ean:'7890000000201',cat:'Água',nome:'Água Mineral 500 ml',min:10,ativo:true}],
-    usuarios:[{id:uid(),clienteId:c1,nome:'Contato Cliente 1',email:'contato@cliente1.com.br',status:'Ativo'},{id:uid(),clienteId:c2,nome:'Contato Cliente 2',email:'contato@cliente2.com.br',status:'Convite pendente'}],
+    usuarios:[{id:uid(),clienteId:c1,nome:'Contato Marca 1',email:'contato@marca1.com.br',status:'Ativo'},{id:uid(),clienteId:c2,nome:'Contato Marca 2',email:'contato@marca2.com.br',status:'Convite pendente'}],
     promotores:[{id:p1,nome:'Promotor Exemplo 1',cel:'(47) 90000-0001',email:'promotor1@email.com',marcas:[c1,c2],ativo:true,sexo:'F',nasc:'1995-03-10',vinculo:'CLT',valor:0,entrada:'2025-02-01'},{id:p2,nome:'Promotor Exemplo 2',cel:'(47) 90000-0002',email:'promotor2@email.com',marcas:[c1],ativo:true,sexo:'M',nasc:'2003-07-22',vinculo:'Diarista',valor:80,entrada:'2026-06-15'},{id:p3,nome:'Promotor Avulso 3',cel:'(47) 90000-0003',email:'promotor3@email.com',marcas:[c1,c2,c3],ativo:true,sexo:'F',nasc:'1988-11-02',vinculo:'MEI',cnpj:'00.000.000/0001-33',valor:95,entrada:'2026-01-10'},{id:p4,nome:'Promotor Exemplo 4',cel:'(47) 90000-0004',email:'promotor4@email.com',marcas:[c2],ativo:false,sexo:'M',nasc:'1979-05-30',vinculo:'Freelancer',valor:70,entrada:'2025-08-01',inativoEm:'2026-10-31',motivo:'Pediu desligamento'}],
     lojas:[{id:l1,nome:'PDV Exemplo Centro',rede:'Rede X',cidade:'Itajaí/SC',lat:-26.9078,lng:-48.6619,raio:150,ativo:true},{id:l2,nome:'PDV Exemplo Bairro',rede:'Rede Y',cidade:'Itajaí/SC',lat:-26.9160,lng:-48.6700,raio:200,ativo:true}],
     forms:[
@@ -408,7 +408,7 @@ function doRender(){
 function login(){
   return `<div class="login"><div class="l"><div class="brand"><div class="mark">P</div>PROXVI</div>
   <div style="max-width:460px;display:flex;flex-direction:column;gap:14px"><h1 style="font-size:28px;line-height:1.1">Gestão de promotores para agências de trade marketing</h1>
-  <p style="margin:0;color:#C5D0DC;font-size:17px;line-height:1.5">Agenda, execução no PDV, validação e relatórios por cliente — num só lugar.</p><ul style="list-style:none;padding:0;margin:8px 0 0;display:flex;flex-direction:column;gap:12px"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Check-in por GPS e fotos só pela câmera ao vivo: fim das visitas “de fachada”.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Validação por produto antes do cliente ver — a imagem da sua agência protegida.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Conformidade, no-show e ruptura em tempo real, por cliente e por promotor.</span></li></ul></div>
+  <p style="margin:0;color:#C5D0DC;font-size:17px;line-height:1.5">Agenda, execução no PDV, validação e relatórios por marca — num só lugar.</p><ul style="list-style:none;padding:0;margin:8px 0 0;display:flex;flex-direction:column;gap:12px"><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Check-in por GPS e fotos só pela câmera ao vivo: fim das visitas “de fachada”.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Validação por produto antes da marca ver — a imagem da sua agência protegida.</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Conformidade, no-show e ruptura em tempo real, por marca e por promotor.</span></li></ul></div>
   <p style="margin:0;font-size:13px;color:#9FB0C2">App de exemplo · dados salvos só neste navegador · <button class="lnk" style="color:#9FB0C2" data-a="resetar">restaurar dados de exemplo</button></p></div>
   <div class="r"><div class="card" style="width:100%;max-width:420px;padding:28px;gap:16px">
   <h2 style="font-size:20px">Entrar</h2>${ui.erro?`<div class="err">${esc(ui.erro)}</div>`:''}
@@ -419,7 +419,7 @@ function login(){
    <button data-a="entrar" data-p="admin"><strong>Super Admin</strong><small>dona da plataforma</small></button>
    <button data-a="entrar" data-p="gestor"><strong>Gestor</strong><small>Agência Exemplo</small></button>
    <button data-a="entrar" data-p="promotor"><strong>Promotor</strong><small>app no celular</small></button>
-   <button data-a="entrar" data-p="cliente"><strong>Cliente</strong><small>portal de leitura</small></button>
+   <button data-a="entrar" data-p="cliente"><strong>Marca</strong><small>portal de leitura</small></button>
   </div>
   <div style="border-top:1px solid #E6EBE8;padding-top:14px;font-size:14px;color:#475467">É uma agência e ainda não usa? <a href="#" onclick="return false">Agendar demonstração</a></div>
   </div></div></div>`;
@@ -438,7 +438,7 @@ function admin(){
   if(ui.tela==='agencias'){
     const cls={Ativa:'ok','Em teste':'warn',Suspensa:'bad'};
     m=`<section class="col"><h1 style="font-size:26px">Agências</h1>
-    <div class="card tbl" style="padding:0"><table><thead><tr><th>Agência</th><th>Plano</th><th>Promotores ativos</th><th>Clientes</th><th>Status</th><th></th></tr></thead><tbody>
+    <div class="card tbl" style="padding:0"><table><thead><tr><th>Agência</th><th>Plano</th><th>Promotores ativos</th><th>Marcas</th><th>Status</th><th></th></tr></thead><tbody>
     ${S.agencias.map((a,i)=>{const ativos=i===0?S.promotores.filter(p=>p.ativo).length:0;const marcas=i===0?S.clientes.filter(x=>x.ativo).length:0;
       return `<tr><td><strong>${esc(a.nome)}</strong><div style="font-size:12px;color:#667085">${esc(a.cnpj)}</div></td><td>${esc(a.plano)}</td><td>${ativos} / ${esc(a.limite)}</td><td>${marcas}</td><td><span class="pill ${cls[a.status]}">${a.status}</span></td>
       <td>${a.status==='Suspensa'?`<button class="lnk" data-a="agStatus" data-id="${a.id}" data-v="Ativa">Reativar</button>`:`<button class="lnk" data-a="agStatus" data-id="${a.id}" data-v="Suspensa">Suspender</button>`}</td></tr>`;}).join('')}
@@ -482,7 +482,7 @@ function telaCarteira(){
   return `<section class="col" style="flex-basis:100%;gap:16px">
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px">
    <div class="bigcard"><span class="bl">Marcas</span><span class="bign">${linhas.length}</span></div>
-   ${(()=>{const soma=linhas.reduce((t,x)=>t+x.lj.length,0),rep=soma-merc;const info=['Cada PDV conta 1 vez, mesmo se atender mais de um cliente.'].concat(rep>0?[`Somando marca por marca dariam ${soma}, mas ${rep} ${rep>1?'se repetem':'se repete'}.`]:[]);
+   ${(()=>{const soma=linhas.reduce((t,x)=>t+x.lj.length,0),rep=soma-merc;const info=['Cada PDV conta 1 vez, mesmo se atender mais de uma marca.'].concat(rep>0?[`Somando marca por marca dariam ${soma}, mas ${rep} ${rep>1?'se repetem':'se repete'}.`]:[]);
     return `<div class="bigcard"><span class="bl" style="display:flex;align-items:center;gap:6px">PDVs atendidos <span tabindex="0" role="img" aria-label="Informação" data-tip="${esc(JSON.stringify({t:'Como é contado',i:info,h:1}))}" style="width:18px;height:18px;border-radius:50%;border:1.5px solid #98A2B3;color:#667085;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;cursor:help;font-style:italic;font-family:Georgia,serif">i</span></span><span class="bign">${merc}</span></div>`;})()}
    <div class="bigcard" style="display:none"><span class="bl">Marcas</span><span class="bign">${linhas.reduce((a,x)=>a+x.cats.length,0)}</span></div>
    <div class="bigcard"><span class="bl">Produtos ativos</span><span class="bign">${linhas.reduce((a,x)=>a+x.sk.length,0)}</span></div></div>
@@ -495,7 +495,7 @@ function telaCarteira(){
     const pr=S.promotores.filter(p=>p.ativo&&p.marcas.includes(x.c.id));
     return `<tr class="click ${x.c.ativo?'':'off'}" data-a="carAbrir" data-id="${x.c.id}"><td><strong>${esc(x.c.nome)}</strong><div class="muted">${esc(x.c.cnpj||'sem CNPJ')}</div></td><td>${esc(x.c.contato||'—')}<div class="muted">${esc(x.c.telefone||'')}</div></td><td>${tip('Mercados',x.lj.map(l=>{const L=get('lojas',l);return L.nome+' · '+L.cidade;}))}</td><td>${tip('Produtos',x.sk.map(k=>k.nome))}</td><td>${tip('Promotores',pr.map(p=>p.nome+(p.vinculo?' · '+p.vinculo:'')))}</td><td>${tip('Acesso ao portal',S.usuarios.filter(u=>u.clienteId===x.c.id&&u.status!=='Inativo').map(u=>u.nome+' · '+u.email))}</td><td>${st(x.c.ativo)}</tr>`;}).join('')||'<tr><td colspan="8" class="muted">Nenhuma marca com esses filtros.</td></tr>'}
   </tbody></table></div></div>
-  <p class="muted">Passe o mouse sobre um número para ver a lista. Clique numa marca para abrir a ficha dela. Contratado × entregue e conformidade por período ficam em Relatório dos clientes.</p>
+  <p class="muted">Passe o mouse sobre um número para ver a lista. Clique numa marca para abrir a ficha dela. Contratado × entregue e conformidade por período ficam em Relatório das marcas.</p>
   </section>`;
 }
 function telaClientes(){
@@ -562,7 +562,7 @@ function telaClientes(){
       ${lojasAt.length>1?`<button class="btn ghost" style="align-self:flex-start" data-a="mixTodas">Copiar este ajuste para os outros PDVs</button>`:''}</div>`:''}</div>`;};
   const lojas=`<div style="display:flex;flex-direction:column;gap:8px"><strong style="font-size:16px">Vincular PDV</strong><div class="row" style="align-items:flex-start">${dd}</div>
    ${ui.novaLoja?'':`<span style="font-size:15px;color:#475467">O PDV não está na lista? <button class="lnk" data-a="novaLojaTog">Cadastrar novo PDV</button></span>`}</div>${novaL}
-   ${lojasAt.length?`<p class="muted">Clique em "Editar" para mudar os dados, os produtos ou o estoque mínimo de um PDV.</p>${lojasAt.map(lojaLinha).join('')}`:'<p class="muted">Escolha na lista os PDVs onde a agência atende este cliente, ou cadastre um novo.</p>'}`;
+   ${lojasAt.length?`<p class="muted">Clique em "Editar" para mudar os dados, os produtos ou o estoque mínimo de um PDV.</p>${lojasAt.map(lojaLinha).join('')}`:'<p class="muted">Escolha na lista os PDVs onde a agência atende esta marca, ou cadastre um novo.</p>'}`;
   // 4. portal
   const us=S.usuarios.filter(u=>u.clienteId===c.id);
   const portal=`<form data-f="novoUsuario" class="row"><input name="nome" placeholder="Nome" required style="flex:1 1 160px;width:auto" aria-label="Nome"><input name="email" type="email" placeholder="E-mail" required style="flex:2 1 200px;width:auto" aria-label="E-mail"><button class="btn ghost">+ Convidar</button></form>
@@ -616,8 +616,8 @@ function marcasDoCliLista(c){const ms=marcasDoCli(c.id);
   return `${ms.map(m=>{const sk=S.skus.filter(s=>s.ativo&&s.marcaId===m.id),ls=S.lojas.filter(l=>(m.lojas||[]).includes(l.id));
    return `<div class="mkcard"><div class="row" style="gap:14px">${ini(m.nome)}<span style="flex:1"><strong style="font-size:18px">${esc(m.nome)}</strong>${m.ativo?'':' <span class="pill gray">Inativa</span>'}</span><button class="btn ghost" data-a="wzAbrir" data-id="${m.id}">Editar marca</button></div>
     <div class="mkline"><span class="mklb">Produtos (${sk.length})</span><span class="mkchips">${sk.map(s=>chip(esc(s.nome),m.id,2)).join('')||chip('+ cadastrar produtos',m.id,2)}</span></div>
-    <div class="mkline"><span class="mklb">PDVs (${ls.length})</span><span class="mkchips">${ls.map(l=>`<button type="button" class="chipb" data-a="pdvIr" data-id="${l.id}">${esc(l.nome)} <span class="muted">· ${esc(l.cidade)}</span></button>`).join('')||'<span class="muted" style="padding-top:6px">Nenhum — vincule em PDVs e marcas.</span>'}</span></div></div>`;}).join('')||'<p class="muted">Este cliente ainda não tem marca.</p>'}
-  <button class="btn ghost" style="align-self:flex-start" data-a="wzNovo" data-cli="${c.id}">+ Nova marca para este cliente</button>`;}
+    <div class="mkline"><span class="mklb">PDVs (${ls.length})</span><span class="mkchips">${ls.map(l=>`<button type="button" class="chipb" data-a="pdvIr" data-id="${l.id}">${esc(l.nome)} <span class="muted">· ${esc(l.cidade)}</span></button>`).join('')||'<span class="muted" style="padding-top:6px">Nenhum — vincule em PDVs e marcas.</span>'}</span></div></div>`;}).join('')||'<p class="muted">Esta marca ainda não tem marca.</p>'}
+  <button class="btn ghost" style="align-self:flex-start" data-a="wzNovo" data-cli="${c.id}">+ Nova marca para esta marca</button>`;}
 function secMarcas(c,novaL){
   if(ui.formEd)return `<div style="border:2px solid #0B6E4F;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px;max-width:640px">${formEditor()}</div>`;
   const ms=marcasDoCli(c.id), fs=S.forms.filter(f=>f.ativo&&!f.geral);
@@ -649,7 +649,7 @@ function secMarcas(c,novaL){
       :'<p class="muted">Cadastre pelo menos um produto antes de vincular os PDVs.</p>'}
      </div></div>`;};
   return `<form data-f="novaMarca" class="row"><input name="nome" placeholder="Nome da marca (ex.: Opa Bier)" required style="flex:0 1 320px;width:auto" aria-label="Nome da nova marca"><button class="btn">+ Adicionar marca</button></form>
-   ${ms.map(bloco).join('')||'<p class="muted">Adicione a primeira marca deste cliente.</p>'}
+   ${ms.map(bloco).join('')||'<p class="muted">Adicione a primeira marca desta marca.</p>'}
    <p class="muted">Ordem: 1) cadastre os produtos da marca, 2) escolha os PDVs. Contou menos que o mínimo = Ruptura. Formulário geral (todas as visitas): ${S.forms.filter(f=>f.ativo&&f.geral).map(f=>`<button class="lnk" data-a="editForm" data-id="${f.id}">${esc(f.nome)}</button>`).join(', ')||'nenhum'}.</p>`;
 }
 const ICO_PDV='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l2-5h14l2 5M4 9v11h16V9M9 20v-6h6v6"/></svg>';
@@ -702,8 +702,8 @@ function modalConfMercado(){
   const l=get('lojas',ui.editLoja), cls=S.clientes.filter(c=>c.lojas.includes(l.id)), n=ui.nl||{};
   const mud=[['nome','Nome'],['rede','Rede / bandeira'],['cidade','Cidade'],['uf','UF'],['raio','Raio do check-in'],['lat','Latitude'],['lng','Longitude']].filter(([k])=>{const atual=k==='cidade'?(l.cidade||'').split('/')[0]:k==='uf'?(l.uf||(l.cidade||'').split('/')[1]||''):String(l[k]);return String(n[k]??'').trim().toUpperCase()!==String(atual).trim().toUpperCase();});
   return `<div class="ov" style="align-items:flex-start;overflow:auto"><div class="card" role="dialog" aria-label="Confirmar alteração do PDV" style="width:100%;max-width:560px;margin:60px auto;gap:14px">
-   <div style="display:flex;gap:12px;align-items:flex-start"><span class="insic warn" style="flex:none">!</span><div><h2 style="font-size:20px">Essa alteração vale para todos os clientes deste PDV</h2><p class="muted" style="margin-top:4px">${esc(l.nome)} é usado por ${cls.length} clientes. Mudar ${mud.map(m=>m[1].toLowerCase()).join(', ')} muda para todos eles.</p></div></div>
-   <div style="border:1px solid #EAECF0;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px"><strong style="font-size:13px;color:#475467;text-transform:uppercase;letter-spacing:.04em">Clientes vinculados</strong>${cls.map(c=>`<div style="font-size:15px">• ${esc(c.nome)}${c.id===ui.cliSel?' <span class="muted">(este cliente)</span>':''}</div>`).join('')}</div>
+   <div style="display:flex;gap:12px;align-items:flex-start"><span class="insic warn" style="flex:none">!</span><div><h2 style="font-size:20px">Essa alteração vale para todas as marcas deste PDV</h2><p class="muted" style="margin-top:4px">${esc(l.nome)} é usado por ${cls.length} clientes. Mudar ${mud.map(m=>m[1].toLowerCase()).join(', ')} muda para todos eles.</p></div></div>
+   <div style="border:1px solid #EAECF0;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px"><strong style="font-size:13px;color:#475467;text-transform:uppercase;letter-spacing:.04em">Marcas vinculadas</strong>${cls.map(c=>`<div style="font-size:15px">• ${esc(c.nome)}${c.id===ui.cliSel?' <span class="muted">(esta marca)</span>':''}</div>`).join('')}</div>
    <p class="muted">Os produtos e mínimos que você marcou valem só para ${esc(get('clientes',ui.cliSel).nome)}.</p>
    <div class="row"><button class="btn" data-a="salvarMercadoOk">Sim, alterar para todos</button><button class="btn ghost" data-a="confMercFechar">Voltar e revisar</button></div></div></div>`;
 }
@@ -714,7 +714,7 @@ function telaPromotores(){
   const ed=get('promotores',ui.editProm);
   const sel=(n,ops,v)=>`<select name="${n}">${ops.map(o=>`<option ${v===o?'selected':''}>${o}</option>`).join('')}</select>`;
   return `<section class="col"><div><p class="muted" style="font-size:16px">${ativos} ativos de ${ag.limite} do plano · ${S.promotores.length-ativos} inativos. Só o promotor ativo conta na cobrança.</p></div>
-  <div class="card tbl" style="padding:0"><table><thead><tr><th>Promotor</th><th>Vínculo</th><th>Idade</th><th>Clientes</th><th>Situação</th><th></th></tr></thead><tbody>
+  <div class="card tbl" style="padding:0"><table><thead><tr><th>Promotor</th><th>Vínculo</th><th>Idade</th><th>Marcas</th><th>Situação</th><th></th></tr></thead><tbody>
   ${S.promotores.map(p=>`<tr class="${p.ativo?'':'off'}"><td><strong>${esc(p.nome)}</strong><div style="font-size:13px;color:#667085">${esc(p.cel)} · ${{F:'Feminino',M:'Masculino'}[p.sexo]||'Sexo não informado'}</div></td><td>${esc(p.vinculo||'—')}${p.valor?`<div class="muted">${brl(p.valor)}/visita</div>`:''}</td><td>${idade(p.nasc)??'—'}</td><td style="white-space:normal">${p.marcas.map(id=>`<span class="tag">${esc(get('clientes',id)?.nome||'—')}</span>`).join('')||'—'}</td><td>${p.ativo?st(true):`<span class="pill gray">Inativo</span><div class="muted">${esc(p.motivo||'')}${p.inativoEm?' · '+br(p.inativoEm):''}</div>`}</td>
   <td><button class="lnk" data-a="editProm" data-id="${p.id}">Editar</button>${p.ativo?'':` · <button class="lnk" data-a="promAtivo" data-id="${p.id}">Reativar</button>`}</td></tr>`).join('')}
   </tbody></table></div></section>
@@ -726,11 +726,11 @@ function telaPromotores(){
   <label class="f">CNPJ (se MEI)<input name="cnpj" value="${esc(ed?.cnpj)}"></label>
   <label class="f">Celular (WhatsApp)<input name="cel" required value="${esc(ed?.cel)}"></label>
   <label class="f">E-mail (login)<input name="email" type="email" required value="${esc(ed?.email)}"></label>
-  <fieldset style="border:1px solid #EAECF0;border-radius:8px;padding:12px;margin:0;display:flex;flex-direction:column;gap:6px"><legend style="font-size:13px;font-weight:600;padding:0 4px">Clientes que atende</legend>
-  ${S.clientes.filter(c=>c.ativo).map(c=>`<label class="chk"><input type="checkbox" name="marcas" value="${c.id}" ${ed&&ed.marcas.includes(c.id)?'checked':''}>${esc(c.nome)}</label>`).join('')||'<span class="muted" style="font-size:14px">Nenhum cliente cadastrado ainda. Pode salvar assim e marcar depois, quando cadastrar os clientes em Cadastro › Clientes.</span>'}</fieldset>
+  <fieldset style="border:1px solid #EAECF0;border-radius:8px;padding:12px;margin:0;display:flex;flex-direction:column;gap:6px"><legend style="font-size:13px;font-weight:600;padding:0 4px">Marcas que atende</legend>
+  ${S.clientes.filter(c=>c.ativo).map(c=>`<label class="chk"><input type="checkbox" name="marcas" value="${c.id}" ${ed&&ed.marcas.includes(c.id)?'checked':''}>${esc(c.nome)}</label>`).join('')||'<span class="muted" style="font-size:14px">Nenhuma marca cadastrada ainda. Pode salvar assim e marcar depois, quando cadastrar as marcas em Cadastro › Clientes.</span>'}</fieldset>
   ${ed?`<div class="row"><label class="f">Situação<select name="ativo"><option value="1" ${ed.ativo?'selected':''}>Ativo</option><option value="0" ${ed.ativo?'':'selected'}>Inativo</option></select></label><label class="f">Motivo (se inativo)${sel('motivo',[''].concat(MOTIVOS),ed.motivo||'')}</label></div>`:''}
   <button class="btn">${ed?'Salvar alterações':'Salvar e enviar convite'}</button>${ed?'<button type="button" class="lnk" data-a="cancelEdit">Cancelar edição</button>':''}</form>
-  <p class="muted" style="font-size:12px">Sexo e idade são usados só nos indicadores da equipe; o cliente nunca vê.</p></aside>`;
+  <p class="muted" style="font-size:12px">Sexo e idade são usados só nos indicadores da equipe; a marca nunca vê.</p></aside>`;
 }
 function telaLojas(){
   return `<section class="col"><div><h1 style="font-size:26px">PDVs</h1><p class="muted">O check-in só é aceito dentro do raio do PDV. PDV nunca é excluído, só inativada.</p></div>
@@ -774,7 +774,7 @@ function telaForms(){
 /* ---------- GESTOR: agenda ---------- */
 function selProm(){return `<label class="f">Promotor<select name="promotorId" required>${S.promotores.filter(p=>p.ativo).map(p=>`<option value="${p.id}">${esc(p.nome)}</option>`).join('')}</select></label>`;}
 function selLoja(){return `<label class="f">PDV<select name="lojaId" required>${S.lojas.filter(l=>l.ativo).map(l=>`<option value="${l.id}">${esc(l.nome)}</option>`).join('')}</select></label>`;}
-function chkMarcas(){return `<fieldset style="border:1px solid #EAECF0;border-radius:8px;padding:10px;margin:0"><legend style="font-size:13px;font-weight:600;padding:0 4px">Clientes da visita</legend><div class="row">${S.clientes.filter(c=>c.ativo).map(c=>`<label class="chk"><input type="checkbox" name="clientes" value="${c.id}">${esc(c.nome)}</label>`).join('')}</div></fieldset>`;}
+function chkMarcas(){return `<fieldset style="border:1px solid #EAECF0;border-radius:8px;padding:10px;margin:0"><legend style="font-size:13px;font-weight:600;padding:0 4px">Marcas da visita</legend><div class="row">${S.clientes.filter(c=>c.ativo).map(c=>`<label class="chk"><input type="checkbox" name="clientes" value="${c.id}">${esc(c.nome)}</label>`).join('')}</div></fieldset>`;}
 function telaAgenda(){
   const H=hoje(), fim=addDias(H,14);
   const ini0=segunda(H);const prox=S.visitas.filter(v=>v.data>=ini0&&v.data<=fim&&v.status!=='Cancelada'&&(v.data>=H||v.status==='Planejada')).sort((a,b)=>(a.data+a.hora)<(b.data+b.hora)?-1:1);
@@ -788,16 +788,16 @@ function telaAgenda(){
     <div class="row"><label class="f">Vale de<input type="date" name="inicio" min="${H}" value="${H}" required></label><label class="f">Até<input type="date" name="fim" min="${H}" value="${addDias(H,30)}" required></label></div>
     <button class="btn">Criar rotina e gerar visitas</button></form>`;
   return `<section class="col"><h1 style="font-size:26px">Agenda</h1>
-   <div class="card"><h2 style="font-size:18px">Rotinas fixas em vigor</h2><div class="tbl"><table><thead><tr><th>Promotor</th><th>PDV</th><th>Clientes</th><th>Dias</th><th>Horário</th><th>Período</th><th></th></tr></thead><tbody>
+   <div class="card"><h2 style="font-size:18px">Rotinas fixas em vigor</h2><div class="tbl"><table><thead><tr><th>Promotor</th><th>PDV</th><th>Marcas</th><th>Dias</th><th>Horário</th><th>Período</th><th></th></tr></thead><tbody>
    ${rots.map(r=>`<tr><td>${esc(nomeProm(r.promotorId))}</td><td>${esc(nomeLoja(r.lojaId))}</td><td>${cliTags(r.marcas)}</td><td>${r.dias.map(d=>DIAS[d]).join(', ')}</td><td>${r.hora}</td><td>${br(r.inicio)} a ${br(r.fim)}</td><td><button class="lnk" data-a="encerrarRotina" data-id="${r.id}">Encerrar</button></td></tr>`).join('')||'<tr><td colspan="7" class="muted">Nenhuma rotina em vigor.</td></tr>'}
    </tbody></table></div></div>
-   <div class="card"><h2 style="font-size:18px">Visitas desta semana e dos próximos 14 dias</h2><div class="tbl"><table><thead><tr><th>Data</th><th>Hora</th><th>Promotor</th><th>PDV</th><th>Clientes</th><th>Origem</th><th>Status</th><th></th></tr></thead><tbody>
+   <div class="card"><h2 style="font-size:18px">Visitas desta semana e dos próximos 14 dias</h2><div class="tbl"><table><thead><tr><th>Data</th><th>Hora</th><th>Promotor</th><th>PDV</th><th>Marcas</th><th>Origem</th><th>Status</th><th></th></tr></thead><tbody>
    ${prox.map(v=>{const pode=v.status==='Planejada';const atr=v.data<H;const cands=S.promotores.filter(p=>p.ativo&&p.id!==quem(v)&&v.marcas.every(m=>p.marcas.includes(cliDaMarca(m)?.id)));
     return `<tr style="${atr?'background:#FFF8F7':''}"><td>${br(v.data)} <span class="muted">${DIAS[new Date(v.data+'T12:00').getDay()]}</span>${atr?'<div><span class="pill bad">Atrasada</span></div>':''}</td><td>${v.hora}</td><td>${v.executorId&&v.executorId!==v.promotorId?`<strong>${esc(nomeProm(v.executorId))}</strong><div class="muted">substituindo ${esc(nomeProm(v.promotorId))}</div>`:esc(nomeProm(v.promotorId))}</td><td>${esc(nomeLoja(v.lojaId))}</td><td>${cliTags(v.marcas)}</td><td>${v.rotinaId?'Rotina':'Avulsa'}</td><td>${pillSt(v.status)}</td>
     <td style="white-space:normal;min-width:200px">${pode?(ui.trocaId===v.id?`<label class="f" style="font-size:13px">Novo promotor<select data-a="trocaSel" data-id="${v.id}"><option value="">Escolha…</option>${cands.map(p=>`<option value="${p.id}">${esc(p.nome)} (${esc(p.vinculo||'')})</option>`).join('')}</select></label>${cands.length?'':'<span class="muted">Ninguém ativo atende esses clientes.</span>'} <button class="lnk" data-a="troca" data-id="${v.id}">fechar</button>`:`<button class="lnk" data-a="troca" data-id="${v.id}">Trocar promotor</button> · <button class="lnk" data-a="cancelarVisita" data-id="${v.id}">Cancelar</button>`):''}</td></tr>`;}).join('')||'<tr><td colspan="8" class="muted">Nada agendado.</td></tr>'}
    </tbody></table></div></div></section>
   <aside class="card"><div class="tabs"><button class="${ui.agTab==='avulsa'?'on':''}" data-a="agTab" data-k="avulsa">Visita avulsa</button><button class="${ui.agTab==='rotina'?'on':''}" data-a="agTab" data-k="rotina">Rotina fixa</button></div>${msgs()}${form}
-  <p class="muted" style="font-size:12px">O sistema recusa cliente que o promotor não atende ou que não é atendido no PDV.</p></aside>`;
+  <p class="muted" style="font-size:12px">O sistema recusa marca que o promotor não atende ou que não é atendido no PDV.</p></aside>`;
 }
 function segunda(d){const x=new Date(d+'T12:00');const w=(x.getDay()+6)%7;return addDias(d,-w);}
 function classifica(v){
@@ -819,13 +819,13 @@ function telaPainel(){
   const ader=x=>x===null?'—':x+'%';
   return `<section class="col" style="flex-basis:100%"><div class="row between"><div><h1 style="font-size:26px">Planejado x realizado</h1><p class="muted">Aderência = realizadas ÷ planejadas até agora (visitas futuras não contam).</p></div>
    <div class="row"><button class="btn ghost" data-a="sem" data-n="-7" aria-label="Semana anterior">‹</button><strong>${br(ini)} a ${br(fim)}</strong><button class="btn ghost" data-a="sem" data-n="7" aria-label="Próxima semana">›</button></div></div>
-   <div class="row"><select data-a="fMarca" style="width:auto" aria-label="Cliente"><option value="">Todos os clientes</option>${S.clientes.map(c=>`<option value="${c.id}" ${ui.fMarca===c.id?'selected':''}>${esc(c.nome)}</option>`).join('')}</select>
+   <div class="row"><select data-a="fMarca" style="width:auto" aria-label="Marca"><option value="">Todas as marcas</option>${S.clientes.map(c=>`<option value="${c.id}" ${ui.fMarca===c.id?'selected':''}>${esc(c.nome)}</option>`).join('')}</select>
    <select data-a="fProm" style="width:auto" aria-label="Promotor"><option value="">Todos os promotores</option>${S.promotores.map(p=>`<option value="${p.id}" ${ui.fProm===p.id?'selected':''}>${esc(p.nome)}</option>`).join('')}</select></div>
    <div class="kpis"><div class="kpi"><b>${c.plan}</b><span>Planejadas</span></div><div class="kpi"><b>${c.realizada}</b><span>Realizadas</span></div><div class="kpi"><b style="color:#9B1C12">${c.naofeita}</b><span>Não feitas</span></div><div class="kpi"><b style="color:#8A4B00">${c.atrasada}</b><span>Atrasadas (hoje)</span></div><div class="kpi"><b style="color:#08523B">${ader(c.ader)}</b><span>Aderência</span></div></div>
    <div class="card"><h2 style="font-size:18px">Por promotor</h2><div class="tbl"><table><thead><tr><th>Promotor</th><th>Planejadas</th><th>Realizadas</th><th>Não feitas</th><th>Atrasadas</th><th>Aderência</th></tr></thead><tbody>
    ${porProm.map(({p,c})=>`<tr><td>${esc(p.nome)}</td><td>${c.plan}</td><td>${c.realizada}</td><td>${c.naofeita}</td><td>${c.atrasada}</td><td><strong>${ader(c.ader)}</strong></td></tr>`).join('')||'<tr><td colspan="6" class="muted">Sem visitas nesta semana.</td></tr>'}
    </tbody></table></div></div>
-   <div class="card"><h2 style="font-size:18px">Visitas da semana</h2><div class="tbl"><table><thead><tr><th>Data</th><th>Hora</th><th>Promotor</th><th>PDV</th><th>Clientes</th><th>Situação</th><th>Status</th></tr></thead><tbody>
+   <div class="card"><h2 style="font-size:18px">Visitas da semana</h2><div class="tbl"><table><thead><tr><th>Data</th><th>Hora</th><th>Promotor</th><th>PDV</th><th>Marcas</th><th>Situação</th><th>Status</th></tr></thead><tbody>
    ${vs.sort((a,b)=>(a.data+a.hora)<(b.data+b.hora)?-1:1).map(v=>`<tr><td>${br(v.data)}</td><td>${v.hora}</td><td>${esc(nomeProm(v.promotorId))}</td><td>${esc(nomeLoja(v.lojaId))}</td><td>${cliTags(v.marcas)}</td><td>${CL[classifica(v)]||'<span class="muted">A fazer</span>'}</td><td>${pillSt(v.status)}</td></tr>`).join('')||'<tr><td colspan="7" class="muted">Nada nesta semana.</td></tr>'}
    </tbody></table></div></div></section>`;
 }
@@ -977,9 +977,9 @@ function telaValidacao(){
   const lista=ui.valTab==='fila'?fila:ref;
   const cartao=x=>{const hot=x.status==='Em análise'&&horasDesde(x.analiseDesde)>=24;const n=Object.keys(x.skus).length;
     return `<div class="ins" style="${hot?'border:2px solid #E4A39C;background:#FFF8F7':''}"><div style="flex:1 1 320px;display:flex;flex-direction:column;gap:4px"><strong style="font-size:20px">${esc(nomeLoja(x.lojaId))} · ${br(x.data)}</strong><span style="font-size:17px;color:#475467">${esc(nomeProm(quem(x)))} · ${cliNomes(x.marcas).map(esc).join(', ')} · ${n} produto${n!==1?'s':''}</span>
-    ${x.status==='Em análise'?`<span style="font-size:16px;font-weight:600;color:${hot?'#9B1C12':'#475467'}">${hot?'Parada há '+tempoTxt(x.analiseDesde)+' — o cliente está esperando':'Chegou há '+tempoTxt(x.analiseDesde)}</span>`:`<span style="font-size:16px;color:#9B1C12;font-weight:600">Refazer: ${x.refazer.map(id=>esc(get('skus',id)?.nome)).join(', ')}</span>`}</div>
+    ${x.status==='Em análise'?`<span style="font-size:16px;font-weight:600;color:${hot?'#9B1C12':'#475467'}">${hot?'Parada há '+tempoTxt(x.analiseDesde)+' — a marca está esperando':'Chegou há '+tempoTxt(x.analiseDesde)}</span>`:`<span style="font-size:16px;color:#9B1C12;font-weight:600">Refazer: ${x.refazer.map(id=>esc(get('skus',id)?.nome)).join(', ')}</span>`}</div>
     <button class="act" data-a="abrirVal" data-id="${x.id}">${x.status==='Em análise'?'Revisar':'Ver'}</button></div>`;};
-  return `<section class="col" style="flex-basis:100%;gap:18px"><div><h1 style="font-size:28px">Aprovar visitas</h1><p style="margin:6px 0 0;font-size:18px;color:#475467">O cliente só vê a visita depois que você aprova.</p></div>${msgs()}
+  return `<section class="col" style="flex-basis:100%;gap:18px"><div><h1 style="font-size:28px">Aprovar visitas</h1><p style="margin:6px 0 0;font-size:18px;color:#475467">A marca só vê a visita depois que você aprova.</p></div>${msgs()}
   <div class="perbtn" style="align-self:flex-start"><button class="${ui.valTab==='fila'?'on':''}" data-a="valTab" data-k="fila">Esperando você (${fila.length})</button><button class="${ui.valTab==='ref'?'on':''}" data-a="valTab" data-k="ref">Com o promotor para refazer (${ref.length})</button></div>
   ${lista.map(cartao).join('')||`<div class="ins"><span class="insic ok">✓</span><p><strong>${ui.valTab==='fila'?'Nenhuma visita esperando aprovação.':'Nada com o promotor para refazer.'}</strong></p></div>`}</section>`;
 }
@@ -1032,7 +1032,7 @@ function concluirVal(v){
   const t=agora();
   if(rep.length){v.status='Refazer';v.refazer=rep;v.hist.push({t,txt:`Reprovada: ${rep.length} SKU(s) para refazer`});log(`Reprovou ${rep.length} SKU(s) da visita em ${nomeLoja(v.lojaId)} (${br(v.data)})`);}
   else{v.status='Aprovada';v.aprovadaEm=t;v.hist.push({t,txt:'Aprovada pelo gestor'});log(`Aprovou a visita em ${nomeLoja(v.lojaId)} (${br(v.data)})`);}
-  ui.erro='';ui.msg=v.status==='Aprovada'?'Visita aprovada. O cliente já pode ver.':'Visita devolvida ao promotor para refazer.';ui.valId=null;
+  ui.erro='';ui.msg=v.status==='Aprovada'?'Visita aprovada. A marca já pode ver.':'Visita devolvida ao promotor para refazer.';ui.valId=null;
 }
 
 /* ---------- RELATÓRIOS (gestor) e PORTAL DA MARCA ---------- */
@@ -1079,16 +1079,16 @@ function blocoEntrega(r){
   const T=k=>L.reduce((a,l)=>a+(typeof k==='function'?k(l):l[k]),0);
   const pc=(a,b)=>b?Math.round(a/b*100):null;
   return `<div class="card"><div><h2 style="font-size:20px">Contratado × entregue</h2><p class="muted">Período de ${br(r.de)} a ${br(ate)} (${nd} dia${nd>1?'s':''}). Contratadas e valor do contrato são proporcionais ao período. Não conforme = feita com atraso ou por substituto.</p></div>
-   <div class="tbl"><table><thead><tr><th>Cliente</th><th>Contratadas</th><th>Feitas</th><th>Conforme</th><th>Não conforme</th><th>No-show</th><th>Entregue</th><th>Contrato × custo diárias</th></tr></thead><tbody>
-   ${L.map(l=>{const e=pc(l.feitas,l.contr);return `<tr class="click" data-a="carAbrir" data-id="${l.c.id}"><td><strong>${esc(l.c.nome)}</strong></td><td>${l.contr||'—'}</td><td>${l.feitas}</td><td style="color:#067647;font-weight:600">${l.x.conforme}</td><td style="color:#B54708;font-weight:600">${l.x.atraso+l.x.subst}</td><td style="color:#B42318;font-weight:600">${l.x.noshow}</td><td><strong style="color:${cor(e)}">${e===null?'—':e+'%'}</strong></td><td>${l.valor?brl(l.valor):'—'}<div class="muted">custo ${brl(l.custo)}</div></td></tr>`;}).join('')||'<tr><td colspan="8" class="muted">Nenhum cliente.</td></tr>'}
+   <div class="tbl"><table><thead><tr><th>Marca</th><th>Contratadas</th><th>Feitas</th><th>Conforme</th><th>Não conforme</th><th>No-show</th><th>Entregue</th><th>Contrato × custo diárias</th></tr></thead><tbody>
+   ${L.map(l=>{const e=pc(l.feitas,l.contr);return `<tr class="click" data-a="carAbrir" data-id="${l.c.id}"><td><strong>${esc(l.c.nome)}</strong></td><td>${l.contr||'—'}</td><td>${l.feitas}</td><td style="color:#067647;font-weight:600">${l.x.conforme}</td><td style="color:#B54708;font-weight:600">${l.x.atraso+l.x.subst}</td><td style="color:#B42318;font-weight:600">${l.x.noshow}</td><td><strong style="color:${cor(e)}">${e===null?'—':e+'%'}</strong></td><td>${l.valor?brl(l.valor):'—'}<div class="muted">custo ${brl(l.custo)}</div></td></tr>`;}).join('')||'<tr><td colspan="8" class="muted">Nenhuma marca.</td></tr>'}
    ${L.length>1?`<tr style="font-weight:700"><td>Total</td><td>${T('contr')}</td><td>${T('feitas')}</td><td>${T(l=>l.x.conforme)}</td><td>${T(l=>l.x.atraso+l.x.subst)}</td><td>${T(l=>l.x.noshow)}</td><td style="color:${cor(pc(T('feitas'),T('contr')))}">${pc(T('feitas'),T('contr'))===null?'—':pc(T('feitas'),T('contr'))+'%'}</td><td>${brl(T('valor'))}<div class="muted">custo ${brl(T('custo'))}</div></td></tr>`:''}
    </tbody></table></div></div>`;
 }
 function relatorio(modo){
   const d=dadosRel(modo), r=ui.rel;
-  if(!d.marcaId)return '<section class="col"><div class="card"><p class="muted">Nenhum cliente ativo.</p></div></section>';
+  if(!d.marcaId)return '<section class="col"><div class="card"><p class="muted">Nenhuma marca ativa.</p></div></section>';
   const filtros=`<div class="card"><div class="row" style="align-items:flex-end">
-   ${modo==='gestor'?ddMulti('relMarcas','Clientes','Todos os clientes',S.clientes.map(c=>[c.id,c.nome]))+ddMulti('relCats','Categorias','Todas as marcas',d.ms.filter(m=>!ui.relMarcas.length||ui.relMarcas.includes(m.clienteId)).map(m=>[m.id,nomeCM(m.id)])):''}
+   ${modo==='gestor'?ddMulti('relMarcas','Marcas','Todas as marcas',S.clientes.map(c=>[c.id,c.nome])):''}
    <div class="f" style="flex:2 1 360px;display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:500"><span>Período</span><div class="perbtn">${[['7','7 dias'],['30','30 dias'],['mes','Este mês'],['custom','Escolher datas']].map(([k,t])=>`<button class="${(r.per||'30')===k?'on':''}" data-a="relPer" data-k="${k}" style="min-height:44px;font-size:16px;padding:0 14px">${t}</button>`).join('')}</div></div>
    ${r.per==='custom'?`<label class="f" style="flex:1 1 140px">De<input type="date" value="${r.de}" data-a="relF" data-k="de"></label><label class="f" style="flex:1 1 140px">Até<input type="date" value="${r.ate}" data-a="relF" data-k="ate"></label>`:''}
    <label class="f" style="flex:1 1 170px">PDV<select data-a="relF" data-k="loja"><option value="">Todos os PDVs</option>${S.lojas.map(l=>`<option value="${l.id}" ${r.loja===l.id?'selected':''}>${esc(l.nome)}</option>`).join('')}</select></label>
@@ -1097,7 +1097,7 @@ function relatorio(modo){
   const tend=p=>p===null?'<span class="muted">—</span>':p>5?`<span style="color:#08523B;font-weight:600">▲ ${p}%</span>`:p<-5?`<span style="color:#9B1C12;font-weight:600">▼ ${Math.abs(p)}%</span>`:'<span class="muted">● estável</span>';
   const nAt=d.atencao.filter(a=>a.alertas.length).length;
   const atencao=`<div class="card" style="border-color:${nAt?'#E8C08A':'#EAECF0'}"><div class="row between"><div><h2 style="font-size:19px">Pontos de atenção</h2><p class="muted">${nAt?`${nAt} produto(s) pedem atenção.`:'Nenhum alerta no período.'} Estoque atual = soma da última contagem de cada PDV. Tendência = comparação com a contagem anterior.</p></div></div>
-   <div class="tbl"><table><thead><tr><th>Cliente</th><th>Produto</th><th>Estoque atual</th><th>Tendência</th><th>Alertas</th></tr></thead><tbody>
+   <div class="tbl"><table><thead><tr><th>Marca</th><th>Produto</th><th>Estoque atual</th><th>Tendência</th><th>Alertas</th></tr></thead><tbody>
    ${d.atencao.map(a=>`<tr><td><span class="tag">${esc(nomeMarca(a.s.marcaId))}</span><div class="muted">${esc(nomeCat(a.s.marcaId))}</div></td><td><strong>${esc(a.s.nome)}</strong><div class="muted">${a.lojas} loja(s)</div></td><td>${a.atual} un.</td><td>${tend(a.pct)}</td><td style="white-space:normal">${a.alertas.map(([c,t])=>`<span class="pill ${c}" style="margin:0 4px 4px 0;white-space:normal">${esc(t)}</span>`).join('')||'<span class="pill ok">Tudo certo</span>'}</td></tr>`).join('')||'<tr><td colspan="5" class="muted">Sem contagens no período.</td></tr>'}
    </tbody></table></div></div>`;
   let corpo='';
@@ -1120,20 +1120,20 @@ function relatorio(modo){
        ${d.skus.filter(s=>v.skus[s.id]).map(s=>{const x=v.skus[s.id];return `<tr><td>${esc(s.nome)}</td><td>${situacao(x,s)}</td><td style="white-space:normal">${x.tipo==='disp'?x.linhas.map(l=>`${l.qtd} un. · ${br(l.val)}${l.lote?' · lote '+esc(l.lote):''}`).join('<br>'):'—'}</td></tr>`;}).join('')}</tbody></table></div>
        ${fs.map(f=>`<div style="background:#fff;border:1px solid #EAECF0;border-radius:10px;padding:12px"><strong style="font-size:14px">${esc(f.nome)}</strong>${f.campos.map(c=>`<div style="font-size:14px;margin-top:4px"><span class="muted">${esc(c.label)}:</span> ${esc(v.respostas[f.id][c.id]||'—')}</div>`).join('')}</div>`).join('')||'<p class="muted">Sem formulário nesta visita.</p>'}`:''}</div>`;}).join('')||'<p class="muted">Nenhuma visita aprovada no período.</p>';
   }
-  return `<section class="col" style="flex-basis:100%"><div><h1 style="font-size:28px">${modo==='gestor'?'Relatório dos clientes':'Relatório completo'}</h1><p style="margin:6px 0 0;font-size:18px;color:#475467">${d.kpi.vis?`De ${br(r.de)} a ${br(r.ate)}: <strong>${d.kpi.vis} visita${d.kpi.vis>1?'s':''} aprovada${d.kpi.vis>1?'s':''}</strong> em ${d.kpi.lojas} PDV${d.kpi.lojas>1?'s':''}. ${d.atencao.filter(a=>a.alertas.length).length?`<strong>${d.atencao.filter(a=>a.alertas.length).length} produto(s) pedem atenção.</strong>`:'Nenhum produto com problema.'}`:'Nenhuma visita aprovada neste período.'}${modo==='gestor'?' É o mesmo relatório que o cliente vê no portal dele.':''}</p></div>
+  return `<section class="col" style="flex-basis:100%"><div><h1 style="font-size:28px">${modo==='gestor'?'Relatório das marcas':'Relatório completo'}</h1><p style="margin:6px 0 0;font-size:18px;color:#475467">${d.kpi.vis?`De ${br(r.de)} a ${br(r.ate)}: <strong>${d.kpi.vis} visita${d.kpi.vis>1?'s':''} aprovada${d.kpi.vis>1?'s':''}</strong> em ${d.kpi.lojas} PDV${d.kpi.lojas>1?'s':''}. ${d.atencao.filter(a=>a.alertas.length).length?`<strong>${d.atencao.filter(a=>a.alertas.length).length} produto(s) pedem atenção.</strong>`:'Nenhum produto com problema.'}`:'Nenhuma visita aprovada neste período.'}${modo==='gestor'?' É o mesmo relatório que a marca vê no portal dela.':''}</p></div>
    ${filtros}${kpis}${modo==='gestor'?blocoEntrega(r):''}${atencao}<div class="card"><div class="perbtn" style="align-self:flex-start"><button class="${r.tab!=='visita'?'on':''}" data-a="relTab" data-k="sku">Por produto</button><button class="${r.tab==='visita'?'on':''}" data-a="relTab" data-k="visita">Por visita (fotos)</button></div>${corpo}</div></section>`;
 }
 function cliente(){
   const ms=S.clientes.filter(c=>c.ativo);
   if(!ui.cliLogin||!ms.find(c=>c.id===ui.cliLogin))ui.cliLogin=(ms[0]||{}).id;
   ui.ctab=ui.ctab||'resumo';
-  return `<div class="top"><div class="row"><div class="logo-ag">[LOGO DA AGÊNCIA]</div><strong style="font-size:18px">Portal do cliente</strong></div><div class="row"><label class="muted">Ver como (exemplo) <select data-a="cliLogin" style="width:auto;height:38px">${ms.map(x=>`<option value="${x.id}" ${x.id===ui.cliLogin?'selected':''}>${esc(x.nome)}</option>`).join('')}</select></label><button class="lnk" style="font-size:17px" data-a="sair">Sair</button></div></div>
+  return `<div class="top"><div class="row"><div class="logo-ag">[LOGO DA AGÊNCIA]</div><strong style="font-size:18px">Portal da marca</strong></div><div class="row"><label class="muted">Ver como (exemplo) <select data-a="cliLogin" style="width:auto;height:38px">${ms.map(x=>`<option value="${x.id}" ${x.id===ui.cliLogin?'selected':''}>${esc(x.nome)}</option>`).join('')}</select></label><button class="lnk" style="font-size:17px" data-a="sair">Sair</button></div></div>
   <div class="body"><main><div style="flex-basis:100%"><div class="perbtn" style="display:inline-flex"><button class="${ui.ctab==='resumo'?'on':''}" data-a="ctab" data-k="resumo">Resumo</button><button class="${ui.ctab==='rel'?'on':''}" data-a="ctab" data-k="rel">Relatório completo</button></div></div>
   ${ui.ctab==='resumo'?resumoMarca():relatorio('marca')}</main></div>`;
 }
 function resumoMarca(){
   const d=dadosRel('marca'),r=ui.rel,H=hoje();
-  if(!d.marcaId)return '<section class="col"><div class="card"><p class="muted">Nenhum cliente ativo.</p></div></section>';
+  if(!d.marcaId)return '<section class="col"><div class="card"><p class="muted">Nenhuma marca ativa.</p></div></section>';
   const at=d.atencao, rupt=at.filter(a=>a.alertas.some(x=>x[1].startsWith('Ruptura agora')));
   const frases=[];
   at.forEach(a=>a.alertas.forEach(([c,t])=>{if(!t.startsWith('Estoque caindo')&&!t.startsWith('Ruptura repetida'))frases.push([c,`<strong>${esc(a.s.nome)}:</strong> ${esc(t.replace('Ruptura agora: ','em falta em ').replace('Abaixo do mínimo: ','abaixo do estoque mínimo em ').replace(' un. vencem em 30 dias',' unidades vencem nos próximos 30 dias'))}.`]);}));
@@ -1160,7 +1160,7 @@ function htmlExport(modo,comFotos){
   return `<div style="font-family:Arial,sans-serif;color:#000"><div style="border:1px dashed #999;width:160px;height:50px;display:flex;align-items:center;justify-content:center;font-size:11px">[LOGO DA AGÊNCIA]</div>
   <h2 style="margin:12px 0 4px">Relatório — ${esc(d.marcaIds.map(nomeCM).join(', '))}</h2><p style="margin:0 0 10px;font-size:12px">Período: ${br(r.de)} a ${br(r.ate)}${r.loja?' · Loja: '+esc(nomeLoja(r.loja)):''} · somente visitas aprovadas</p>
   <table style="border-collapse:collapse;margin-bottom:14px"><tr><th ${th}>Visitas aprovadas</th><th ${th}>PDVs</th><th ${th}>Rupturas</th><th ${th}>Unidades vencendo em 30 dias</th></tr><tr><td ${td}>${d.kpi.vis}</td><td ${td}>${d.kpi.lojas}</td><td ${td}>${d.kpi.rupt}</td><td ${td}>${d.kpi.venc}</td></tr></table>
-  <h3>Por SKU</h3><table style="border-collapse:collapse;width:100%;margin-bottom:14px"><tr><th ${th}>Cliente</th><th ${th}>SKU</th><th ${th}>Produto</th><th ${th}>Última contagem</th><th ${th}>Data / PDV</th><th ${th}>Quantidade por validade</th><th ${th}>Vezes em ruptura</th></tr>
+  <h3>Por SKU</h3><table style="border-collapse:collapse;width:100%;margin-bottom:14px"><tr><th ${th}>Marca</th><th ${th}>SKU</th><th ${th}>Produto</th><th ${th}>Última contagem</th><th ${th}>Data / PDV</th><th ${th}>Quantidade por validade</th><th ${th}>Vezes em ruptura</th></tr>
   ${d.linhasSku.map(l=>`<tr><td ${td}>${esc(nomeCM(l.s.marcaId))}</td><td ${td}>${esc(l.s.ean)}</td><td ${td}>${esc(l.s.nome)}</td><td ${td}>${sitTxt(l.ult?.x,l.s)}</td><td ${td}>${l.ult?br(l.ult.v.data)+' · '+esc(nomeLoja(l.ult.v.lojaId)):'—'}</td><td ${td}>${Object.entries(l.porVal).sort().map(([v,q])=>`${q} un. · ${br(v)}`).join('<br>')||'—'}</td><td ${td}>${l.rupt}</td></tr>`).join('')}</table>
   <h3>Por visita</h3><table style="border-collapse:collapse;width:100%"><tr><th ${th}>Data</th><th ${th}>PDV</th><th ${th}>Promotor</th><th ${th}>Produto</th><th ${th}>Disponibilidade</th><th ${th}>Validades</th>${comFotos?`<th ${th}>Fotos antes x depois</th>`:''}</tr>
   ${d.vs.map(v=>d.skus.filter(s=>v.skus[s.id]).map(s=>{const x=v.skus[s.id];return `<tr><td ${td}>${br(v.data)}</td><td ${td}>${esc(nomeLoja(v.lojaId))}</td><td ${td}>${esc(nomeProm(quem(v)))}</td><td ${td}>${esc(nomeCM(s.marcaId))} · ${esc(s.nome)}</td><td ${td}>${sitTxt(x,s)}</td><td ${td}>${x.tipo==='disp'?x.linhas.map(l=>`${l.qtd} un. · ${br(l.val)}${l.lote?' · lote '+esc(l.lote):''}`).join('<br>'):'—'}</td>${comFotos?`<td ${td}>${img(x.fotos.antes)}${img(x.fotos.depois)}</td>`:''}</tr>`;}).join('')).join('')}</table>
@@ -1208,7 +1208,7 @@ function telaEquipe(){
   const mesNome=new Date(mIni+'T12:00').toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
   const corPc=x=>x===null?'#667085':x>=90?'#08523B':x>=70?'#8A4B00':'#9B1C12';
   return `<section class="col" style="flex-basis:100%;gap:20px">
-  <div class="row between"><div><h1>Minha equipe</h1><p style="margin:6px 0 0;font-size:16px;color:#475467">Uso interno da agência — o cliente não vê esta tela.</p></div><button class="btn" data-a="tela" data-k="promotor">Promotores · cadastrar e editar</button></div>
+  <div class="row between"><div><h1>Minha equipe</h1><p style="margin:6px 0 0;font-size:16px;color:#475467">Uso interno da agência — a marca não vê esta tela.</p></div><button class="btn" data-a="tela" data-k="promotor">Promotores · cadastrar e editar</button></div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px">
    <div class="bigcard"><span class="bl">Promotores ativos</span><span class="bign" style="color:#08523B">${at.length}</span></div>
    <div class="bigcard"><span class="bl">Inativos</span><span class="bign" style="color:#667085">${in_.length}</span></div>
@@ -1219,7 +1219,7 @@ function telaEquipe(){
    <div class="bigcard"><h2 style="font-size:20px">Inativos e motivo</h2>${in_.length?in_.map(p=>`<div style="font-size:16px"><strong>${esc(p.nome)}</strong> <span class="muted">— ${esc(p.motivo||'Não informado')}${p.inativoEm?' em '+br(p.inativoEm):''}</span></div>`).join(''):'<p class="muted">Nenhum promotor inativo.</p>'}</div></div>
   <div class="row between"><h2 style="font-size:20px">Visitas: ${rot.toLowerCase()} <span class="muted" style="font-size:16px;font-weight:400">${br(de)} a ${br(ate)}</span></h2>
    <div class="perbtn" style="flex-wrap:wrap">${[['sem','Esta semana'],['ant','Semana passada'],['mes','Este mês'],['mesant','Mês passado']].map(([k,t])=>`<button class="${ui.eqPer===k?'on':''}" data-a="eqPer" data-k="${k}" style="font-size:15px;padding:0 14px">${t}</button>`).join('')}</div></div>
-  <div class="row" style="align-items:flex-end">${ddMulti('eqProms','Promotores','Todos os promotores',ps.map(p=>[p.id,p.nome]))}${ddMulti('eqMarcas','Clientes','Todos os clientes',S.clientes.map(c=>[c.id,c.nome]))}</div>
+  <div class="row" style="align-items:flex-end">${ddMulti('eqProms','Promotores','Todos os promotores',ps.map(p=>[p.id,p.nome]))}${ddMulti('eqMarcas','Marcas','Todas as marcas',S.clientes.map(c=>[c.id,c.nome]))}</div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px">
    <div class="bigcard"><span class="bl">Combinadas</span><span class="bign">${T.tot}</span></div>
    <div class="bigcard"><span class="bl">Conforme</span><span class="bign" style="color:#08523B">${T.conforme}</span></div>
@@ -1230,7 +1230,7 @@ function telaEquipe(){
   <div class="bigcard"><h2 style="font-size:20px">Dia a dia</h2>${T.tot?grafico:'<p class="muted">Sem visitas no período.</p>'}<p class="muted">No-show = não feita até o fim da semana. "A fazer" = ainda dá tempo nesta semana. Conformidade = conforme ÷ visitas já fechadas.</p></div>
   <div class="bigcard"><h2 style="font-size:20px">Por promotor</h2><p class="muted">Conta as visitas em que ele era o titular. Do pior para o melhor.</p><div class="tbl"><table><thead><tr><th>Promotor</th><th>Combinadas</th><th>Conforme</th><th>Com atraso</th><th>Substituído</th><th>No-show</th><th>Cobriu outros</th><th>Tempo médio em PDV</th><th>Conformidade</th></tr></thead><tbody>
    ${linhas.map(({p,r,cob,perm})=>`<tr><td><strong>${esc(p.nome)}</strong> <span class="muted">${esc(p.vinculo||'')}</span><div>${r.noshow&&r.noshow===maxNs?'<span class="pill bad" style="margin-right:4px">Mais no-show</span>':''}${(r.atraso+r.subst)&&(r.atraso+r.subst)===maxAt?'<span class="pill warn">Mais não conformes</span>':''}</div></td><td>${r.tot}</td><td>${r.conforme}</td><td>${r.atraso}</td><td>${r.subst}</td><td>${r.noshow}</td><td>${cob||'—'}</td><td>${perm===null?'—':perm+' min'}</td><td><strong style="color:${corPc(r.pc)}">${r.pc===null?'—':r.pc+'%'}</strong></td></tr>`).join('')||'<tr><td colspan="9" class="muted">Sem dados.</td></tr>'}</tbody></table></div></div>
-  <div class="bigcard"><h2 style="font-size:20px">Ocorrências (${oc.length})</h2><div class="tbl"><table><thead><tr><th>Resultado</th><th>Era para</th><th>Feita em</th><th>Titular</th><th>Quem fez</th><th>PDV</th><th>Clientes</th></tr></thead><tbody>
+  <div class="bigcard"><h2 style="font-size:20px">Ocorrências (${oc.length})</h2><div class="tbl"><table><thead><tr><th>Resultado</th><th>Era para</th><th>Feita em</th><th>Titular</th><th>Quem fez</th><th>PDV</th><th>Marcas</th></tr></thead><tbody>
    ${oc.map(v=>{const r=resultado(v),e=execDia(v);return `<tr><td>${pillRes(r)}${r==='atraso'?` <span class="muted">${diasEntre(v.data,e)} dia(s)</span>`:''}</td><td>${br(v.data)} <span class="muted">${DIAS[new Date(v.data+'T12:00').getDay()]}</span></td><td>${e?br(e)+' <span class="muted">'+DIAS[new Date(e+'T12:00').getDay()]+'</span>':'—'}</td><td>${esc(nomeProm(v.promotorId))}</td><td>${r==='noshow'?'—':esc(nomeProm(quem(v)))}</td><td>${esc(nomeLoja(v.lojaId))}</td><td>${cliTags(v.marcas)}</td></tr>`;}).join('')||'<tr><td colspan="7" class="muted">Nenhuma ocorrência no período.</td></tr>'}</tbody></table></div></div>
   <div class="bigcard"><h2 style="font-size:20px">Fechamento de ${mesNome} — diaristas, MEI e freelancers</h2><p class="muted">Visitas feitas no mês (como titular ou substituto) × valor por visita.</p><div class="tbl"><table><thead><tr><th>Promotor</th><th>Vínculo</th><th>Visitas feitas</th><th>Valor por visita</th><th>A pagar</th></tr></thead><tbody>
    ${fech.map(x=>`<tr class="${x.p.ativo?'':'off'}"><td><strong>${esc(x.p.nome)}</strong>${x.p.cnpj?`<div class="muted">CNPJ ${esc(x.p.cnpj)}</div>`:''}</td><td>${esc(x.p.vinculo)}</td><td>${x.n}</td><td>${brl(x.p.valor)}</td><td><strong>${brl(x.tot)}</strong></td></tr>`).join('')||'<tr><td colspan="5" class="muted">Ninguém com esse vínculo.</td></tr>'}
@@ -1248,12 +1248,12 @@ const ICO={
  cadastros:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>'
 };
 const ico=(k,s=24)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">${ICO[k]}</svg>`;
-const TIT={inicio:['Gestão','Início'],agenda:['Gestão','Agenda'],validacao:['Gestão','Aprovar visitas'],equipe:['Gestão','Minha equipe'],relatorios:['Gestão','Relatório dos clientes'],painel:['Gestão','Painel'],cliente:['Cadastro','Marcas'],mercado:['Cadastro','PDV'],marca:['Cadastro','Marca'],perguntas:['Cadastro','Forms'],promotor:['Minha equipe','Promotores'],historico:['Gestão','Histórico de ações']};
+const TIT={inicio:['Gestão','Início'],agenda:['Gestão','Agenda'],validacao:['Gestão','Aprovar visitas'],equipe:['Gestão','Minha equipe'],relatorios:['Gestão','Relatório das marcas'],painel:['Gestão','Painel'],cliente:['Cadastro','Marcas'],mercado:['Cadastro','PDV'],marca:['Cadastro','Marca'],perguntas:['Cadastro','Forms'],promotor:['Minha equipe','Promotores'],historico:['Gestão','Histórico de ações']};
 function crumb(){const [a,b]=TIT[ui.tela]||TIT.inicio;
   return `<div class="crumb"><div class="row" style="gap:10px">${ico(a==='Cadastro'?'cadastros':'inicio')}<span style="color:#475467">${a}</span><span style="color:#98A2B3">›</span><strong>${b}</strong></div><div class="row" style="gap:18px"><span style="color:#475467"><span class="dot"></span>${NV.ag?`${esc(NV.agNome)} · <span id="nvst">${esc(NV.status)}</span>`:'Simulação'}</span><button class="lnk" data-a="sair">Sair</button></div></div>`;}
 function navGestor(){
   const fila=S.visitas.filter(v=>v.status==='Em análise').length;
-  const it=[['inicio','Início'],['agenda','Agenda'],['validacao','Aprovar visitas',fila],['equipe','Minha equipe'],['relatorios','Relatório dos clientes']];
+  const it=[['inicio','Início'],['agenda','Agenda'],['validacao','Aprovar visitas',fila],['equipe','Minha equipe'],['relatorios','Relatório das marcas']];
   const item=([k,t,b])=>`<button class="${ui.tela===k||(k==='equipe'&&ui.tela==='promotor')?'on':''}" data-a="tela" data-k="${k}"><span style="display:flex;align-items:center;gap:12px">${ico(k)}${t}</span>${b?`<span class="badge" style="font-size:14px;padding:2px 9px">${b}</span>`:ui.tela===k?'<span aria-hidden="true">›</span>':''}</button>`;
   const emCad=['cliente','perguntas'].includes(ui.tela), aberto=emCad||ui.navCad;
   return `<nav class="side bignav"><div class="lvbrand"><div class="lvlogo">PROX<span>VI</span></div><div class="lvsub">Gestão de trade marketing</div></div>
@@ -1320,7 +1320,7 @@ function telaInicio(){
   skusRupt.slice(0,3).forEach(id=>{const s=get('skus',id);const n=rupt.filter(e=>e.sid===id).length;
     const vezes=S.visitas.filter(v=>v.status==='Aprovada'&&v.data>=addDias(H,-30)&&emRupt(v.skus[id],s)).length;
     ins.push(['bad',`<strong>${esc(nomeCM(s.marcaId))}:</strong> o ${esc(s.nome)} está em falta em ${n} PDV${n>1?'s':''}.${vezes>=2?` Já é a ${vezes}ª vez nos últimos 30 dias.`:''}`,'Ver o produto',`data-k="relatorios" data-marca="${cliDaMarca(s.marcaId)?.id}" data-sku="${id}"`]);});
-  if(parada.length)ins.push(['warn',`<strong>${parada.length} visita${parada.length>1?'s esperam':' espera'} sua aprovação há mais de 1 dia.</strong> O cliente só vê depois que você aprova.`,'Aprovar',`data-k="validacao"`]);
+  if(parada.length)ins.push(['warn',`<strong>${parada.length} visita${parada.length>1?'s esperam':' espera'} sua aprovação há mais de 1 dia.</strong> A marca só vê depois que você aprova.`,'Aprovar',`data-k="validacao"`]);
   const baixo=[];
   [...new Set(baixo.map(e=>e.sid))].slice(0,2).forEach(id=>{const s=get('skus',id);const ls=baixo.filter(e=>e.sid===id).map(e=>nomeLoja(e.lojaId));
     ins.push(['warn',`<strong>${esc(nomeCM(s.marcaId))}:</strong> o ${esc(s.nome)} está abaixo do mínimo em ${esc(ls.join(', '))}.`,'Ver o produto',`data-k="relatorios" data-marca="${cliDaMarca(s.marcaId)?.id}" data-sku="${id}"`]);});
@@ -1339,7 +1339,7 @@ function telaInicio(){
   // equipe
   const equipe=porProm.filter(x=>x.plan||x.hojeAtr).map(x=>{const st=x.nao?['bad','Faltando',`Faltou ${x.nao} visita${x.nao>1?'s':''}`]:(x.fora||x.hojeAtr)?['warn','Atrasando',x.hojeAtr?`${x.hojeAtr} visita${x.hojeAtr>1?'s':''} de hoje ainda não começou`:`${x.fora} visita${x.fora>1?'s':''} fora da data`]:['ok','Em dia',`${x.dia} de ${x.plan} visitas no dia certo`];return {x,st};}).sort((a,b)=>({bad:0,warn:1,ok:2}[a.st[0]]-{bad:0,warn:1,ok:2}[b.st[0]]));
   const ini=n=>{const w=n.split(' ').filter(Boolean);return ((w[0]||'')[0]+(w.length>1?w[w.length-1][0]:'')).toUpperCase();};
-  // clientes
+  // marcas
   const clientes=S.clientes.filter(c=>c.ativo).map(c=>{const mids=marcasDoCli(c.id).map(m=>m.id);const ap=S.visitas.filter(v=>v.status==='Aprovada'&&v.data>=de&&v.data<=ate&&v.marcas.some(x=>mids.includes(x)));const r=rupt.filter(e=>mids.includes(get('skus',e.sid).marcaId)).length,b=baixo.filter(e=>mids.includes(get('skus',e.sid).marcaId)).length;
     return {m:c,mids,ap:ap.length,lojas:new Set(ap.map(v=>v.lojaId)).size,r,b};});
   const card=(t,body)=>`<div class="bigcard">${t}${body}</div>`;
@@ -1352,7 +1352,7 @@ function telaInicio(){
    ${card('<span class="bl">Visitas feitas</span>',`<div style="display:flex;align-items:baseline;gap:8px"><span class="bign">${feitas.length}</span><span style="font-size:20px;color:#475467">de ${comb.length}</span></div><div style="height:12px;background:#E6ECE9;border-radius:6px"><div style="width:${pct||0}%;height:12px;background:${pct>=90?'#0B6E4F':pct>=75?'#E0A030':'#C0392B'};border-radius:6px"></div></div><span style="font-size:16px;font-weight:600;color:${pct>=90?'#08523B':pct>=75?'#8A4B00':'#9B1C12'}">${pct===null?'Nada combinado ainda':pct+'% — '+(pct>=90?'ótimo':pct>=75?'atenção':'ruim')}</span>`)}
    ${card('<span class="bl">Faltas da equipe</span>',`<span class="bign" style="color:${faltas.length?'#9B1C12':'#08523B'}">${faltas.length}</span><span style="font-size:16px;color:#475467">${atrasadas.length?`e ${atrasadas.length} visita${atrasadas.length>1?'s':''} feita${atrasadas.length>1?'s':''} com atraso`:'nenhuma visita atrasada'}</span>`)}
    <div class="bigcard" style="${fila.length?'background:#FFF7E8;border:2px solid #E0A030':''}"><span class="bl">Esperando sua aprovação</span><span class="bign" style="color:${fila.length?'#8A4B00':'#08523B'}">${fila.length}</span>${fila.length?`<button class="act" style="background:#8A4B00" data-a="ir" data-k="validacao">Aprovar agora</button>`:'<span style="font-size:16px;color:#475467">Tudo em dia</span>'}</div>
-   ${card('<span class="bl">Produtos em falta nos PDVs</span>',`<span class="bign" style="color:${skusRupt.length?'#9B1C12':'#08523B'}">${skusRupt.length}</span><span style="font-size:16px;color:#475467">${skusRupt.length?`em ${new Set([...marcasRupt].map(m=>cliDaMarca(m)?.id)).size} cliente${new Set([...marcasRupt].map(m=>cliDaMarca(m)?.id)).size>1?'s':''}`:'nenhuma falta agora'}</span>`)}
+   ${card('<span class="bl">Produtos em falta nos PDVs</span>',`<span class="bign" style="color:${skusRupt.length?'#9B1C12':'#08523B'}">${skusRupt.length}</span><span style="font-size:16px;color:#475467">${skusRupt.length?`em ${new Set([...marcasRupt].map(m=>cliDaMarca(m)?.id)).size} marca${new Set([...marcasRupt].map(m=>cliDaMarca(m)?.id)).size>1?'s':''}`:'nenhuma falta agora'}</span>`)}
   </div>
   <div style="display:flex;flex-direction:column;gap:12px"><h2 style="font-size:20px">O que precisa da sua atenção</h2>
    ${ins.length?ins.slice(0,6).map(([c,t,b,attr])=>`<div class="ins"><span class="insic ${c}">!</span><p>${t}</p><button class="act" data-a="ir" ${attr}>${b}</button></div>`).join(''):'<div class="ins"><span class="insic ok">✓</span><p><strong>Tudo certo por aqui.</strong> Nenhum problema encontrado.</p></div>'}</div>
@@ -1360,7 +1360,7 @@ function telaInicio(){
    <div class="bigcard" style="flex:3 1 440px"><h2 style="font-size:20px">${ui.per==='mes'?'Visitas do mês':'Visitas da semana'}</h2>${grafico}</div>
    <div class="bigcard" style="flex:2 1 340px"><div class="row between"><h2 style="font-size:20px">Sua equipe</h2><button class="lnk" style="font-size:17px" data-a="ir" data-k="equipe">Ver detalhes</button></div>
     ${equipe.map(({x,st},i)=>`<div style="display:flex;align-items:center;gap:14px;padding:10px 0;${i<equipe.length-1?'border-bottom:1px solid #F2F4F7':''}"><span style="width:48px;height:48px;border-radius:50%;background:#E8EEF6;color:#1E3A5F;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none">${esc(ini(x.p.nome))}</span><div style="flex:1"><strong style="font-size:18px">${esc(x.p.nome)}</strong><div style="font-size:16px;color:#475467">${st[2]}</div></div><span class="pill ${st[0]}" style="font-size:16px;padding:6px 14px">${st[1]}</span></div>`).join('')||'<p style="font-size:17px;color:#475467">Nenhuma visita combinada no período.</p>'}</div></div>
-  <div style="display:flex;flex-direction:column;gap:12px"><h2 style="font-size:20px">Seus clientes</h2>
+  <div style="display:flex;flex-direction:column;gap:12px"><h2 style="font-size:20px">Suas marcas</h2>
    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">${clientes.map(c=>{const p=c.r?['bad',`${c.r+c.b} problema${c.r+c.b>1?'s':''}`]:c.b?['warn',`${c.b} alerta${c.b>1?'s':''}`]:['ok','Tudo certo'];
     return `<button class="bigcard cli" data-a="ir" data-k="relatorios" data-marca="${c.m.id}"><div class="row between" style="width:100%"><strong style="font-size:21px">${esc(c.m.nome)}</strong><span class="pill ${p[0]}" style="font-size:15px;padding:5px 12px">${p[1]}</span></div><span style="font-size:17px;color:#475467">${c.ap} visita${c.ap!==1?'s':''} aprovada${c.ap!==1?'s':''} · ${c.lojas} PDV${c.lojas!==1?'s':''}</span><span style="font-size:17px;color:#0B6E4F;font-weight:600">Abrir relatório ›</span></button>`;}).join('')}</div></div>
   </section>`;
@@ -1421,7 +1421,7 @@ function telaMercadoFicha(L){
     ${cls.map(linhaMarca).join('')||'<p class="muted">Nenhuma marca atendida neste PDV ainda.</p>'}
     <div style="border-top:1px solid #EAECF0;padding-top:12px;display:flex;flex-direction:column;gap:10px">
      ${outros.length?`<div class="row" style="align-items:flex-end"><label class="f" style="flex:1 1 260px">Vincular marca já cadastrada<select id="mercVinc"><option value="">Escolha…</option>${outros.map(c=>`<option value="${c.id}">${esc(c.nome)} · ${esc(nomeMarca(c.id))}</option>`).join('')}</select></label><button class="btn ghost" data-a="mercVincular">Vincular</button></div>`:''}
-     <div class="row" style="align-items:flex-end"><label class="f" style="flex:1 1 260px">Cliente novo, ainda não cadastrado (cria o cliente e a marca com o mesmo nome)<input id="mercNovaMarca" placeholder="Nome do cliente / marca"></label><button class="btn ghost" data-a="mercNovaMarca">Cadastrar e vincular</button></div>
+     <div class="row" style="align-items:flex-end"><label class="f" style="flex:1 1 260px">Marca nova, ainda não cadastrada<input id="mercNovaMarca" placeholder="Nome da marca / marca"></label><button class="btn ghost" data-a="mercNovaMarca">Cadastrar e vincular</button></div>
      <p class="muted">Ao vincular, a marca começa vendendo todos os produtos dela neste PDV. Ajuste em "Produtos neste PDV".</p></div></div>
    ${ui.confMerc2?modalConfMerc2(L,cls):''}</section>`;
 }
@@ -1448,7 +1448,7 @@ function telaMarca(){
    <div class="kpis3">${kpi(ativas.length,'Marcas ativas',ICO_TAG)}${kpi(prods.length,'Produtos cadastrados',ICO_BOX)}${kpi(pdvs.size,'PDVs atendidos',ICO_PDV)}</div>
    <div class="card" style="padding:0;gap:0"><div class="row" style="padding:16px 20px;border-bottom:1px solid #EAECF0"><input placeholder="Buscar marca ou cliente" value="${esc(ui.mkQ||'')}" data-a="mkQ" style="flex:3 1 260px;width:auto" aria-label="Buscar marca">
     <select data-a="mkSt" style="flex:1 1 150px;width:auto" aria-label="Situação"><option value="ativas" ${ui.mkSt!=='inativas'&&ui.mkSt!=='todas'?'selected':''}>Ativas</option><option value="inativas" ${ui.mkSt==='inativas'?'selected':''}>Inativas</option><option value="todas" ${ui.mkSt==='todas'?'selected':''}>Todas</option></select></div>
-    <div class="tbl"><table><thead><tr><th>Marca</th><th>Cliente</th><th>Produtos</th><th>PDVs</th><th>Situação</th><th></th></tr></thead><tbody>
+    <div class="tbl"><table><thead><tr><th>Marca</th><th>Marca</th><th>Produtos</th><th>PDVs</th><th>Situação</th><th></th></tr></thead><tbody>
     ${ms.map(m=>{const sk=S.skus.filter(s=>s.ativo&&s.marcaId===m.id),ls=S.lojas.filter(l=>(m.lojas||[]).includes(l.id));
       return `<tr class="click ${m.ativo?'':'off'}" data-a="wzAbrir" data-id="${m.id}"><td><span style="display:flex;align-items:center;gap:12px">${ini(m.nome)}<strong>${esc(m.nome)}</strong></span></td><td>${esc(nomeMarca(m.id))}</td>
        <td>${sk.length?`<span class="tipn" tabindex="0" data-tip="${esc(JSON.stringify({t:'Produtos',i:sk.map(s=>s.nome)}))}">${sk.length}</span>`:'<span class="muted">0</span>'}</td>
@@ -1503,7 +1503,7 @@ function telaMarcaWz(){
 }
 
 /* ---------- CADASTRO › PERGUNTAS DA VISITA ---------- */
-function valePara(f){if(f.geral)return 'Todas as visitas';const ms=S.marcas.filter(m=>(f.marcas||[]).includes(m.id)||m.formId===f.id);return ms.length?ms.map(m=>`<span class="tag">${esc(nomeMarca(m.id))}</span>`).join(''):'<span class="muted">Nenhum cliente ainda</span>';}
+function valePara(f){if(f.geral)return 'Todas as visitas';const ms=S.marcas.filter(m=>(f.marcas||[]).includes(m.id)||m.formId===f.id);return ms.length?ms.map(m=>`<span class="tag">${esc(nomeMarca(m.id))}</span>`).join(''):'<span class="muted">Nenhuma marca ainda</span>';}
 function telaPerguntas(){
   const fe=ui.formEd;
   if(fe)return `<section class="col" style="flex-basis:100%;gap:18px;max-width:820px"><button class="lnk" style="align-self:flex-start;font-size:16px" data-a="cancelForm">‹ Voltar para Forms</button>
@@ -1520,7 +1520,7 @@ function telaPerguntas(){
     <button class="btn ghost" style="align-self:flex-start" data-a="addCampo">+ Adicionar pergunta</button>
     <strong style="font-size:16px;margin-top:6px">Vale para</strong>
     <label class="chk"><input type="radio" name="vale" data-fe="vale" value="todas" ${fe.geral?'checked':''}>Todas as visitas (qualquer cliente)</label>
-    <label class="chk"><input type="radio" name="vale" data-fe="vale" value="marcas" ${fe.geral?'':'checked'}>Só nas visitas destes clientes:</label>
+    <label class="chk"><input type="radio" name="vale" data-fe="vale" value="marcas" ${fe.geral?'':'checked'}>Só nas visitas destas marcas:</label>
     ${fe.geral?'':`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px 16px;padding-left:28px">${S.marcas.filter(m=>m.ativo).map(m=>`<label class="chk"><input type="checkbox" data-fe="mk:${m.id}" ${(fe.marcas||[]).includes(m.id)?'checked':''}>${esc(nomeMarca(m.id))}</label>`).join('')}</div>`}
    </div>
    <div class="row"><button class="btn" data-a="salvarForm">Salvar forms</button><button class="lnk" data-a="cancelForm">cancelar</button>${fe.id?`<span style="flex:1"></span><button class="lnk" style="color:#B42318" data-a="formAtivo" data-id="${fe.id}">${get('forms',fe.id).ativo?'inativar':'reativar'}</button>`:''}</div></section>`;
@@ -1551,7 +1551,7 @@ function telaAgendaRotas(){
    <form data-f="novoGrupo" class="card" style="flex-direction:row;flex-wrap:wrap;align-items:flex-end;gap:12px;padding:18px 20px"><label class="f" style="flex:2 1 260px">Nome do grupo de rota<input name="nome" required placeholder="ex.: Joinville - Sul"></label><label class="f" style="flex:1 1 170px">Início da vigência<input type="date" name="inicio" value="${hoje()}" required></label><button class="btn">+ Criar grupo de rota</button></form>
    <div class="grpgrid">${gs.map(g=>{const rs=rotsDoGrupo(g.id),pr=new Set(rs.map(r=>r.promotorId)),pd=new Set(rs.map(r=>r.lojaId)),mk=new Set(rs.flatMap(r=>r.marcas)),[n]=prev30(g),a=auditGrupo(g.id,30);
      return `<button class="grpcard" data-a="grpAbrir" data-id="${g.id}"><div class="row between" style="width:100%"><strong style="font-size:19px">${esc(g.nome)}</strong><span style="color:#98A2B3;font-size:20px">›</span></div><span class="muted">Vigência desde ${br(g.inicio)}</span>
-      <div class="grpnums"><span><b>${pr.size}</b>promotores</span><span><b>${pd.size}</b>PDVs</span><span><b>${mk.size}</b>clientes</span><span><b>${n}</b>visitas/30 dias</span></div>
+      <div class="grpnums"><span><b>${pr.size}</b>promotores</span><span><b>${pd.size}</b>PDVs</span><span><b>${mk.size}</b>marcas</span><span><b>${n}</b>visitas/30 dias</span></div>
       ${a.dec?`<div class="row" style="gap:8px;font-size:14px"><span class="pill ok">Presença ${a.pct(['conforme','atraso','subst'])}%</span>${a.c.noshow?`<span class="pill bad">${a.c.noshow} no-show</span>`:''}</div>`:'<span class="muted" style="font-size:14px">Sem visitas realizadas ainda.</span>'}</button>`;}).join('')||'<p class="muted">Nenhum grupo de rota ainda. Crie o primeiro acima.</p>'}</div></section>`;
 }
 function grupoRota(g,tabs){
@@ -1565,10 +1565,10 @@ function grupoRota(g,tabs){
    <div class="vngrid">
     ${passo(1,'Promotor',`<select data-vn="prom"><option value="">Escolha…</option>${S.promotores.filter(p=>p.ativo).map(p=>`<option value="${p.id}" ${vn.prom===p.id?'selected':''}>${esc(p.nome)}</option>`).join('')}</select>`,true)}
     ${passo(2,'PDV',`<select data-vn="loja" ${vn.prom?'':'disabled'}><option value="">Escolha…</option>${pdvs.map(l=>`<option value="${l.id}" ${vn.loja===l.id?'selected':''}>${esc(l.nome)} · ${esc(l.cidade)}</option>`).join('')}</select>`,!!vn.prom)}
-    ${passo(3,'Cliente',`<select data-vn="marca" ${vn.loja?'':'disabled'}><option value="">Escolha…</option>${mks.map(m=>`<option value="${m.id}" ${vn.marca===m.id?'selected':''}>${esc(nomeMarca(m.id))}</option>`).join('')}</select>${vn.loja&&!mks.length?'<span class="muted" style="font-size:13px">Este promotor não atende nenhum cliente deste PDV.</span>':''}`,!!vn.loja)}
+    ${passo(3,'Marca',`<select data-vn="marca" ${vn.loja?'':'disabled'}><option value="">Escolha…</option>${mks.map(m=>`<option value="${m.id}" ${vn.marca===m.id?'selected':''}>${esc(nomeMarca(m.id))}</option>`).join('')}</select>${vn.loja&&!mks.length?'<span class="muted" style="font-size:13px">Este promotor não atende nenhuma marca deste PDV.</span>':''}`,!!vn.loja)}
     ${passo(4,'Dias da semana',`<div class="row" style="gap:6px">${DIAS.map((d,i)=>`<label class="diab ${(vn.dias||[]).includes(i)?'on':''}"><input type="checkbox" data-vnd="${i}" ${(vn.dias||[]).includes(i)?'checked':''} ${vn.marca?'':'disabled'}>${d}</label>`).join('')}</div>`,!!vn.marca)}
    </div><div class="row"><button class="btn" data-a="vnSalvar" ${vn.marca&&(vn.dias||[]).length?'':'disabled'}>Salvar</button><span class="muted">Repita para cada promotor da rota.</span></div></div>`;
-  const tab=`<div class="card" style="padding:0;gap:0"><div style="padding:18px 20px"><h2 style="font-size:19px">Vínculos desta rota (${rs.length})</h2></div><div class="tbl"><table><thead><tr><th>Promotor</th><th>PDV</th><th>Cliente</th><th>Dias</th><th>Visitas em 30 dias</th><th></th></tr></thead><tbody>
+  const tab=`<div class="card" style="padding:0;gap:0"><div style="padding:18px 20px"><h2 style="font-size:19px">Vínculos desta rota (${rs.length})</h2></div><div class="tbl"><table><thead><tr><th>Promotor</th><th>PDV</th><th>Marca</th><th>Dias</th><th>Visitas em 30 dias</th><th></th></tr></thead><tbody>
    ${rs.map(r=>{let k=0;for(let d=p0>r.inicio?p0:r.inicio;d<=p1;d=addDias(d,1))if(r.dias.includes(new Date(d+'T12:00').getDay()))k++;
      return `<tr><td><strong>${esc(nomeProm(r.promotorId))}</strong></td><td>${esc(nomeLoja(r.lojaId))}</td><td>${r.marcas.map(m=>`<span style="display:inline-flex;align-items:center;gap:8px;margin-right:8px">${ini(nomeCat(m))}${esc(nomeCat(m))}</span>`).join('')}</td><td>${r.dias.map(d=>`<span class="tag">${DIAS[d]}</span>`).join('')}</td><td>${k}</td><td><button class="lnk" style="color:#B42318" data-a="encerrarRotina" data-id="${r.id}">remover</button></td></tr>`;}).join('')||'<tr><td colspan="6" class="muted" style="padding:24px">Nenhum promotor nesta rota ainda.</td></tr>'}
    </tbody></table></div></div>`;
@@ -1586,7 +1586,7 @@ function grupoRota(g,tabs){
     <div class="kpic"><span class="kpii" style="background:#FEF0C7;color:#B54708!important">⏱</span><div><b style="color:#B54708">${a.pct(['atraso'])}%</b><span>Realizado com atraso (${a.c.atraso})</span></div></div>
    </div>
    <div><strong style="font-size:16px">Hoje, ${br(H)}: planejado × check-in</strong>
-    <div class="tbl" style="border:1px solid #EAECF0;border-radius:10px;margin-top:8px"><table><thead><tr><th>Hora</th><th>Promotor</th><th>PDV</th><th>Cliente</th><th>Situação</th></tr></thead><tbody>${hojeV.map(v=>`<tr><td>${v.hora}</td><td>${esc(nomeProm(quem(v)))}</td><td>${esc(nomeLoja(v.lojaId))}</td><td>${v.marcas.map(m=>esc(nomeCat(m))).join(', ')}</td><td>${stHoje(v)}</td></tr>`).join('')||'<tr><td colspan="5" class="muted">Nenhuma visita desta rota hoje.</td></tr>'}</tbody></table></div></div>
+    <div class="tbl" style="border:1px solid #EAECF0;border-radius:10px;margin-top:8px"><table><thead><tr><th>Hora</th><th>Promotor</th><th>PDV</th><th>Marca</th><th>Situação</th></tr></thead><tbody>${hojeV.map(v=>`<tr><td>${v.hora}</td><td>${esc(nomeProm(quem(v)))}</td><td>${esc(nomeLoja(v.lojaId))}</td><td>${v.marcas.map(m=>esc(nomeCat(m))).join(', ')}</td><td>${stHoje(v)}</td></tr>`).join('')||'<tr><td colspan="5" class="muted">Nenhuma visita desta rota hoje.</td></tr>'}</tbody></table></div></div>
    <div><strong style="font-size:16px">Comparecimento por promotor (últimos ${dias} dias)</strong>
     <div class="tbl" style="border:1px solid #EAECF0;border-radius:10px;margin-top:8px"><table><thead><tr><th>Promotor</th><th>Combinadas</th><th>Presente</th><th>Com atraso</th><th>Substituído</th><th>No-show</th><th>% Presença</th><th>Histórico nos dias combinados</th></tr></thead><tbody>
     ${Object.entries(porP).map(([p,x])=>{const dec=x.conforme+x.atraso+x.subst+x.noshow,pc=dec?Math.round(100*(x.conforme+x.atraso)/dec):0;return `<tr><td><strong>${esc(nomeProm(p))}</strong></td><td>${x.vs.length}</td><td>${x.conforme}</td><td>${x.atraso}</td><td>${x.subst}</td><td>${x.noshow?`<strong style="color:#B42318">${x.noshow}</strong>`:0}</td><td><strong style="color:${pc>=90?'#067647':pc>=75?'#B54708':'#B42318'}">${pc}%</strong></td><td><span style="display:flex;gap:3px;flex-wrap:wrap">${x.vs.sort((u,w)=>u.data<w.data?-1:1).slice(-20).map(dot).join('')}</span></td></tr>`;}).join('')||'<tr><td colspan="8" class="muted">Sem visitas no período.</td></tr>'}
@@ -1595,7 +1595,7 @@ function grupoRota(g,tabs){
   return `<section class="col" style="flex-basis:100%;gap:18px">
    <button class="lnk" style="align-self:flex-start;font-size:16px" data-a="grpVoltar">‹ Todas as rotas fixas</button>
    <div><h1>${esc(g.nome)}</h1><p class="muted" style="font-size:16px;margin-top:4px">Rota fixa · vigência desde ${br(g.inicio)}</p></div>${msgs()}
-   <div class="kpis4">${kpi(pr.size,'Promotores')}${kpi(pd.size,'PDVs')}${kpi(mk.size,'Clientes')}${kpi(n,'Visitas previstas em 30 dias',`de ${br(p0)} a ${br(p1)}`)}</div>
+   <div class="kpis4">${kpi(pr.size,'Promotores')}${kpi(pd.size,'PDVs')}${kpi(mk.size,'Marcas')}${kpi(n,'Visitas previstas em 30 dias',`de ${br(p0)} a ${br(p1)}`)}</div>
    ${add}${tab}${aud}</section>`;
 }
 function rotasNaoFixas(tabs){
@@ -1607,7 +1607,7 @@ function rotasNaoFixas(tabs){
    <form data-f="novaAvulsa" class="card" style="gap:12px;padding:20px"><h2 style="font-size:19px">Agendar visita avulsa</h2>
     <div class="row">${selProm()}${selLoja()}<label class="f">Data<input type="date" name="data" min="${H}" value="${H}" required></label><label class="f">Horário<input type="time" name="hora" value="09:00" required></label></div>${chkMarcas()}
     <button class="btn" style="align-self:flex-start">Agendar visita</button></form>
-   <div class="card" style="padding:0;gap:0"><div style="padding:18px 20px"><h2 style="font-size:19px">Visitas avulsas (últimos e próximos 14 dias)</h2></div><div class="tbl"><table><thead><tr><th>Data</th><th>Hora</th><th>Promotor</th><th>PDV</th><th>Clientes</th><th>Situação</th><th></th></tr></thead><tbody>
+   <div class="card" style="padding:0;gap:0"><div style="padding:18px 20px"><h2 style="font-size:19px">Visitas avulsas (últimos e próximos 14 dias)</h2></div><div class="tbl"><table><thead><tr><th>Data</th><th>Hora</th><th>Promotor</th><th>PDV</th><th>Marcas</th><th>Situação</th><th></th></tr></thead><tbody>
    ${vs.map(v=>`<tr><td>${br(v.data)} <span class="muted">${DIAS[new Date(v.data+'T12:00').getDay()]}</span></td><td>${v.hora}</td><td>${esc(nomeProm(quem(v)))}</td><td>${esc(nomeLoja(v.lojaId))}</td><td>${cliTags(v.marcas)}</td><td>${rs(v)}</td><td>${v.status==='Planejada'&&v.data>=H?`<button class="lnk" data-a="cancelarVisita" data-id="${v.id}">Cancelar</button>`:''}</td></tr>`).join('')||'<tr><td colspan="7" class="muted" style="padding:24px">Nenhuma visita avulsa no período.</td></tr>'}
    </tbody></table></div></div></section>`;
 }
@@ -1671,8 +1671,8 @@ function gerarRotina(r){
   for(let d=r.inicio<H?H:r.inicio;d<=r.fim;d=addDias(d,1)){if(r.dias.includes(new Date(d+'T12:00').getDay())){S.visitas.push(novaVisita(r.promotorId,r.lojaId,r.marcas,d,r.hora,r.id));n++;}}
   return n;
 }
-function wzSalvar1(){const d=ui.wzd||{},nome=String(d.nome||'').trim();if(!nome)return 'Digite o nome da marca.';if(!d.cli)return 'Escolha de qual cliente é a marca.';
-  let cid=d.cli;if(cid==='__novo'){const cn=String(d.cliNome||'').trim();if(!cn)return 'Digite o nome do cliente novo.';cid=uid();S.clientes.push({id:cid,nome:cn,cnpj:'',endereco:'',contato:'',telefone:'',email:'',ativo:true,lojas:[]});log(`Cadastrou o cliente ${cn}`);ui.wzd.cli=cid;}
+function wzSalvar1(){const d=ui.wzd||{},nome=String(d.nome||'').trim();if(!nome)return 'Digite o nome da marca.';if(!d.cli)return 'Escolha de qual marca é a marca.';
+  let cid=d.cli;if(cid==='__novo'){const cn=String(d.cliNome||'').trim();if(!cn)return 'Digite o nome da marca nova.';cid=uid();S.clientes.push({id:cid,nome:cn,cnpj:'',endereco:'',contato:'',telefone:'',email:'',ativo:true,lojas:[]});log(`Cadastrou a marca ${cn}`);ui.wzd.cli=cid;}
   if(ui.wz.id){const m=get('marcas',ui.wz.id);if(m.nome!==nome||m.clienteId!==cid){m.nome=nome;m.clienteId=cid;log(`Editou a marca ${nome}`);}}
   else{const id=uid();S.marcas.push({id,clienteId:cid,nome,ativo:true,lojas:[]});ui.wz.id=id;log(`Cadastrou a marca ${nome} (${nomeMarca(id)})`);}
   ui.cliSel=cid;ui.marcaCtx=ui.wz.id;return '';}
@@ -1712,7 +1712,7 @@ document.addEventListener('click',e=>{
       if(!fe.nome.trim()){ui.erro='Dê um nome ao formulário.';break;}
       if(!fe.campos.length||fe.campos.some(c=>!c.label.trim())){ui.erro='Todo campo precisa de uma pergunta.';break;}
       if(fe.campos.some(c=>c.tipo==='opcoes'&&!(c.opcoes||[]).length)){ui.erro='Listas de opções precisam de pelo menos uma opção.';break;}
-      if(!fe.geral&&!(fe.marcas||[]).length){ui.erro='Escolha em quais clientes esse forms aparece, ou marque “Todas as visitas”.';break;}
+      if(!fe.geral&&!(fe.marcas||[]).length){ui.erro='Escolha em quais marcas esse forms aparece, ou marque “Todas as visitas”.';break;}
       if(fe.id)S.marcas.forEach(m=>{if(m.formId===fe.id)m.formId=null;});
       if(fe.id){Object.assign(get('forms',fe.id),fe);log(`Editou o formulário ${fe.nome}`);}else{fe.id=uid();fe.ativo=true;S.forms.push(fe);log(`Criou o formulário ${fe.nome}`);if(ui.formCat&&get('marcas',ui.formCat)&&!fe.geral)get('marcas',ui.formCat).formId=fe.id;}
       ui.formEd=null;ui.formCat=null;ui.msg='Perguntas salvas.';break;}
@@ -1722,7 +1722,7 @@ document.addEventListener('click',e=>{
     case 'cli':ui.cliSel=id;ui.cliOpen=id;ui.cliVista='pdvs';ui.aj=null;ui.addPdv=null;ui.marcaOpen=null;ui.marcaCtx=null;ui.editLoja=null;ui.editDados=false;ui.novaLoja=false;ui.catSel=null;ui.lojaCfg=null;ui.cliTab='dados';window.scrollTo(0,0);break;
     case 'cliTab':ui.cliTab=b.dataset.k;break;
     case 'catSel':ui.catSel=id;break;
-    case 'cliAtivo':{const x=get('clientes',id);x.ativo=!x.ativo;marcasDoCli(x.id).forEach(m=>{m.ativo=x.ativo;});log(`${x.ativo?'Reativou':'Inativou'} o cliente ${x.nome}`);break;}
+    case 'cliAtivo':{const x=get('clientes',id);x.ativo=!x.ativo;marcasDoCli(x.id).forEach(m=>{m.ativo=x.ativo;});log(`${x.ativo?'Reativou':'Inativou'} a marca ${x.nome}`);break;}
     case 'carMes':ui.carMes=b.dataset.k;break;
     case 'eqPer':ui.eqPer=b.dataset.k;break;
     case 'troca':ui.trocaId=ui.trocaId===id?null:id;break;
@@ -1824,7 +1824,7 @@ document.addEventListener('click',e=>{
     case 'catTudo':{const L=ui.lojaCfg,ids=S.skus.filter(s=>s.marcaId===id).map(s=>s.id);S.mix[L]=(S.mix[L]||[]).filter(x=>!ids.includes(x)).concat(b.dataset.v==='1'?[]:ids);log(`${nomeLoja(L)}: ${b.dataset.v==='1'?'vende':'não vende'} ${nomeCM(id)}`);break;}
     case 'mixTodas':{const c=get('clientes',ui.cliSel);const ids=S.skus.filter(s=>marcasDoCli(c.id).some(m=>m.id===s.marcaId)).map(s=>s.id);const ex=(S.mix[ui.lojaCfg]||[]).filter(x=>ids.includes(x)),ov=S.minLoja[ui.lojaCfg]||{};
       c.lojas.filter(l=>l!==ui.lojaCfg).forEach(l=>{S.mix[l]=(S.mix[l]||[]).filter(x=>!ids.includes(x)).concat(ex);const o=S.minLoja[l]=S.minLoja[l]||{};ids.forEach(id=>{if(ov[id]!=null)o[id]=ov[id];else delete o[id];});});
-      log(`Aplicou o mix e os mínimos da ${nomeLoja(ui.lojaCfg)} em todos os PDVs de ${c.nome}`);ui.msg='Configuração copiada para os outros PDVs deste cliente.';break;}
+      log(`Aplicou o mix e os mínimos da ${nomeLoja(ui.lojaCfg)} em todos os PDVs de ${c.nome}`);ui.msg='Configuração copiada para os outros PDVs desta marca.';break;}
     case 'minTodas':{const s=get('skus',id),o=S.minLoja[ui.lojaCfg][id];s.min=o;Object.values(S.minLoja).forEach(m=>{delete m[id];});log(`Estoque mínimo de ${s.nome} = ${o} un. em todos os PDVs`);ui.msg=`${s.nome}: mínimo ${o} un. em todos os PDVs.`;break;}
     case 'minPadrao':{delete S.minLoja[ui.lojaCfg][id];log(`${get('skus',id).nome} voltou ao mínimo padrão na ${nomeLoja(ui.lojaCfg)}`);break;}
     case 'mixTodos':{const c=get('clientes',ui.cliSel);const ids=S.skus.filter(s=>marcasDoCli(c.id).some(m=>m.id===s.marcaId)).map(s=>s.id);S.mix[ui.mixLoja]=(S.mix[ui.mixLoja]||[]).filter(x=>!ids.includes(x));log(`Marcou todos os produtos de ${c.nome} na ${nomeLoja(ui.mixLoja)}`);break;}
@@ -1928,9 +1928,9 @@ document.addEventListener('submit',e=>{
     case 'nvLogin':{const em=v('email');ui.lgEmail=em;const se=String(d.get('senha')||'');(async()=>{const {error}=await NV.sb.auth.signInWithPassword({email:em,password:se});if(error){ui.erro='E-mail ou senha incorretos.';render();return;}ui.erro='';await nvEntrar();})();return;}
     case 'novoGrupo':{const id=uid();S.grupos=S.grupos||[];S.grupos.push({id,nome:v('nome'),inicio:v('inicio'),ativo:true});log(`Criou o grupo de rota ${v('nome')}`);ui.grp=id;ui.vn={};ui.msg='Grupo criado. Agora adicione os promotores.';break;}
     case 'novaAgencia':S.agencias.push({id:uid(),nome:v('nome'),cnpj:v('cnpj'),plano:v('plano'),limite:+v('limite'),valor:v('valor'),status:v('status'),gestor:v('gestor')});log(`Criou a agência ${v('nome')} e convidou ${v('gestor')}`);ui.msg='Agência criada.';break;
-    case 'novoCliente':{const id=uid();S.clientes.push({id,nome:v('nome'),cnpj:'',endereco:'',contato:'',telefone:'',email:'',ativo:true,lojas:[]});const mid=uid();S.marcas.push({id:mid,clienteId:id,nome:v('nome'),ativo:true,lojas:[]});ui.marcaOpen=mid;ui.cliSel=id;ui.cliOpen=id;ui.tela='cliente';ui.cliTab='dados';log(`Cadastrou o cliente ${v('nome')}`);break;}
-    case 'dadosCliente':{const c=get('clientes',ui.cliSel);['nome','cnpj','endereco','contato','telefone','email','visitasMes','valorMes'].forEach(k=>{c[k]=v(k);});if(!c.nome){ui.erro='Informe o nome do cliente.';break;}log(`Atualizou os dados do cliente ${c.nome}`);ui.msg='Dados salvos.';ui.editDados=false;break;}
-    case 'novaMarca':{const id=uid();S.marcas.push({id,clienteId:ui.cliSel,nome:v('nome'),ativo:true,lojas:[]});ui.catSel=id;ui.marcaOpen=id;log(`Cadastrou a marca ${v('nome')} no cliente ${get('clientes',ui.cliSel).nome}`);break;}
+    case 'novoCliente':{const id=uid();S.clientes.push({id,nome:v('nome'),cnpj:'',endereco:'',contato:'',telefone:'',email:'',ativo:true,lojas:[]});const mid=uid();S.marcas.push({id:mid,clienteId:id,nome:v('nome'),ativo:true,lojas:[]});ui.marcaOpen=mid;ui.cliSel=id;ui.cliOpen=id;ui.tela='cliente';ui.cliTab='dados';log(`Cadastrou a marca ${v('nome')}`);break;}
+    case 'dadosCliente':{const c=get('clientes',ui.cliSel);['nome','cnpj','endereco','contato','telefone','email','visitasMes','valorMes'].forEach(k=>{c[k]=v(k);});if(!c.nome){ui.erro='Informe o nome da marca.';break;}log(`Atualizou os dados da marca ${c.nome}`);ui.msg='Dados salvos.';ui.editDados=false;break;}
+    case 'novaMarca':{const id=uid();S.marcas.push({id,clienteId:ui.cliSel,nome:v('nome'),ativo:true,lojas:[]});ui.catSel=id;ui.marcaOpen=id;log(`Cadastrou a marca ${v('nome')} na marca ${get('clientes',ui.cliSel).nome}`);break;}
     case 'novoSku':
       if(S.skus.some(s=>s.ean===v('ean'))){ui.erro='Já existe um SKU com esse código.';break;}
       ui.catSel=v('marcaId');S.skus.push({id:uid(),marcaId:v('marcaId'),ean:v('ean'),nome:v('nome'),min:+v('min'),ativo:true});log(`Cadastrou o SKU ${v('nome')} (${nomeCM(v('marcaId'))}, mínimo ${v('min')} un.)`);break;
@@ -1940,7 +1940,7 @@ document.addEventListener('submit',e=>{
       const nid=uid();S.lojas.push({id:nid,nome:v('nome'),rede:v('rede'),cidade:v('cidade'),lat:la,lng:ln,raio:+v('raio'),ativo:true});log(`Cadastrou o PDV ${v('nome')} (raio ${v('raio')} m)`);if(ui.tela==='cliente'&&get('clientes',ui.cliSel)){const c=get('clientes',ui.cliSel);c.lojas.push(nid);ui.novaLoja=false;const vende=d.getAll('vende').map(String);const idsC=S.skus.filter(x=>x.ativo&&marcasDoCli(c.id).some(m=>m.ativo&&m.id===x.marcaId)).map(x=>x.id);S.mix[nid]=idsC.filter(x=>!vende.includes(x));ui.lojaCfg=nid;ui.msg=`PDV ${v('nome')} cadastrado e incluída em ${c.nome}.`;}else ui.msg='Loja salva.';break;}
     case 'salvarProm':{
       const marcas=d.getAll('marcas').map(String);
-      if(!marcas.length&&S.clientes.some(c=>c.ativo)){ui.erro='Marque pelo menos um cliente que o promotor atende.';break;}
+      if(!marcas.length&&S.clientes.some(c=>c.ativo)){ui.erro='Marque pelo menos uma marca que o promotor atende.';break;}
       const ed=get('promotores',ui.editProm);
       const extra={sexo:v('sexo'),nasc:v('nasc'),vinculo:v('vinculo'),valor:+v('valor')||0,cnpj:v('cnpj')};
       if(ed){const at=v('ativo')!=='0';if(!at&&ed.ativo){ed.inativoEm=hoje();}if(at)ed.motivo='';else ed.motivo=v('motivo')||ed.motivo||'Não informado';if(at&&!ed.ativo&&S.promotores.filter(p=>p.ativo).length>=((S.agencias||[])[0]||{limite:30}).limite){ui.erro='Limite de promotores ativos do plano atingido.';break;}Object.assign(ed,{nome:v('nome'),cel:v('cel'),email:v('email'),marcas,ativo:at},extra);log(`Editou o promotor ${ed.nome} (clientes: ${marcas.map(id=>get('clientes',id)?.nome).join(', ')})`);ui.editProm=null;}
@@ -1950,13 +1950,13 @@ document.addEventListener('submit',e=>{
       break;}
     case 'novaAvulsa':{
       const marcas=S.marcas.filter(m=>m.ativo&&d.getAll('clientes').map(String).includes(m.clienteId)).map(m=>m.id);
-      if(!marcas.length){ui.erro='Escolha pelo menos um cliente.';break;}
+      if(!marcas.length){ui.erro='Escolha pelo menos uma marca.';break;}
       const er=marcasOk(v('promotorId'),marcas,v('lojaId'));if(er){ui.erro=er;break;}
       S.visitas.push(novaVisita(v('promotorId'),v('lojaId'),marcas,v('data'),v('hora')));
       log(`Agendou visita avulsa: ${nomeProm(v('promotorId'))} em ${nomeLoja(v('lojaId'))}, ${br(v('data'))} ${v('hora')}`);ui.msg='Visita agendada.';break;}
     case 'novaRotina':{
       const marcas=S.marcas.filter(m=>m.ativo&&d.getAll('clientes').map(String).includes(m.clienteId)).map(m=>m.id),dias=d.getAll('dias').map(Number);
-      if(!marcas.length){ui.erro='Escolha pelo menos um cliente.';break;}
+      if(!marcas.length){ui.erro='Escolha pelo menos uma marca.';break;}
       if(!dias.length){ui.erro='Escolha pelo menos um dia da semana.';break;}
       if(v('fim')<v('inicio')){ui.erro='A data final é antes da inicial.';break;}
       const er=marcasOk(v('promotorId'),marcas,v('lojaId'));if(er){ui.erro=er;break;}

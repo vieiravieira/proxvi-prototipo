@@ -8,8 +8,8 @@ function gerarRotina(r){
   for(let d=r.inicio<H?H:r.inicio;d<=r.fim;d=addDias(d,1)){if(r.dias.includes(new Date(d+'T12:00').getDay())){S.visitas.push(novaVisita(r.promotorId,r.lojaId,r.marcas,d,r.hora,r.id));n++;}}
   return n;
 }
-function wzSalvar1(){const d=ui.wzd||{},nome=String(d.nome||'').trim();if(!nome)return 'Digite o nome da marca.';if(!d.cli)return 'Escolha de qual cliente é a marca.';
-  let cid=d.cli;if(cid==='__novo'){const cn=String(d.cliNome||'').trim();if(!cn)return 'Digite o nome do cliente novo.';cid=uid();S.clientes.push({id:cid,nome:cn,cnpj:'',endereco:'',contato:'',telefone:'',email:'',ativo:true,lojas:[]});log(`Cadastrou o cliente ${cn}`);ui.wzd.cli=cid;}
+function wzSalvar1(){const d=ui.wzd||{},nome=String(d.nome||'').trim();if(!nome)return 'Digite o nome da marca.';if(!d.cli)return 'Escolha de qual marca é a marca.';
+  let cid=d.cli;if(cid==='__novo'){const cn=String(d.cliNome||'').trim();if(!cn)return 'Digite o nome da marca nova.';cid=uid();S.clientes.push({id:cid,nome:cn,cnpj:'',endereco:'',contato:'',telefone:'',email:'',ativo:true,lojas:[]});log(`Cadastrou a marca ${cn}`);ui.wzd.cli=cid;}
   if(ui.wz.id){const m=get('marcas',ui.wz.id);if(m.nome!==nome||m.clienteId!==cid){m.nome=nome;m.clienteId=cid;log(`Editou a marca ${nome}`);}}
   else{const id=uid();S.marcas.push({id,clienteId:cid,nome,ativo:true,lojas:[]});ui.wz.id=id;log(`Cadastrou a marca ${nome} (${nomeMarca(id)})`);}
   ui.cliSel=cid;ui.marcaCtx=ui.wz.id;return '';}
@@ -49,7 +49,7 @@ document.addEventListener('click',e=>{
       if(!fe.nome.trim()){ui.erro='Dê um nome ao formulário.';break;}
       if(!fe.campos.length||fe.campos.some(c=>!c.label.trim())){ui.erro='Todo campo precisa de uma pergunta.';break;}
       if(fe.campos.some(c=>c.tipo==='opcoes'&&!(c.opcoes||[]).length)){ui.erro='Listas de opções precisam de pelo menos uma opção.';break;}
-      if(!fe.geral&&!(fe.marcas||[]).length){ui.erro='Escolha em quais clientes esse forms aparece, ou marque “Todas as visitas”.';break;}
+      if(!fe.geral&&!(fe.marcas||[]).length){ui.erro='Escolha em quais marcas esse forms aparece, ou marque “Todas as visitas”.';break;}
       if(fe.id)S.marcas.forEach(m=>{if(m.formId===fe.id)m.formId=null;});
       if(fe.id){Object.assign(get('forms',fe.id),fe);log(`Editou o formulário ${fe.nome}`);}else{fe.id=uid();fe.ativo=true;S.forms.push(fe);log(`Criou o formulário ${fe.nome}`);if(ui.formCat&&get('marcas',ui.formCat)&&!fe.geral)get('marcas',ui.formCat).formId=fe.id;}
       ui.formEd=null;ui.formCat=null;ui.msg='Perguntas salvas.';break;}
@@ -59,7 +59,7 @@ document.addEventListener('click',e=>{
     case 'cli':ui.cliSel=id;ui.cliOpen=id;ui.cliVista='pdvs';ui.aj=null;ui.addPdv=null;ui.marcaOpen=null;ui.marcaCtx=null;ui.editLoja=null;ui.editDados=false;ui.novaLoja=false;ui.catSel=null;ui.lojaCfg=null;ui.cliTab='dados';window.scrollTo(0,0);break;
     case 'cliTab':ui.cliTab=b.dataset.k;break;
     case 'catSel':ui.catSel=id;break;
-    case 'cliAtivo':{const x=get('clientes',id);x.ativo=!x.ativo;marcasDoCli(x.id).forEach(m=>{m.ativo=x.ativo;});log(`${x.ativo?'Reativou':'Inativou'} o cliente ${x.nome}`);break;}
+    case 'cliAtivo':{const x=get('clientes',id);x.ativo=!x.ativo;marcasDoCli(x.id).forEach(m=>{m.ativo=x.ativo;});log(`${x.ativo?'Reativou':'Inativou'} a marca ${x.nome}`);break;}
     case 'carMes':ui.carMes=b.dataset.k;break;
     case 'eqPer':ui.eqPer=b.dataset.k;break;
     case 'troca':ui.trocaId=ui.trocaId===id?null:id;break;
@@ -161,7 +161,7 @@ document.addEventListener('click',e=>{
     case 'catTudo':{const L=ui.lojaCfg,ids=S.skus.filter(s=>s.marcaId===id).map(s=>s.id);S.mix[L]=(S.mix[L]||[]).filter(x=>!ids.includes(x)).concat(b.dataset.v==='1'?[]:ids);log(`${nomeLoja(L)}: ${b.dataset.v==='1'?'vende':'não vende'} ${nomeCM(id)}`);break;}
     case 'mixTodas':{const c=get('clientes',ui.cliSel);const ids=S.skus.filter(s=>marcasDoCli(c.id).some(m=>m.id===s.marcaId)).map(s=>s.id);const ex=(S.mix[ui.lojaCfg]||[]).filter(x=>ids.includes(x)),ov=S.minLoja[ui.lojaCfg]||{};
       c.lojas.filter(l=>l!==ui.lojaCfg).forEach(l=>{S.mix[l]=(S.mix[l]||[]).filter(x=>!ids.includes(x)).concat(ex);const o=S.minLoja[l]=S.minLoja[l]||{};ids.forEach(id=>{if(ov[id]!=null)o[id]=ov[id];else delete o[id];});});
-      log(`Aplicou o mix e os mínimos da ${nomeLoja(ui.lojaCfg)} em todos os PDVs de ${c.nome}`);ui.msg='Configuração copiada para os outros PDVs deste cliente.';break;}
+      log(`Aplicou o mix e os mínimos da ${nomeLoja(ui.lojaCfg)} em todos os PDVs de ${c.nome}`);ui.msg='Configuração copiada para os outros PDVs desta marca.';break;}
     case 'minTodas':{const s=get('skus',id),o=S.minLoja[ui.lojaCfg][id];s.min=o;Object.values(S.minLoja).forEach(m=>{delete m[id];});log(`Estoque mínimo de ${s.nome} = ${o} un. em todos os PDVs`);ui.msg=`${s.nome}: mínimo ${o} un. em todos os PDVs.`;break;}
     case 'minPadrao':{delete S.minLoja[ui.lojaCfg][id];log(`${get('skus',id).nome} voltou ao mínimo padrão na ${nomeLoja(ui.lojaCfg)}`);break;}
     case 'mixTodos':{const c=get('clientes',ui.cliSel);const ids=S.skus.filter(s=>marcasDoCli(c.id).some(m=>m.id===s.marcaId)).map(s=>s.id);S.mix[ui.mixLoja]=(S.mix[ui.mixLoja]||[]).filter(x=>!ids.includes(x));log(`Marcou todos os produtos de ${c.nome} na ${nomeLoja(ui.mixLoja)}`);break;}
@@ -265,9 +265,9 @@ document.addEventListener('submit',e=>{
     case 'nvLogin':{const em=v('email');ui.lgEmail=em;const se=String(d.get('senha')||'');(async()=>{const {error}=await NV.sb.auth.signInWithPassword({email:em,password:se});if(error){ui.erro='E-mail ou senha incorretos.';render();return;}ui.erro='';await nvEntrar();})();return;}
     case 'novoGrupo':{const id=uid();S.grupos=S.grupos||[];S.grupos.push({id,nome:v('nome'),inicio:v('inicio'),ativo:true});log(`Criou o grupo de rota ${v('nome')}`);ui.grp=id;ui.vn={};ui.msg='Grupo criado. Agora adicione os promotores.';break;}
     case 'novaAgencia':S.agencias.push({id:uid(),nome:v('nome'),cnpj:v('cnpj'),plano:v('plano'),limite:+v('limite'),valor:v('valor'),status:v('status'),gestor:v('gestor')});log(`Criou a agência ${v('nome')} e convidou ${v('gestor')}`);ui.msg='Agência criada.';break;
-    case 'novoCliente':{const id=uid();S.clientes.push({id,nome:v('nome'),cnpj:'',endereco:'',contato:'',telefone:'',email:'',ativo:true,lojas:[]});const mid=uid();S.marcas.push({id:mid,clienteId:id,nome:v('nome'),ativo:true,lojas:[]});ui.marcaOpen=mid;ui.cliSel=id;ui.cliOpen=id;ui.tela='cliente';ui.cliTab='dados';log(`Cadastrou o cliente ${v('nome')}`);break;}
-    case 'dadosCliente':{const c=get('clientes',ui.cliSel);['nome','cnpj','endereco','contato','telefone','email','visitasMes','valorMes'].forEach(k=>{c[k]=v(k);});if(!c.nome){ui.erro='Informe o nome do cliente.';break;}log(`Atualizou os dados do cliente ${c.nome}`);ui.msg='Dados salvos.';ui.editDados=false;break;}
-    case 'novaMarca':{const id=uid();S.marcas.push({id,clienteId:ui.cliSel,nome:v('nome'),ativo:true,lojas:[]});ui.catSel=id;ui.marcaOpen=id;log(`Cadastrou a marca ${v('nome')} no cliente ${get('clientes',ui.cliSel).nome}`);break;}
+    case 'novoCliente':{const id=uid();S.clientes.push({id,nome:v('nome'),cnpj:'',endereco:'',contato:'',telefone:'',email:'',ativo:true,lojas:[]});const mid=uid();S.marcas.push({id:mid,clienteId:id,nome:v('nome'),ativo:true,lojas:[]});ui.marcaOpen=mid;ui.cliSel=id;ui.cliOpen=id;ui.tela='cliente';ui.cliTab='dados';log(`Cadastrou a marca ${v('nome')}`);break;}
+    case 'dadosCliente':{const c=get('clientes',ui.cliSel);['nome','cnpj','endereco','contato','telefone','email','visitasMes','valorMes'].forEach(k=>{c[k]=v(k);});if(!c.nome){ui.erro='Informe o nome da marca.';break;}log(`Atualizou os dados da marca ${c.nome}`);ui.msg='Dados salvos.';ui.editDados=false;break;}
+    case 'novaMarca':{const id=uid();S.marcas.push({id,clienteId:ui.cliSel,nome:v('nome'),ativo:true,lojas:[]});ui.catSel=id;ui.marcaOpen=id;log(`Cadastrou a marca ${v('nome')} na marca ${get('clientes',ui.cliSel).nome}`);break;}
     case 'novoSku':
       if(S.skus.some(s=>s.ean===v('ean'))){ui.erro='Já existe um SKU com esse código.';break;}
       ui.catSel=v('marcaId');S.skus.push({id:uid(),marcaId:v('marcaId'),ean:v('ean'),nome:v('nome'),min:+v('min'),ativo:true});log(`Cadastrou o SKU ${v('nome')} (${nomeCM(v('marcaId'))}, mínimo ${v('min')} un.)`);break;
@@ -277,7 +277,7 @@ document.addEventListener('submit',e=>{
       const nid=uid();S.lojas.push({id:nid,nome:v('nome'),rede:v('rede'),cidade:v('cidade'),lat:la,lng:ln,raio:+v('raio'),ativo:true});log(`Cadastrou o PDV ${v('nome')} (raio ${v('raio')} m)`);if(ui.tela==='cliente'&&get('clientes',ui.cliSel)){const c=get('clientes',ui.cliSel);c.lojas.push(nid);ui.novaLoja=false;const vende=d.getAll('vende').map(String);const idsC=S.skus.filter(x=>x.ativo&&marcasDoCli(c.id).some(m=>m.ativo&&m.id===x.marcaId)).map(x=>x.id);S.mix[nid]=idsC.filter(x=>!vende.includes(x));ui.lojaCfg=nid;ui.msg=`PDV ${v('nome')} cadastrado e incluída em ${c.nome}.`;}else ui.msg='Loja salva.';break;}
     case 'salvarProm':{
       const marcas=d.getAll('marcas').map(String);
-      if(!marcas.length&&S.clientes.some(c=>c.ativo)){ui.erro='Marque pelo menos um cliente que o promotor atende.';break;}
+      if(!marcas.length&&S.clientes.some(c=>c.ativo)){ui.erro='Marque pelo menos uma marca que o promotor atende.';break;}
       const ed=get('promotores',ui.editProm);
       const extra={sexo:v('sexo'),nasc:v('nasc'),vinculo:v('vinculo'),valor:+v('valor')||0,cnpj:v('cnpj')};
       if(ed){const at=v('ativo')!=='0';if(!at&&ed.ativo){ed.inativoEm=hoje();}if(at)ed.motivo='';else ed.motivo=v('motivo')||ed.motivo||'Não informado';if(at&&!ed.ativo&&S.promotores.filter(p=>p.ativo).length>=((S.agencias||[])[0]||{limite:30}).limite){ui.erro='Limite de promotores ativos do plano atingido.';break;}Object.assign(ed,{nome:v('nome'),cel:v('cel'),email:v('email'),marcas,ativo:at},extra);log(`Editou o promotor ${ed.nome} (clientes: ${marcas.map(id=>get('clientes',id)?.nome).join(', ')})`);ui.editProm=null;}
@@ -287,13 +287,13 @@ document.addEventListener('submit',e=>{
       break;}
     case 'novaAvulsa':{
       const marcas=S.marcas.filter(m=>m.ativo&&d.getAll('clientes').map(String).includes(m.clienteId)).map(m=>m.id);
-      if(!marcas.length){ui.erro='Escolha pelo menos um cliente.';break;}
+      if(!marcas.length){ui.erro='Escolha pelo menos uma marca.';break;}
       const er=marcasOk(v('promotorId'),marcas,v('lojaId'));if(er){ui.erro=er;break;}
       S.visitas.push(novaVisita(v('promotorId'),v('lojaId'),marcas,v('data'),v('hora')));
       log(`Agendou visita avulsa: ${nomeProm(v('promotorId'))} em ${nomeLoja(v('lojaId'))}, ${br(v('data'))} ${v('hora')}`);ui.msg='Visita agendada.';break;}
     case 'novaRotina':{
       const marcas=S.marcas.filter(m=>m.ativo&&d.getAll('clientes').map(String).includes(m.clienteId)).map(m=>m.id),dias=d.getAll('dias').map(Number);
-      if(!marcas.length){ui.erro='Escolha pelo menos um cliente.';break;}
+      if(!marcas.length){ui.erro='Escolha pelo menos uma marca.';break;}
       if(!dias.length){ui.erro='Escolha pelo menos um dia da semana.';break;}
       if(v('fim')<v('inicio')){ui.erro='A data final é antes da inicial.';break;}
       const er=marcasOk(v('promotorId'),marcas,v('lojaId'));if(er){ui.erro=er;break;}

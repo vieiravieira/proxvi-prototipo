@@ -10,7 +10,7 @@ function telaCarteira(){
   return `<section class="col" style="flex-basis:100%;gap:16px">
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px">
    <div class="bigcard"><span class="bl">Marcas</span><span class="bign">${linhas.length}</span></div>
-   ${(()=>{const soma=linhas.reduce((t,x)=>t+x.lj.length,0),rep=soma-merc;const info=['Cada PDV conta 1 vez, mesmo se atender mais de um cliente.'].concat(rep>0?[`Somando marca por marca dariam ${soma}, mas ${rep} ${rep>1?'se repetem':'se repete'}.`]:[]);
+   ${(()=>{const soma=linhas.reduce((t,x)=>t+x.lj.length,0),rep=soma-merc;const info=['Cada PDV conta 1 vez, mesmo se atender mais de uma marca.'].concat(rep>0?[`Somando marca por marca dariam ${soma}, mas ${rep} ${rep>1?'se repetem':'se repete'}.`]:[]);
     return `<div class="bigcard"><span class="bl" style="display:flex;align-items:center;gap:6px">PDVs atendidos <span tabindex="0" role="img" aria-label="Informação" data-tip="${esc(JSON.stringify({t:'Como é contado',i:info,h:1}))}" style="width:18px;height:18px;border-radius:50%;border:1.5px solid #98A2B3;color:#667085;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;cursor:help;font-style:italic;font-family:Georgia,serif">i</span></span><span class="bign">${merc}</span></div>`;})()}
    <div class="bigcard" style="display:none"><span class="bl">Marcas</span><span class="bign">${linhas.reduce((a,x)=>a+x.cats.length,0)}</span></div>
    <div class="bigcard"><span class="bl">Produtos ativos</span><span class="bign">${linhas.reduce((a,x)=>a+x.sk.length,0)}</span></div></div>
@@ -23,7 +23,7 @@ function telaCarteira(){
     const pr=S.promotores.filter(p=>p.ativo&&p.marcas.includes(x.c.id));
     return `<tr class="click ${x.c.ativo?'':'off'}" data-a="carAbrir" data-id="${x.c.id}"><td><strong>${esc(x.c.nome)}</strong><div class="muted">${esc(x.c.cnpj||'sem CNPJ')}</div></td><td>${esc(x.c.contato||'—')}<div class="muted">${esc(x.c.telefone||'')}</div></td><td>${tip('Mercados',x.lj.map(l=>{const L=get('lojas',l);return L.nome+' · '+L.cidade;}))}</td><td>${tip('Produtos',x.sk.map(k=>k.nome))}</td><td>${tip('Promotores',pr.map(p=>p.nome+(p.vinculo?' · '+p.vinculo:'')))}</td><td>${tip('Acesso ao portal',S.usuarios.filter(u=>u.clienteId===x.c.id&&u.status!=='Inativo').map(u=>u.nome+' · '+u.email))}</td><td>${st(x.c.ativo)}</tr>`;}).join('')||'<tr><td colspan="8" class="muted">Nenhuma marca com esses filtros.</td></tr>'}
   </tbody></table></div></div>
-  <p class="muted">Passe o mouse sobre um número para ver a lista. Clique numa marca para abrir a ficha dela. Contratado × entregue e conformidade por período ficam em Relatório dos clientes.</p>
+  <p class="muted">Passe o mouse sobre um número para ver a lista. Clique numa marca para abrir a ficha dela. Contratado × entregue e conformidade por período ficam em Relatório das marcas.</p>
   </section>`;
 }
 function telaClientes(){
@@ -90,7 +90,7 @@ function telaClientes(){
       ${lojasAt.length>1?`<button class="btn ghost" style="align-self:flex-start" data-a="mixTodas">Copiar este ajuste para os outros PDVs</button>`:''}</div>`:''}</div>`;};
   const lojas=`<div style="display:flex;flex-direction:column;gap:8px"><strong style="font-size:16px">Vincular PDV</strong><div class="row" style="align-items:flex-start">${dd}</div>
    ${ui.novaLoja?'':`<span style="font-size:15px;color:#475467">O PDV não está na lista? <button class="lnk" data-a="novaLojaTog">Cadastrar novo PDV</button></span>`}</div>${novaL}
-   ${lojasAt.length?`<p class="muted">Clique em "Editar" para mudar os dados, os produtos ou o estoque mínimo de um PDV.</p>${lojasAt.map(lojaLinha).join('')}`:'<p class="muted">Escolha na lista os PDVs onde a agência atende este cliente, ou cadastre um novo.</p>'}`;
+   ${lojasAt.length?`<p class="muted">Clique em "Editar" para mudar os dados, os produtos ou o estoque mínimo de um PDV.</p>${lojasAt.map(lojaLinha).join('')}`:'<p class="muted">Escolha na lista os PDVs onde a agência atende esta marca, ou cadastre um novo.</p>'}`;
   // 4. portal
   const us=S.usuarios.filter(u=>u.clienteId===c.id);
   const portal=`<form data-f="novoUsuario" class="row"><input name="nome" placeholder="Nome" required style="flex:1 1 160px;width:auto" aria-label="Nome"><input name="email" type="email" placeholder="E-mail" required style="flex:2 1 200px;width:auto" aria-label="E-mail"><button class="btn ghost">+ Convidar</button></form>
@@ -144,8 +144,8 @@ function marcasDoCliLista(c){const ms=marcasDoCli(c.id);
   return `${ms.map(m=>{const sk=S.skus.filter(s=>s.ativo&&s.marcaId===m.id),ls=S.lojas.filter(l=>(m.lojas||[]).includes(l.id));
    return `<div class="mkcard"><div class="row" style="gap:14px">${ini(m.nome)}<span style="flex:1"><strong style="font-size:18px">${esc(m.nome)}</strong>${m.ativo?'':' <span class="pill gray">Inativa</span>'}</span><button class="btn ghost" data-a="wzAbrir" data-id="${m.id}">Editar marca</button></div>
     <div class="mkline"><span class="mklb">Produtos (${sk.length})</span><span class="mkchips">${sk.map(s=>chip(esc(s.nome),m.id,2)).join('')||chip('+ cadastrar produtos',m.id,2)}</span></div>
-    <div class="mkline"><span class="mklb">PDVs (${ls.length})</span><span class="mkchips">${ls.map(l=>`<button type="button" class="chipb" data-a="pdvIr" data-id="${l.id}">${esc(l.nome)} <span class="muted">· ${esc(l.cidade)}</span></button>`).join('')||'<span class="muted" style="padding-top:6px">Nenhum — vincule em PDVs e marcas.</span>'}</span></div></div>`;}).join('')||'<p class="muted">Este cliente ainda não tem marca.</p>'}
-  <button class="btn ghost" style="align-self:flex-start" data-a="wzNovo" data-cli="${c.id}">+ Nova marca para este cliente</button>`;}
+    <div class="mkline"><span class="mklb">PDVs (${ls.length})</span><span class="mkchips">${ls.map(l=>`<button type="button" class="chipb" data-a="pdvIr" data-id="${l.id}">${esc(l.nome)} <span class="muted">· ${esc(l.cidade)}</span></button>`).join('')||'<span class="muted" style="padding-top:6px">Nenhum — vincule em PDVs e marcas.</span>'}</span></div></div>`;}).join('')||'<p class="muted">Esta marca ainda não tem marca.</p>'}
+  <button class="btn ghost" style="align-self:flex-start" data-a="wzNovo" data-cli="${c.id}">+ Nova marca para esta marca</button>`;}
 function secMarcas(c,novaL){
   if(ui.formEd)return `<div style="border:2px solid #0B6E4F;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px;max-width:640px">${formEditor()}</div>`;
   const ms=marcasDoCli(c.id), fs=S.forms.filter(f=>f.ativo&&!f.geral);
@@ -177,7 +177,7 @@ function secMarcas(c,novaL){
       :'<p class="muted">Cadastre pelo menos um produto antes de vincular os PDVs.</p>'}
      </div></div>`;};
   return `<form data-f="novaMarca" class="row"><input name="nome" placeholder="Nome da marca (ex.: Opa Bier)" required style="flex:0 1 320px;width:auto" aria-label="Nome da nova marca"><button class="btn">+ Adicionar marca</button></form>
-   ${ms.map(bloco).join('')||'<p class="muted">Adicione a primeira marca deste cliente.</p>'}
+   ${ms.map(bloco).join('')||'<p class="muted">Adicione a primeira marca desta marca.</p>'}
    <p class="muted">Ordem: 1) cadastre os produtos da marca, 2) escolha os PDVs. Contou menos que o mínimo = Ruptura. Formulário geral (todas as visitas): ${S.forms.filter(f=>f.ativo&&f.geral).map(f=>`<button class="lnk" data-a="editForm" data-id="${f.id}">${esc(f.nome)}</button>`).join(', ')||'nenhum'}.</p>`;
 }
 const ICO_PDV='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l2-5h14l2 5M4 9v11h16V9M9 20v-6h6v6"/></svg>';
@@ -230,8 +230,8 @@ function modalConfMercado(){
   const l=get('lojas',ui.editLoja), cls=S.clientes.filter(c=>c.lojas.includes(l.id)), n=ui.nl||{};
   const mud=[['nome','Nome'],['rede','Rede / bandeira'],['cidade','Cidade'],['uf','UF'],['raio','Raio do check-in'],['lat','Latitude'],['lng','Longitude']].filter(([k])=>{const atual=k==='cidade'?(l.cidade||'').split('/')[0]:k==='uf'?(l.uf||(l.cidade||'').split('/')[1]||''):String(l[k]);return String(n[k]??'').trim().toUpperCase()!==String(atual).trim().toUpperCase();});
   return `<div class="ov" style="align-items:flex-start;overflow:auto"><div class="card" role="dialog" aria-label="Confirmar alteração do PDV" style="width:100%;max-width:560px;margin:60px auto;gap:14px">
-   <div style="display:flex;gap:12px;align-items:flex-start"><span class="insic warn" style="flex:none">!</span><div><h2 style="font-size:20px">Essa alteração vale para todos os clientes deste PDV</h2><p class="muted" style="margin-top:4px">${esc(l.nome)} é usado por ${cls.length} clientes. Mudar ${mud.map(m=>m[1].toLowerCase()).join(', ')} muda para todos eles.</p></div></div>
-   <div style="border:1px solid #EAECF0;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px"><strong style="font-size:13px;color:#475467;text-transform:uppercase;letter-spacing:.04em">Clientes vinculados</strong>${cls.map(c=>`<div style="font-size:15px">• ${esc(c.nome)}${c.id===ui.cliSel?' <span class="muted">(este cliente)</span>':''}</div>`).join('')}</div>
+   <div style="display:flex;gap:12px;align-items:flex-start"><span class="insic warn" style="flex:none">!</span><div><h2 style="font-size:20px">Essa alteração vale para todas as marcas deste PDV</h2><p class="muted" style="margin-top:4px">${esc(l.nome)} é usado por ${cls.length} clientes. Mudar ${mud.map(m=>m[1].toLowerCase()).join(', ')} muda para todos eles.</p></div></div>
+   <div style="border:1px solid #EAECF0;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px"><strong style="font-size:13px;color:#475467;text-transform:uppercase;letter-spacing:.04em">Marcas vinculadas</strong>${cls.map(c=>`<div style="font-size:15px">• ${esc(c.nome)}${c.id===ui.cliSel?' <span class="muted">(esta marca)</span>':''}</div>`).join('')}</div>
    <p class="muted">Os produtos e mínimos que você marcou valem só para ${esc(get('clientes',ui.cliSel).nome)}.</p>
    <div class="row"><button class="btn" data-a="salvarMercadoOk">Sim, alterar para todos</button><button class="btn ghost" data-a="confMercFechar">Voltar e revisar</button></div></div></div>`;
 }
@@ -242,7 +242,7 @@ function telaPromotores(){
   const ed=get('promotores',ui.editProm);
   const sel=(n,ops,v)=>`<select name="${n}">${ops.map(o=>`<option ${v===o?'selected':''}>${o}</option>`).join('')}</select>`;
   return `<section class="col"><div><p class="muted" style="font-size:16px">${ativos} ativos de ${ag.limite} do plano · ${S.promotores.length-ativos} inativos. Só o promotor ativo conta na cobrança.</p></div>
-  <div class="card tbl" style="padding:0"><table><thead><tr><th>Promotor</th><th>Vínculo</th><th>Idade</th><th>Clientes</th><th>Situação</th><th></th></tr></thead><tbody>
+  <div class="card tbl" style="padding:0"><table><thead><tr><th>Promotor</th><th>Vínculo</th><th>Idade</th><th>Marcas</th><th>Situação</th><th></th></tr></thead><tbody>
   ${S.promotores.map(p=>`<tr class="${p.ativo?'':'off'}"><td><strong>${esc(p.nome)}</strong><div style="font-size:13px;color:#667085">${esc(p.cel)} · ${{F:'Feminino',M:'Masculino'}[p.sexo]||'Sexo não informado'}</div></td><td>${esc(p.vinculo||'—')}${p.valor?`<div class="muted">${brl(p.valor)}/visita</div>`:''}</td><td>${idade(p.nasc)??'—'}</td><td style="white-space:normal">${p.marcas.map(id=>`<span class="tag">${esc(get('clientes',id)?.nome||'—')}</span>`).join('')||'—'}</td><td>${p.ativo?st(true):`<span class="pill gray">Inativo</span><div class="muted">${esc(p.motivo||'')}${p.inativoEm?' · '+br(p.inativoEm):''}</div>`}</td>
   <td><button class="lnk" data-a="editProm" data-id="${p.id}">Editar</button>${p.ativo?'':` · <button class="lnk" data-a="promAtivo" data-id="${p.id}">Reativar</button>`}</td></tr>`).join('')}
   </tbody></table></div></section>
@@ -254,11 +254,11 @@ function telaPromotores(){
   <label class="f">CNPJ (se MEI)<input name="cnpj" value="${esc(ed?.cnpj)}"></label>
   <label class="f">Celular (WhatsApp)<input name="cel" required value="${esc(ed?.cel)}"></label>
   <label class="f">E-mail (login)<input name="email" type="email" required value="${esc(ed?.email)}"></label>
-  <fieldset style="border:1px solid #EAECF0;border-radius:8px;padding:12px;margin:0;display:flex;flex-direction:column;gap:6px"><legend style="font-size:13px;font-weight:600;padding:0 4px">Clientes que atende</legend>
-  ${S.clientes.filter(c=>c.ativo).map(c=>`<label class="chk"><input type="checkbox" name="marcas" value="${c.id}" ${ed&&ed.marcas.includes(c.id)?'checked':''}>${esc(c.nome)}</label>`).join('')||'<span class="muted" style="font-size:14px">Nenhum cliente cadastrado ainda. Pode salvar assim e marcar depois, quando cadastrar os clientes em Cadastro › Clientes.</span>'}</fieldset>
+  <fieldset style="border:1px solid #EAECF0;border-radius:8px;padding:12px;margin:0;display:flex;flex-direction:column;gap:6px"><legend style="font-size:13px;font-weight:600;padding:0 4px">Marcas que atende</legend>
+  ${S.clientes.filter(c=>c.ativo).map(c=>`<label class="chk"><input type="checkbox" name="marcas" value="${c.id}" ${ed&&ed.marcas.includes(c.id)?'checked':''}>${esc(c.nome)}</label>`).join('')||'<span class="muted" style="font-size:14px">Nenhuma marca cadastrada ainda. Pode salvar assim e marcar depois, quando cadastrar as marcas em Cadastro › Clientes.</span>'}</fieldset>
   ${ed?`<div class="row"><label class="f">Situação<select name="ativo"><option value="1" ${ed.ativo?'selected':''}>Ativo</option><option value="0" ${ed.ativo?'':'selected'}>Inativo</option></select></label><label class="f">Motivo (se inativo)${sel('motivo',[''].concat(MOTIVOS),ed.motivo||'')}</label></div>`:''}
   <button class="btn">${ed?'Salvar alterações':'Salvar e enviar convite'}</button>${ed?'<button type="button" class="lnk" data-a="cancelEdit">Cancelar edição</button>':''}</form>
-  <p class="muted" style="font-size:12px">Sexo e idade são usados só nos indicadores da equipe; o cliente nunca vê.</p></aside>`;
+  <p class="muted" style="font-size:12px">Sexo e idade são usados só nos indicadores da equipe; a marca nunca vê.</p></aside>`;
 }
 function telaLojas(){
   return `<section class="col"><div><h1 style="font-size:26px">PDVs</h1><p class="muted">O check-in só é aceito dentro do raio do PDV. PDV nunca é excluído, só inativada.</p></div>

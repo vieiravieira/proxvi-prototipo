@@ -10,7 +10,7 @@ function telaMarca(){
    <div class="kpis3">${kpi(ativas.length,'Marcas ativas',ICO_TAG)}${kpi(prods.length,'Produtos cadastrados',ICO_BOX)}${kpi(pdvs.size,'PDVs atendidos',ICO_PDV)}</div>
    <div class="card" style="padding:0;gap:0"><div class="row" style="padding:16px 20px;border-bottom:1px solid #EAECF0"><input placeholder="Buscar marca ou cliente" value="${esc(ui.mkQ||'')}" data-a="mkQ" style="flex:3 1 260px;width:auto" aria-label="Buscar marca">
     <select data-a="mkSt" style="flex:1 1 150px;width:auto" aria-label="Situação"><option value="ativas" ${ui.mkSt!=='inativas'&&ui.mkSt!=='todas'?'selected':''}>Ativas</option><option value="inativas" ${ui.mkSt==='inativas'?'selected':''}>Inativas</option><option value="todas" ${ui.mkSt==='todas'?'selected':''}>Todas</option></select></div>
-    <div class="tbl"><table><thead><tr><th>Marca</th><th>Cliente</th><th>Produtos</th><th>PDVs</th><th>Situação</th><th></th></tr></thead><tbody>
+    <div class="tbl"><table><thead><tr><th>Marca</th><th>Marca</th><th>Produtos</th><th>PDVs</th><th>Situação</th><th></th></tr></thead><tbody>
     ${ms.map(m=>{const sk=S.skus.filter(s=>s.ativo&&s.marcaId===m.id),ls=S.lojas.filter(l=>(m.lojas||[]).includes(l.id));
       return `<tr class="click ${m.ativo?'':'off'}" data-a="wzAbrir" data-id="${m.id}"><td><span style="display:flex;align-items:center;gap:12px">${ini(m.nome)}<strong>${esc(m.nome)}</strong></span></td><td>${esc(nomeMarca(m.id))}</td>
        <td>${sk.length?`<span class="tipn" tabindex="0" data-tip="${esc(JSON.stringify({t:'Produtos',i:sk.map(s=>s.nome)}))}">${sk.length}</span>`:'<span class="muted">0</span>'}</td>
@@ -65,7 +65,7 @@ function telaMarcaWz(){
 }
 
 /* ---------- CADASTRO › PERGUNTAS DA VISITA ---------- */
-function valePara(f){if(f.geral)return 'Todas as visitas';const ms=S.marcas.filter(m=>(f.marcas||[]).includes(m.id)||m.formId===f.id);return ms.length?ms.map(m=>`<span class="tag">${esc(nomeMarca(m.id))}</span>`).join(''):'<span class="muted">Nenhum cliente ainda</span>';}
+function valePara(f){if(f.geral)return 'Todas as visitas';const ms=S.marcas.filter(m=>(f.marcas||[]).includes(m.id)||m.formId===f.id);return ms.length?ms.map(m=>`<span class="tag">${esc(nomeMarca(m.id))}</span>`).join(''):'<span class="muted">Nenhuma marca ainda</span>';}
 function telaPerguntas(){
   const fe=ui.formEd;
   if(fe)return `<section class="col" style="flex-basis:100%;gap:18px;max-width:820px"><button class="lnk" style="align-self:flex-start;font-size:16px" data-a="cancelForm">‹ Voltar para Forms</button>
@@ -82,7 +82,7 @@ function telaPerguntas(){
     <button class="btn ghost" style="align-self:flex-start" data-a="addCampo">+ Adicionar pergunta</button>
     <strong style="font-size:16px;margin-top:6px">Vale para</strong>
     <label class="chk"><input type="radio" name="vale" data-fe="vale" value="todas" ${fe.geral?'checked':''}>Todas as visitas (qualquer cliente)</label>
-    <label class="chk"><input type="radio" name="vale" data-fe="vale" value="marcas" ${fe.geral?'':'checked'}>Só nas visitas destes clientes:</label>
+    <label class="chk"><input type="radio" name="vale" data-fe="vale" value="marcas" ${fe.geral?'':'checked'}>Só nas visitas destas marcas:</label>
     ${fe.geral?'':`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px 16px;padding-left:28px">${S.marcas.filter(m=>m.ativo).map(m=>`<label class="chk"><input type="checkbox" data-fe="mk:${m.id}" ${(fe.marcas||[]).includes(m.id)?'checked':''}>${esc(nomeMarca(m.id))}</label>`).join('')}</div>`}
    </div>
    <div class="row"><button class="btn" data-a="salvarForm">Salvar forms</button><button class="lnk" data-a="cancelForm">cancelar</button>${fe.id?`<span style="flex:1"></span><button class="lnk" style="color:#B42318" data-a="formAtivo" data-id="${fe.id}">${get('forms',fe.id).ativo?'inativar':'reativar'}</button>`:''}</div></section>`;
