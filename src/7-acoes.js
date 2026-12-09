@@ -260,7 +260,7 @@ document.addEventListener('change',e=>{
 });
 document.addEventListener('submit',e=>{
   const f=e.target.closest('form[data-f]');if(!f)return;e.preventDefault();
-  const d=new FormData(f),v=k=>String(d.get(k)||'').trim();ui.erro='';ui.msg='';
+  const d=new FormData(f),v=k=>String(d.get(k)||'').trim();ui.erro='';ui.msg='';const fKeep={f:f.dataset.f,vals:[...d.entries()].filter(([,x])=>typeof x==='string')};
   switch(f.dataset.f){
     case 'nvLogin':{const em=v('email');ui.lgEmail=em;const se=String(d.get('senha')||'');(async()=>{const {error}=await NV.sb.auth.signInWithPassword({email:em,password:se});if(error){ui.erro='E-mail ou senha incorretos.';render();return;}ui.erro='';await nvEntrar();})();return;}
     case 'novoGrupo':{const id=uid();S.grupos=S.grupos||[];S.grupos.push({id,nome:v('nome'),inicio:v('inicio'),ativo:true});log(`Criou o grupo de rota ${v('nome')}`);ui.grp=id;ui.vn={};ui.msg='Grupo criado. Agora adicione os promotores.';break;}
@@ -277,7 +277,7 @@ document.addEventListener('submit',e=>{
       const nid=uid();S.lojas.push({id:nid,nome:v('nome'),rede:v('rede'),cidade:v('cidade'),lat:la,lng:ln,raio:+v('raio'),ativo:true});log(`Cadastrou o PDV ${v('nome')} (raio ${v('raio')} m)`);if(ui.tela==='cliente'&&get('clientes',ui.cliSel)){const c=get('clientes',ui.cliSel);c.lojas.push(nid);ui.novaLoja=false;const vende=d.getAll('vende').map(String);const idsC=S.skus.filter(x=>x.ativo&&marcasDoCli(c.id).some(m=>m.ativo&&m.id===x.marcaId)).map(x=>x.id);S.mix[nid]=idsC.filter(x=>!vende.includes(x));ui.lojaCfg=nid;ui.msg=`PDV ${v('nome')} cadastrado e incluída em ${c.nome}.`;}else ui.msg='Loja salva.';break;}
     case 'salvarProm':{
       const marcas=d.getAll('marcas').map(String);
-      if(!marcas.length){ui.erro='Marque pelo menos um cliente.';break;}
+      if(!marcas.length&&S.clientes.some(c=>c.ativo)){ui.erro='Marque pelo menos um cliente que o promotor atende.';break;}
       const ed=get('promotores',ui.editProm);
       const extra={sexo:v('sexo'),nasc:v('nasc'),vinculo:v('vinculo'),valor:+v('valor')||0,cnpj:v('cnpj')};
       if(ed){const at=v('ativo')!=='0';if(!at&&ed.ativo){ed.inativoEm=hoje();}if(at)ed.motivo='';else ed.motivo=v('motivo')||ed.motivo||'Não informado';if(at&&!ed.ativo&&S.promotores.filter(p=>p.ativo).length>=((S.agencias||[])[0]||{limite:30}).limite){ui.erro='Limite de promotores ativos do plano atingido.';break;}Object.assign(ed,{nome:v('nome'),cel:v('cel'),email:v('email'),marcas,ativo:at},extra);log(`Editou o promotor ${ed.nome} (clientes: ${marcas.map(id=>get('clientes',id)?.nome).join(', ')})`);ui.editProm=null;}
@@ -301,6 +301,7 @@ document.addEventListener('submit',e=>{
       S.rotinas.push(r);const n=gerarRotina(r);
       log(`Criou rotina: ${nomeProm(r.promotorId)} em ${nomeLoja(r.lojaId)} (${dias.map(x=>DIAS[x]).join(', ')} ${r.hora}), ${n} visitas geradas`);ui.msg=`Rotina criada: ${n} visitas geradas.`;break;}
   }
+  if(ui.erro)ui.restore=fKeep;
   save();render();
 });
 function tipShow(el){let d;try{d=JSON.parse(el.dataset.tip);}catch(e){return;}let f=$('tipf');if(!f){f=document.createElement('div');f.id='tipf';document.body.appendChild(f);}

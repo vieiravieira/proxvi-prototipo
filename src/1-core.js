@@ -114,6 +114,7 @@ function doRender(){
   const r=document.getElementById('root');
   const tela=NV.carregando?nvTelaCarregando():NV.ag&&NV.vazio?nvTelaVazio():!ui.perfil?login():({admin,gestor,promotor,cliente}[ui.perfil]||login)();
   r.innerHTML=`<div class="app">${tela}${footer}</div>`+(ui.foto?`<div class="ov" data-a="fecharFoto"><img src="${ui.foto}" alt="Foto ampliada"></div>`:'');
+  if(ui.restore){const k=ui.restore;ui.restore=null;const fm=r.querySelector(`form[data-f="${k.f}"]`);if(fm){const seen={};k.vals.forEach(([n,val])=>{const els=[...fm.querySelectorAll(`[name="${n}"]`)];if(!els.length)return;const t=els[0].type;if(t==='checkbox'||t==='radio'){els.forEach(el=>{if(el.value===val)el.checked=true;});if(t==='checkbox'&&!seen[n]){seen[n]=1;}}else if(t!=='password'&&t!=='file'){els[0].value=val;}});fm.querySelectorAll('input[type=checkbox]').forEach(el=>{if(seen[el.name]===undefined&&k.vals.length)el.checked=k.vals.some(([n,val])=>n===el.name&&val===el.value);});}}
 }
 function login(){
   return `<div class="login"><div class="l"><div class="brand"><div class="mark">P</div>PROXVI</div>

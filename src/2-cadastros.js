@@ -262,7 +262,7 @@ function telaPromotores(){
   <label class="f">Celular (WhatsApp)<input name="cel" required value="${esc(ed?.cel)}"></label>
   <label class="f">E-mail (login)<input name="email" type="email" required value="${esc(ed?.email)}"></label>
   <fieldset style="border:1px solid #EAECF0;border-radius:8px;padding:12px;margin:0;display:flex;flex-direction:column;gap:6px"><legend style="font-size:13px;font-weight:600;padding:0 4px">Clientes que atende</legend>
-  ${S.clientes.filter(c=>c.ativo).map(c=>`<label class="chk"><input type="checkbox" name="marcas" value="${c.id}" ${ed&&ed.marcas.includes(c.id)?'checked':''}>${esc(c.nome)}</label>`).join('')}</fieldset>
+  ${S.clientes.filter(c=>c.ativo).map(c=>`<label class="chk"><input type="checkbox" name="marcas" value="${c.id}" ${ed&&ed.marcas.includes(c.id)?'checked':''}>${esc(c.nome)}</label>`).join('')||'<span class="muted" style="font-size:14px">Nenhum cliente cadastrado ainda. Pode salvar assim e marcar depois, quando cadastrar os clientes em Cadastro › Clientes.</span>'}</fieldset>
   ${ed?`<div class="row"><label class="f">Situação<select name="ativo"><option value="1" ${ed.ativo?'selected':''}>Ativo</option><option value="0" ${ed.ativo?'':'selected'}>Inativo</option></select></label><label class="f">Motivo (se inativo)${sel('motivo',[''].concat(MOTIVOS),ed.motivo||'')}</label></div>`:''}
   <button class="btn">${ed?'Salvar alterações':'Salvar e enviar convite'}</button>${ed?'<button type="button" class="lnk" data-a="cancelEdit">Cancelar edição</button>':''}</form>
   <p class="muted" style="font-size:12px">Sexo e idade são usados só nos indicadores da equipe; o cliente nunca vê.</p></aside>`;
