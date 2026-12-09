@@ -1,4 +1,4 @@
-const KEY='proxvi-demo-v10';
+const KEY='proxvi-demo-v11';
 const uid=()=>Math.random().toString(36).slice(2,9);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -16,19 +16,19 @@ function distM(a,b,c,d){const R=6371000,r=x=>x*Math.PI/180;const dl=r(c-a),dn=r(
 
 /* ---------- dados de exemplo ---------- */
 function seed(){
-  const c1=uid(),c2=uid(),c3=uid(),mC=uid(),mD=uid(),mA=uid(),mB=uid(),a1=uid(),a2=uid(),b1=uid(),l1=uid(),l2=uid(),p1=uid(),p2=uid(),p3=uid(),p4=uid();
+  const c1=uid(),c2=uid(),c3=uid(),mC=uid(),mA=uid(),mD=mA,mB=uid(),a1=uid(),a2=uid(),b1=uid(),l1=uid(),l2=uid(),p1=uid(),p2=uid(),p3=uid(),p4=uid();
   const S={
     agencias:[{id:uid(),nome:'Agência Exemplo',cnpj:'00.000.000/0001-00',plano:'Profissional',limite:10,valor:'',status:'Ativa',gestor:'gestor@agenciaexemplo.com.br'}],
     clientes:[{id:c1,visitasMes:16,valorMes:3500,nome:'Cliente Exemplo 1',cnpj:'00.000.000/0001-01',endereco:'Rua Exemplo, 10 — Itajaí/SC',contato:'Contato Exemplo 1',telefone:'(47) 90000-1001',email:'trade@cliente1.com.br',ativo:true,lojas:[l1,l2]},{id:c2,visitasMes:12,valorMes:2400,nome:'Cliente Exemplo 2',cnpj:'00.000.000/0001-02',endereco:'Av. Exemplo, 200 — Blumenau/SC',contato:'Contato Exemplo 2',telefone:'(47) 90000-1002',email:'trade@cliente2.com.br',ativo:true,lojas:[l1,l2]},{id:c3,visitasMes:4,valorMes:900,nome:'Cliente Exemplo 3',cnpj:'00.000.000/0001-03',endereco:'Rua Exemplo, 30 — Itajaí/SC',contato:'Contato Exemplo 3',telefone:'(47) 90000-1003',email:'trade@cliente3.com.br',ativo:true,lojas:[l2]}],
     mix:{[l2]:[a2]},minLoja:{},
-    marcas:[{id:mA,clienteId:c1,nome:'Fúria Energy',formId:'fpos',ativo:true,lojas:[l1,l2]},{id:mD,clienteId:c1,nome:'Hidra Sport',ativo:true,lojas:[l1]},{id:mB,clienteId:c2,nome:'Bier Sul',ativo:true,lojas:[l1,l2]},{id:mC,clienteId:c3,nome:'Fonte Clara',ativo:true,lojas:[l2]}],
+    marcas:[{id:mA,clienteId:c1,nome:'Cliente Exemplo 1',formId:'fpos',ativo:true,lojas:[l1,l2]},{id:mB,clienteId:c2,nome:'Cliente Exemplo 2',ativo:true,lojas:[l1,l2]},{id:mC,clienteId:c3,nome:'Cliente Exemplo 3',ativo:true,lojas:[l2]}],
     skus:[{id:a1,marcaId:mA,ean:'7890000000001',cat:'Energético',nome:'Energético Tradicional 473 ml',min:12,ativo:true},{id:a2,marcaId:mA,ean:'7890000000002',cat:'Energético',nome:'Energético Tropical 473 ml',min:6,ativo:true},{id:b1,marcaId:mB,ean:'7890000000101',cat:'Cerveja',nome:'Cerveja Pilsen 350 ml',min:20,ativo:true},{id:uid(),marcaId:mD,ean:'7890000000301',cat:'Isotônico',nome:'Isotônico Limão 500 ml',min:8,ativo:true},{id:uid(),marcaId:mC,ean:'7890000000201',cat:'Água',nome:'Água Mineral 500 ml',min:10,ativo:true}],
     usuarios:[{id:uid(),clienteId:c1,nome:'Contato Cliente 1',email:'contato@cliente1.com.br',status:'Ativo'},{id:uid(),clienteId:c2,nome:'Contato Cliente 2',email:'contato@cliente2.com.br',status:'Convite pendente'}],
     promotores:[{id:p1,nome:'Promotor Exemplo 1',cel:'(47) 90000-0001',email:'promotor1@email.com',marcas:[c1,c2],ativo:true,sexo:'F',nasc:'1995-03-10',vinculo:'CLT',valor:0,entrada:'2025-02-01'},{id:p2,nome:'Promotor Exemplo 2',cel:'(47) 90000-0002',email:'promotor2@email.com',marcas:[c1],ativo:true,sexo:'M',nasc:'2003-07-22',vinculo:'Diarista',valor:80,entrada:'2026-06-15'},{id:p3,nome:'Promotor Avulso 3',cel:'(47) 90000-0003',email:'promotor3@email.com',marcas:[c1,c2,c3],ativo:true,sexo:'F',nasc:'1988-11-02',vinculo:'MEI',cnpj:'00.000.000/0001-33',valor:95,entrada:'2026-01-10'},{id:p4,nome:'Promotor Exemplo 4',cel:'(47) 90000-0004',email:'promotor4@email.com',marcas:[c2],ativo:false,sexo:'M',nasc:'1979-05-30',vinculo:'Freelancer',valor:70,entrada:'2025-08-01',inativoEm:'2026-10-31',motivo:'Pediu desligamento'}],
     lojas:[{id:l1,nome:'PDV Exemplo Centro',rede:'Rede X',cidade:'Itajaí/SC',lat:-26.9078,lng:-48.6619,raio:150,ativo:true},{id:l2,nome:'PDV Exemplo Bairro',rede:'Rede Y',cidade:'Itajaí/SC',lat:-26.9160,lng:-48.6700,raio:200,ativo:true}],
     forms:[
       {id:'fchk',nome:'Checklist de exposição',geral:true,ativo:true,campos:[{id:uid(),label:'Ponto extra montado?',tipo:'simnao',opcional:false},{id:uid(),label:'Preço na etiqueta está correto?',tipo:'simnao',opcional:false},{id:uid(),label:'Observações',tipo:'texto',opcional:true}]},
-      {id:'fpos',nome:'Posicionamento Fúria Energy',geral:false,ativo:true,campos:[{id:uid(),label:'Posição na gôndola',tipo:'opcoes',opcoes:['Altura dos olhos','Superior','Inferior'],opcional:false},{id:uid(),label:'Nº de frentes',tipo:'numero',opcional:false}]}
+      {id:'fpos',nome:'Posicionamento na gôndola',geral:false,ativo:true,campos:[{id:uid(),label:'Posição na gôndola',tipo:'opcoes',opcoes:['Altura dos olhos','Superior','Inferior'],opcional:false},{id:uid(),label:'Nº de frentes',tipo:'numero',opcional:false}]}
     ],
     grupos:[{id:'g1',nome:'Itajaí - Centro',inicio:addDias(hoje(),-28),ativo:true}],rotinas:[],visitas:[],audit:[]
   };
@@ -75,7 +75,8 @@ const get=(arr,id)=>S[arr].find(x=>x.id===id);
 const cliDaMarca=id=>get('clientes',get('marcas',id)?.clienteId);
 const nomeMarca=id=>cliDaMarca(id)?.nome||'—';
 const nomeCat=id=>get('marcas',id)?.nome||'—';
-const nomeCM=id=>nomeMarca(id)+' · '+nomeCat(id);
+const nomeCM=id=>{const a=nomeMarca(id),b=nomeCat(id);return a===b?a:a+' · '+b;};
+function marcaDoCli(cid){let m=S.marcas.find(x=>x.clienteId===cid&&x.ativo)||S.marcas.find(x=>x.clienteId===cid);if(!m){const c=get('clientes',cid);m={id:uid(),clienteId:cid,nome:c?c.nome:'',ativo:true,lojas:[]};S.marcas.push(m);}return m;}
 const cliNomes=arr=>[...new Set(arr.map(nomeMarca))];
 const cliTags=arr=>cliNomes(arr).map(n=>`<span class="tag">${esc(n)}</span>`).join('');
 const marcasDoCli=cid=>S.marcas.filter(m=>m.clienteId===cid);
@@ -108,7 +109,7 @@ function situacao(x,sku){if(!x||!x.tipo)return '';if(x.tipo==='rupt')return '<sp
 
 let rq=false;
 function render(){if(rq)return;rq=true;setTimeout(()=>{rq=false;doRender();},0);}
-function syncLojas(){S.marcas.forEach(m=>{if(!m.lojas)m.lojas=[...((get('clientes',m.clienteId)||{}).lojas||[])];});S.clientes.forEach(c=>{c.lojas=[...new Set(S.marcas.filter(m=>m.clienteId===c.id).flatMap(m=>m.lojas))];});}
+function syncLojas(){S.clientes.forEach(c=>{S.marcas.filter(m=>m.clienteId===c.id).forEach((m,i)=>{if(i===0)m.nome=c.nome;});});S.marcas.forEach(m=>{if(!m.lojas)m.lojas=[...((get('clientes',m.clienteId)||{}).lojas||[])];});S.clientes.forEach(c=>{c.lojas=[...new Set(S.marcas.filter(m=>m.clienteId===c.id).flatMap(m=>m.lojas))];});}
 function doRender(){
   if(typeof S!=='undefined'&&S&&S.marcas)syncLojas();
   const r=document.getElementById('root');

@@ -49,7 +49,7 @@ document.addEventListener('click',e=>{
       if(!fe.nome.trim()){ui.erro='Dê um nome ao formulário.';break;}
       if(!fe.campos.length||fe.campos.some(c=>!c.label.trim())){ui.erro='Todo campo precisa de uma pergunta.';break;}
       if(fe.campos.some(c=>c.tipo==='opcoes'&&!(c.opcoes||[]).length)){ui.erro='Listas de opções precisam de pelo menos uma opção.';break;}
-      if(!fe.geral&&!(fe.marcas||[]).length){ui.erro='Escolha em quais marcas essas perguntas aparecem, ou marque “Todas as visitas”.';break;}
+      if(!fe.geral&&!(fe.marcas||[]).length){ui.erro='Escolha em quais clientes esse forms aparece, ou marque “Todas as visitas”.';break;}
       if(fe.id)S.marcas.forEach(m=>{if(m.formId===fe.id)m.formId=null;});
       if(fe.id){Object.assign(get('forms',fe.id),fe);log(`Editou o formulário ${fe.nome}`);}else{fe.id=uid();fe.ativo=true;S.forms.push(fe);log(`Criou o formulário ${fe.nome}`);if(ui.formCat&&get('marcas',ui.formCat)&&!fe.geral)get('marcas',ui.formCat).formId=fe.id;}
       ui.formEd=null;ui.formCat=null;ui.msg='Perguntas salvas.';break;}
@@ -75,7 +75,7 @@ document.addEventListener('click',e=>{
     case 'wzFechar':ui.wz=null;ui.marcaCtx=null;ui.itemModal=false;break;
     case 'wzVoltar':ui.wz.passo=Math.max(1,ui.wz.passo-1);break;
     case 'wzIr':case 'wzProx':{const alvo=a==='wzIr'?+b.dataset.k:ui.wz.passo+1;if(ui.wz.passo===1){const er=wzSalvar1();if(er){ui.erro=er;break;}}ui.wz.passo=alvo;window.scrollTo(0,0);break;}
-    case 'wzFim':{const m=get('marcas',ui.wz.id);ui.msg=`${m.nome} salva.`;ui.wz=null;ui.marcaCtx=null;break;}
+    case 'wzFim':{const m=get('marcas',ui.wz.id);ui.msg='Produtos salvos.';ui.wz=null;ui.marcaCtx=null;break;}
     case 'formAtivo':{const f=get('forms',id);f.ativo=!f.ativo;ui.formEd=null;log(`${f.ativo?'Reativou':'Inativou'} as perguntas ${f.nome}`);break;}
     case 'agAba':ui.agAba=b.dataset.k;ui.grp=null;break;
     case 'grpAbrir':ui.grp=id;ui.vn={};window.scrollTo(0,0);break;
@@ -91,7 +91,7 @@ document.addEventListener('click',e=>{
     case 'pdvTog':ui.pdvOpen=ui.pdvOpen||{};ui.pdvOpen[id]=!ui.pdvOpen[id];break;
     case 'addPdv':ui.addPdv=b.dataset.k||null;ui.nl={raio:'150'};break;
     case 'ajTog':ui.aj=ui.aj===b.dataset.k?null:b.dataset.k;ui.lojaCfg=b.dataset.l;break;
-    case 'pdvItemReat':{const L=ui.lojaCfg;S.mix[L]=(S.mix[L]||[]).filter(x=>x!==id);log(`Reativou ${get('skus',id).nome} na ${nomeLoja(L)}`);break;}
+    case 'pdvItemReat':{const L=b.dataset.l||ui.lojaCfg;S.mix[L]=(S.mix[L]||[]).filter(x=>x!==id);log(`Reativou ${get('skus',id).nome} na ${nomeLoja(L)}`);break;}
     case 'inatAbrir':ui.inat={s:id,l:b.dataset.l,op:'pdv'};break;
     case 'inatFechar':ui.inat=null;break;
     case 'inatOk':{const x=ui.inat,s=get('skus',x.s);if(x.op==='todos'){s.ativo=false;log(`Inativou ${s.nome} em todos os PDVs`);ui.msg=`${s.nome} inativado em todos os PDVs.`;}else{(S.mix[x.l]=S.mix[x.l]||[]).push(s.id);log(`Inativou ${s.nome} só na ${nomeLoja(x.l)}`);ui.msg=`${s.nome} inativado só neste PDV.`;}ui.inat=null;break;}
@@ -238,7 +238,7 @@ document.addEventListener('change',e=>{
   else if(a==='cliLojaAll'){const c=get('clientes',ui.cliSel);c.lojas=t.checked?S.lojas.filter(l=>l.ativo).map(l=>l.id):[];log(`${t.checked?'Marcou todos os PDVs':'Desmarcou todos os PDVs'} para ${c.nome}`);}
   else if(a==='catForm'){const m=get('marcas',t.dataset.id||ui.catSel);m.formId=t.value||null;log(`Marca ${nomeCM(m.id)}: formulário ${t.value?get('forms',t.value).nome:'nenhum'}`);}
   else if(a==='mixCat'){const L=ui.lojaCfg,ids=S.skus.filter(s=>s.marcaId===t.dataset.id).map(s=>s.id);S.mix[L]=(S.mix[L]||[]).filter(x=>!ids.includes(x)).concat(t.checked?[]:ids);log(`${t.checked?'Incluiu':'Retirou'} a marca ${nomeCM(t.dataset.id)} ${t.checked?'na':'da'} ${nomeLoja(L)}`);}
-  else if(bnd==='minLoja'){const L=ui.lojaCfg,s=get('skus',t.dataset.id),n=Math.max(0,+t.value||0);const o=S.minLoja[L]=S.minLoja[L]||{};if(n===s.min)delete o[s.id];else o[s.id]=n;log(`Estoque mínimo de ${s.nome} na ${nomeLoja(L)}: ${n} un.`);}
+  else if(bnd==='minLoja'){const L=t.dataset.l||ui.lojaCfg,s=get('skus',t.dataset.id),n=Math.max(0,+t.value||0);const o=S.minLoja[L]=S.minLoja[L]||{};if(n===s.min)delete o[s.id];else o[s.id]=n;log(`Estoque mínimo de ${s.nome} na ${nomeLoja(L)}: ${n} un.`);}
   else if(a==='cliLoja'){const c=get('clientes',ui.cliSel);c.lojas=t.checked?[...new Set(c.lojas.concat(t.dataset.id))]:c.lojas.filter(x=>x!==t.dataset.id);log(`${t.checked?'Incluiu':'Retirou'} o PDV ${nomeLoja(t.dataset.id)} ${t.checked?'no':'do'} atendimento de ${c.nome}`);}
   else if(a==='mixSku'){const L=ui.lojaCfg||ui.mixLoja,ex=S.mix[L]=S.mix[L]||[];if(t.checked)S.mix[L]=ex.filter(x=>x!==t.dataset.id);else ex.push(t.dataset.id);log(`${t.checked?'Incluiu':'Retirou'} ${get('skus',t.dataset.id).nome} ${t.checked?'no':'do'} mix da ${nomeLoja(L)}`);}
   else if(a==='valQ')ui.valQ=t.value;

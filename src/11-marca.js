@@ -32,7 +32,7 @@ function telaMarcaWz(){
   } else if(P===2){
     const sk=S.skus.filter(s=>s.marcaId===m.id);
     const thumb=x=>x.img?`<img src="${x.img}" alt="" style="width:44px;height:44px;object-fit:cover;border-radius:6px;border:1px solid #EAECF0">`:`<span class="ini" style="background:#F2F4F7;color:#667085;width:44px;height:44px">${ICO_BOX}</span>`;
-    corpo=`<div class="row between"><h2>Quais produtos a ${esc(m.nome)} tem?</h2><button class="btn" data-a="itemNovo" data-m="${m.id}">+ Cadastrar produto</button></div>
+    corpo=`<div class="row between"><h2>Produtos de ${esc(nomeMarca(m.id))}</h2><button class="btn" data-a="itemNovo" data-m="${m.id}">+ Cadastrar produto</button></div>
      <div class="tbl" style="border:1px solid #EAECF0;border-radius:10px"><table><thead><tr><th></th><th>Produto</th><th>Estoque mínimo</th><th></th></tr></thead><tbody>${sk.map(s=>`<tr class="${s.ativo?'':'off'}"><td style="width:60px">${thumb(s)}</td><td><strong>${esc(s.nome)}</strong><div class="muted">${s.cat?esc(s.cat)+' · ':''}EAN ${esc(s.ean||'—')}${s.dun?' · DUN '+esc(s.dun):''}</div></td><td style="width:170px"><input type="number" min="0" value="${s.min}" data-b="skuMin" data-id="${s.id}" style="width:80px;height:40px" aria-label="Estoque mínimo"> un.</td><td style="width:150px;white-space:nowrap"><button class="lnk" data-a="itemEditar" data-id="${s.id}">editar</button> · <button class="lnk" style="color:#B42318" data-a="skuAtivo" data-id="${s.id}">${s.ativo?'inativar':'reativar'}</button></td></tr>`).join('')||'<tr><td colspan="4" class="muted" style="padding:28px;text-align:center">Nenhum produto ainda. Clique em “+ Cadastrar produto”.</td></tr>'}</tbody></table></div>
      <p class="muted">Estoque mínimo: se o promotor contar menos que isso, vira Ruptura.</p>`;
   } else {
@@ -57,15 +57,15 @@ function telaMarcaWz(){
   }
   return `<section class="col" style="flex-basis:100%;gap:18px;max-width:980px">
    <button class="lnk" style="align-self:flex-start;font-size:16px" data-a="wzFechar">‹ Voltar para ${esc((get('clientes',ui.cliOpen)||{}).nome||'o cliente')}</button>
-   <div><h1>${m?esc(m.nome):'Nova marca'}</h1>${m?`<p class="muted" style="font-size:16px;margin-top:4px">${esc(nomeMarca(m.id))}</p>`:''}</div>
-   ${topo}${msgs()}
+   <div><h1>${ui.cliOpen&&m?'Produtos':m?esc(m.nome):'Nova marca'}</h1>${m?`<p class="muted" style="font-size:16px;margin-top:4px">${esc(nomeMarca(m.id))}</p>`:''}</div>
+   ${ui.cliOpen?'':topo}${msgs()}
    <div class="card wzbox" style="gap:16px;padding:24px">${corpo}</div>
-   <div class="row between"><span>${P>1?`<button class="btn ghost" data-a="wzVoltar">‹ Voltar</button>`:''}</span><button class="btn" data-a="${P<2?'wzProx':'wzFim'}">${P<2?'Próximo ›':'Concluir'}</button></div>
+   <div class="row between"><span>${P>1&&!ui.cliOpen?`<button class="btn ghost" data-a="wzVoltar">‹ Voltar</button>`:''}</span><button class="btn" data-a="${P<2?'wzProx':'wzFim'}">${P<2?'Próximo ›':'Concluir'}</button></div>
    ${ui.itemModal?modalItem(get('clientes',ui.cliSel)):''}</section>`;
 }
 
 /* ---------- CADASTRO › PERGUNTAS DA VISITA ---------- */
-function valePara(f){if(f.geral)return 'Todas as visitas';const ms=S.marcas.filter(m=>(f.marcas||[]).includes(m.id)||m.formId===f.id);return ms.length?ms.map(m=>`<span class="tag">${esc(m.nome)}</span>`).join(''):'<span class="muted">Nenhuma marca ainda</span>';}
+function valePara(f){if(f.geral)return 'Todas as visitas';const ms=S.marcas.filter(m=>(f.marcas||[]).includes(m.id)||m.formId===f.id);return ms.length?ms.map(m=>`<span class="tag">${esc(nomeMarca(m.id))}</span>`).join(''):'<span class="muted">Nenhum cliente ainda</span>';}
 function telaPerguntas(){
   const fe=ui.formEd;
   if(fe)return `<section class="col" style="flex-basis:100%;gap:18px;max-width:820px"><button class="lnk" style="align-self:flex-start;font-size:16px" data-a="cancelForm">‹ Voltar para Forms</button>
@@ -81,9 +81,9 @@ function telaPerguntas(){
       ${c.tipo==='opcoes'?`<input data-fe="campo:${i}:opcoes" value="${esc((c.opcoes||[]).join(', '))}" placeholder="Opções separadas por vírgula" aria-label="Opções">`:''}</div>`).join('')}
     <button class="btn ghost" style="align-self:flex-start" data-a="addCampo">+ Adicionar pergunta</button>
     <strong style="font-size:16px;margin-top:6px">Vale para</strong>
-    <label class="chk"><input type="radio" name="vale" data-fe="vale" value="todas" ${fe.geral?'checked':''}>Todas as visitas (qualquer marca)</label>
-    <label class="chk"><input type="radio" name="vale" data-fe="vale" value="marcas" ${fe.geral?'':'checked'}>Só nas visitas destas marcas:</label>
-    ${fe.geral?'':`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px 16px;padding-left:28px">${S.marcas.filter(m=>m.ativo).map(m=>`<label class="chk"><input type="checkbox" data-fe="mk:${m.id}" ${(fe.marcas||[]).includes(m.id)?'checked':''}>${esc(m.nome)} <span class="muted">· ${esc(nomeMarca(m.id))}</span></label>`).join('')}</div>`}
+    <label class="chk"><input type="radio" name="vale" data-fe="vale" value="todas" ${fe.geral?'checked':''}>Todas as visitas (qualquer cliente)</label>
+    <label class="chk"><input type="radio" name="vale" data-fe="vale" value="marcas" ${fe.geral?'':'checked'}>Só nas visitas destes clientes:</label>
+    ${fe.geral?'':`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px 16px;padding-left:28px">${S.marcas.filter(m=>m.ativo).map(m=>`<label class="chk"><input type="checkbox" data-fe="mk:${m.id}" ${(fe.marcas||[]).includes(m.id)?'checked':''}>${esc(nomeMarca(m.id))}</label>`).join('')}</div>`}
    </div>
    <div class="row"><button class="btn" data-a="salvarForm">Salvar forms</button><button class="lnk" data-a="cancelForm">cancelar</button>${fe.id?`<span style="flex:1"></span><button class="lnk" style="color:#B42318" data-a="formAtivo" data-id="${fe.id}">${get('forms',fe.id).ativo?'inativar':'reativar'}</button>`:''}</div></section>`;
   return `<section class="col" style="flex-basis:100%;gap:18px">
