@@ -8,7 +8,7 @@ const ICO={
  cadastros:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>'
 };
 const ico=(k,s=24)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">${ICO[k]}</svg>`;
-const TIT={inicio:['Gestão','Início'],agenda:['Gestão','Agenda'],validacao:['Gestão','Aprovar visitas'],equipe:['Gestão','Minha equipe'],relatorios:['Gestão','Relatório dos clientes'],painel:['Gestão','Painel'],cliente:['Cadastro','Marcas'],mercado:['Cadastro','PDV'],marca:['Cadastro','Marca'],perguntas:['Cadastro','Forms'],promotor:['Minha equipe','Promotores'],historico:['Gestão','Histórico de ações']};
+const TIT={inicio:['Gestão','Início'],agenda:['Gestão','Agenda'],validacao:['Gestão','Aprovar visitas'],equipe:['Gestão','Minha equipe'],relatorios:['Gestão','Relatório dos clientes'],painel:['Gestão','Painel'],cliente:['Cadastro','Clientes'],mercado:['Cadastro','PDV'],marca:['Cadastro','Marca'],perguntas:['Cadastro','Forms'],promotor:['Minha equipe','Promotores'],historico:['Gestão','Histórico de ações']};
 function crumb(){const [a,b]=TIT[ui.tela]||TIT.inicio;
   return `<div class="crumb"><div class="row" style="gap:10px">${ico(a==='Cadastro'?'cadastros':'inicio')}<span style="color:#475467">${a}</span><span style="color:#98A2B3">›</span><strong>${b}</strong></div><div class="row" style="gap:18px"><span style="color:#475467"><span class="dot"></span>${NV.ag?`${esc(NV.agNome)} · <span id="nvst">${esc(NV.status)}</span>`:'Simulação'}</span><button class="lnk" data-a="sair">Sair</button></div></div>`;}
 function navGestor(){
@@ -19,7 +19,7 @@ function navGestor(){
   return `<nav class="side bignav"><div class="lvbrand"><div class="lvlogo">PROX<span>VI</span></div><div class="lvsub">Gestão de trade marketing</div></div>
    <div class="sub">Área de gestão</div>${it.map(item).join('')}
    <button class="${emCad&&!aberto?'on':''}" data-a="navCad" aria-expanded="${!!aberto}"><span style="display:flex;align-items:center;gap:12px">${ico('cadastros')}Cadastro</span><span aria-hidden="true">${aberto?'▴':'▾'}</span></button>
-   ${aberto?[['cliente','Marcas'],['perguntas','Forms']].map(([k,t])=>`<button class="${ui.tela===k?'on':''}" data-a="tela" data-k="${k}" style="padding-left:50px;min-height:46px">${t}${ui.tela===k?'<span aria-hidden="true">›</span>':''}</button>`).join(''):''}
+   ${aberto?[['cliente','Clientes'],['perguntas','Forms']].map(([k,t])=>`<button class="${ui.tela===k?'on':''}" data-a="tela" data-k="${k}" style="padding-left:50px;min-height:46px">${t}${ui.tela===k?'<span aria-hidden="true">›</span>':''}</button>`).join(''):''}
    <div style="flex:1"></div><button data-a="tela" data-k="historico" class="${ui.tela==='historico'?'on':''}" style="font-size:14px;min-height:40px;color:#98A2B3">Histórico de ações</button>
    <div class="lvag"><div class="lvagic">${ico('cadastros')}</div><div><strong>${NV.ag?esc(NV.agNome):'Agência Exemplo'}</strong><div>${NV.ag?esc(NV.nome||''):'Ambiente de simulação'}</div></div></div></nav>`;
 }
@@ -128,8 +128,8 @@ function telaInicio(){
 function telaCliente(){
   if(ui.wz)return telaMarcaWz();
   if(ui.cliOpen&&get('clientes',ui.cliOpen)){ui.cliSel=ui.cliOpen;return telaClientes();}
-  return `<div style="flex-basis:100%;display:flex;flex-direction:column;gap:12px"><div class="row between"><div><h1 style="font-size:28px">Marcas</h1><p style="margin:6px 0 0;font-size:18px;color:#475467">Clique numa marca para ver e ajustar o cadastro dela.</p></div>
-   <form data-f="novoCliente" class="row" style="flex-wrap:nowrap"><input name="nome" placeholder="Nome da nova marca" required aria-label="Nova marca" style="width:260px"><button class="btn">+ Nova marca</button></form></div>${msgs()}</div>${telaCarteira()}`;
+  return `<div style="flex-basis:100%;display:flex;flex-direction:column;gap:12px"><div class="row between"><div><h1 style="font-size:28px">Clientes</h1><p style="margin:6px 0 0;font-size:18px;color:#475467">Clique num cliente para ver e ajustar o cadastro dele.</p></div>
+   <form data-f="novoCliente" class="row" style="flex-wrap:nowrap"><input name="nome" placeholder="Nome do novo cliente" required aria-label="Novo cliente" style="width:260px"><button class="btn">+ Novo cliente</button></form></div>${msgs()}</div>${telaCarteira()}`;
 }
 function telaPromotor(){return `<div style="flex-basis:100%;display:flex;flex-direction:column;gap:8px"><button class="lnk" style="align-self:flex-start;font-size:16px" data-a="tela" data-k="equipe">‹ Minha equipe</button><h1>Promotores</h1></div>`+telaPromotores();}
 function telaCadastros(){
