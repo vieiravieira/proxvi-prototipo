@@ -8,12 +8,12 @@ const ICO={
  cadastros:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>'
 };
 const ico=(k,s=24)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">${ICO[k]}</svg>`;
-const TIT={inicio:['Gestão','Início'],agenda:['Gestão','Agenda'],validacao:['Gestão','Aprovar visitas'],equipe:['Gestão','Minha equipe'],relatorios:['Gestão','Relatório das marcas'],painel:['Gestão','Painel'],cliente:['Cadastro','Marcas'],mercado:['Cadastro','PDV'],marca:['Cadastro','Marca'],perguntas:['Cadastro','Forms'],promotor:['Minha equipe','Promotores'],historico:['Gestão','Histórico de ações']};
+const TIT={inicio:['Gestão','Início'],agenda:['Gestão','Agenda'],validacao:['Gestão','Aprovar visitas'],equipe:['Gestão','Minha equipe'],relatorios:['Gestão','Relatório dos clientes'],painel:['Gestão','Painel'],cliente:['Cadastro','Marcas'],mercado:['Cadastro','PDV'],marca:['Cadastro','Marca'],perguntas:['Cadastro','Forms'],promotor:['Minha equipe','Promotores'],historico:['Gestão','Histórico de ações']};
 function crumb(){const [a,b]=TIT[ui.tela]||TIT.inicio;
   return `<div class="crumb"><div class="row" style="gap:10px">${ico(a==='Cadastro'?'cadastros':'inicio')}<span style="color:#475467">${a}</span><span style="color:#98A2B3">›</span><strong>${b}</strong></div><div class="row" style="gap:18px"><span style="color:#475467"><span class="dot"></span>${NV.ag?`${esc(NV.agNome)} · <span id="nvst">${esc(NV.status)}</span>`:'Simulação'}</span><button class="lnk" data-a="sair">Sair</button></div></div>`;}
 function navGestor(){
   const fila=S.visitas.filter(v=>v.status==='Em análise').length;
-  const it=[['inicio','Início'],['agenda','Agenda'],['validacao','Aprovar visitas',fila],['equipe','Minha equipe'],['relatorios','Relatório das marcas']];
+  const it=[['inicio','Início'],['agenda','Agenda'],['validacao','Aprovar visitas',fila],['equipe','Minha equipe'],['relatorios','Relatório dos clientes']];
   const item=([k,t,b])=>`<button class="${ui.tela===k||(k==='equipe'&&ui.tela==='promotor')?'on':''}" data-a="tela" data-k="${k}"><span style="display:flex;align-items:center;gap:12px">${ico(k)}${t}</span>${b?`<span class="badge" style="font-size:14px;padding:2px 9px">${b}</span>`:ui.tela===k?'<span aria-hidden="true">›</span>':''}</button>`;
   const emCad=['cliente','perguntas'].includes(ui.tela), aberto=emCad||ui.navCad;
   return `<nav class="side bignav"><div class="lvbrand"><div class="lvlogo">PROX<span>VI</span></div><div class="lvsub">Gestão de trade marketing</div></div>
@@ -80,7 +80,7 @@ function telaInicio(){
   skusRupt.slice(0,3).forEach(id=>{const s=get('skus',id);const n=rupt.filter(e=>e.sid===id).length;
     const vezes=S.visitas.filter(v=>v.status==='Aprovada'&&v.data>=addDias(H,-30)&&emRupt(v.skus[id],s)).length;
     ins.push(['bad',`<strong>${esc(nomeCM(s.marcaId))}:</strong> o ${esc(s.nome)} está em falta em ${n} PDV${n>1?'s':''}.${vezes>=2?` Já é a ${vezes}ª vez nos últimos 30 dias.`:''}`,'Ver o produto',`data-k="relatorios" data-marca="${cliDaMarca(s.marcaId)?.id}" data-sku="${id}"`]);});
-  if(parada.length)ins.push(['warn',`<strong>${parada.length} visita${parada.length>1?'s esperam':' espera'} sua aprovação há mais de 1 dia.</strong> A marca só vê depois que você aprova.`,'Aprovar',`data-k="validacao"`]);
+  if(parada.length)ins.push(['warn',`<strong>${parada.length} visita${parada.length>1?'s esperam':' espera'} sua aprovação há mais de 1 dia.</strong> O cliente só vê depois que você aprova.`,'Aprovar',`data-k="validacao"`]);
   const baixo=[];
   [...new Set(baixo.map(e=>e.sid))].slice(0,2).forEach(id=>{const s=get('skus',id);const ls=baixo.filter(e=>e.sid===id).map(e=>nomeLoja(e.lojaId));
     ins.push(['warn',`<strong>${esc(nomeCM(s.marcaId))}:</strong> o ${esc(s.nome)} está abaixo do mínimo em ${esc(ls.join(', '))}.`,'Ver o produto',`data-k="relatorios" data-marca="${cliDaMarca(s.marcaId)?.id}" data-sku="${id}"`]);});
@@ -99,7 +99,7 @@ function telaInicio(){
   // equipe
   const equipe=porProm.filter(x=>x.plan||x.hojeAtr).map(x=>{const st=x.nao?['bad','Faltando',`Faltou ${x.nao} visita${x.nao>1?'s':''}`]:(x.fora||x.hojeAtr)?['warn','Atrasando',x.hojeAtr?`${x.hojeAtr} visita${x.hojeAtr>1?'s':''} de hoje ainda não começou`:`${x.fora} visita${x.fora>1?'s':''} fora da data`]:['ok','Em dia',`${x.dia} de ${x.plan} visitas no dia certo`];return {x,st};}).sort((a,b)=>({bad:0,warn:1,ok:2}[a.st[0]]-{bad:0,warn:1,ok:2}[b.st[0]]));
   const ini=n=>{const w=n.split(' ').filter(Boolean);return ((w[0]||'')[0]+(w.length>1?w[w.length-1][0]:'')).toUpperCase();};
-  // marcas
+  // clientes
   const clientes=S.clientes.filter(c=>c.ativo).map(c=>{const mids=marcasDoCli(c.id).map(m=>m.id);const ap=S.visitas.filter(v=>v.status==='Aprovada'&&v.data>=de&&v.data<=ate&&v.marcas.some(x=>mids.includes(x)));const r=rupt.filter(e=>mids.includes(get('skus',e.sid).marcaId)).length,b=baixo.filter(e=>mids.includes(get('skus',e.sid).marcaId)).length;
     return {m:c,mids,ap:ap.length,lojas:new Set(ap.map(v=>v.lojaId)).size,r,b};});
   const card=(t,body)=>`<div class="bigcard">${t}${body}</div>`;
@@ -112,7 +112,7 @@ function telaInicio(){
    ${card('<span class="bl">Visitas feitas</span>',`<div style="display:flex;align-items:baseline;gap:8px"><span class="bign">${feitas.length}</span><span style="font-size:20px;color:#475467">de ${comb.length}</span></div><div style="height:12px;background:#E6ECE9;border-radius:6px"><div style="width:${pct||0}%;height:12px;background:${pct>=90?'#0B6E4F':pct>=75?'#E0A030':'#C0392B'};border-radius:6px"></div></div><span style="font-size:16px;font-weight:600;color:${pct>=90?'#08523B':pct>=75?'#8A4B00':'#9B1C12'}">${pct===null?'Nada combinado ainda':pct+'% — '+(pct>=90?'ótimo':pct>=75?'atenção':'ruim')}</span>`)}
    ${card('<span class="bl">Faltas da equipe</span>',`<span class="bign" style="color:${faltas.length?'#9B1C12':'#08523B'}">${faltas.length}</span><span style="font-size:16px;color:#475467">${atrasadas.length?`e ${atrasadas.length} visita${atrasadas.length>1?'s':''} feita${atrasadas.length>1?'s':''} com atraso`:'nenhuma visita atrasada'}</span>`)}
    <div class="bigcard" style="${fila.length?'background:#FFF7E8;border:2px solid #E0A030':''}"><span class="bl">Esperando sua aprovação</span><span class="bign" style="color:${fila.length?'#8A4B00':'#08523B'}">${fila.length}</span>${fila.length?`<button class="act" style="background:#8A4B00" data-a="ir" data-k="validacao">Aprovar agora</button>`:'<span style="font-size:16px;color:#475467">Tudo em dia</span>'}</div>
-   ${card('<span class="bl">Produtos em falta nos PDVs</span>',`<span class="bign" style="color:${skusRupt.length?'#9B1C12':'#08523B'}">${skusRupt.length}</span><span style="font-size:16px;color:#475467">${skusRupt.length?`em ${new Set([...marcasRupt].map(m=>cliDaMarca(m)?.id)).size} marca${new Set([...marcasRupt].map(m=>cliDaMarca(m)?.id)).size>1?'s':''}`:'nenhuma falta agora'}</span>`)}
+   ${card('<span class="bl">Produtos em falta nos PDVs</span>',`<span class="bign" style="color:${skusRupt.length?'#9B1C12':'#08523B'}">${skusRupt.length}</span><span style="font-size:16px;color:#475467">${skusRupt.length?`em ${new Set([...marcasRupt].map(m=>cliDaMarca(m)?.id)).size} cliente${new Set([...marcasRupt].map(m=>cliDaMarca(m)?.id)).size>1?'s':''}`:'nenhuma falta agora'}</span>`)}
   </div>
   <div style="display:flex;flex-direction:column;gap:12px"><h2 style="font-size:20px">O que precisa da sua atenção</h2>
    ${ins.length?ins.slice(0,6).map(([c,t,b,attr])=>`<div class="ins"><span class="insic ${c}">!</span><p>${t}</p><button class="act" data-a="ir" ${attr}>${b}</button></div>`).join(''):'<div class="ins"><span class="insic ok">✓</span><p><strong>Tudo certo por aqui.</strong> Nenhum problema encontrado.</p></div>'}</div>
@@ -120,7 +120,7 @@ function telaInicio(){
    <div class="bigcard" style="flex:3 1 440px"><h2 style="font-size:20px">${ui.per==='mes'?'Visitas do mês':'Visitas da semana'}</h2>${grafico}</div>
    <div class="bigcard" style="flex:2 1 340px"><div class="row between"><h2 style="font-size:20px">Sua equipe</h2><button class="lnk" style="font-size:17px" data-a="ir" data-k="equipe">Ver detalhes</button></div>
     ${equipe.map(({x,st},i)=>`<div style="display:flex;align-items:center;gap:14px;padding:10px 0;${i<equipe.length-1?'border-bottom:1px solid #F2F4F7':''}"><span style="width:48px;height:48px;border-radius:50%;background:#E8EEF6;color:#1E3A5F;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none">${esc(ini(x.p.nome))}</span><div style="flex:1"><strong style="font-size:18px">${esc(x.p.nome)}</strong><div style="font-size:16px;color:#475467">${st[2]}</div></div><span class="pill ${st[0]}" style="font-size:16px;padding:6px 14px">${st[1]}</span></div>`).join('')||'<p style="font-size:17px;color:#475467">Nenhuma visita combinada no período.</p>'}</div></div>
-  <div style="display:flex;flex-direction:column;gap:12px"><h2 style="font-size:20px">Suas marcas</h2>
+  <div style="display:flex;flex-direction:column;gap:12px"><h2 style="font-size:20px">Seus clientes</h2>
    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">${clientes.map(c=>{const p=c.r?['bad',`${c.r+c.b} problema${c.r+c.b>1?'s':''}`]:c.b?['warn',`${c.b} alerta${c.b>1?'s':''}`]:['ok','Tudo certo'];
     return `<button class="bigcard cli" data-a="ir" data-k="relatorios" data-marca="${c.m.id}"><div class="row between" style="width:100%"><strong style="font-size:21px">${esc(c.m.nome)}</strong><span class="pill ${p[0]}" style="font-size:15px;padding:5px 12px">${p[1]}</span></div><span style="font-size:17px;color:#475467">${c.ap} visita${c.ap!==1?'s':''} aprovada${c.ap!==1?'s':''} · ${c.lojas} PDV${c.lojas!==1?'s':''}</span><span style="font-size:17px;color:#0B6E4F;font-weight:600">Abrir relatório ›</span></button>`;}).join('')}</div></div>
   </section>`;

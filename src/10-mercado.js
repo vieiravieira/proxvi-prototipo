@@ -40,7 +40,7 @@ function telaMercadoFicha(L){
     ${cls.map(linhaMarca).join('')||'<p class="muted">Nenhuma marca atendida neste PDV ainda.</p>'}
     <div style="border-top:1px solid #EAECF0;padding-top:12px;display:flex;flex-direction:column;gap:10px">
      ${outros.length?`<div class="row" style="align-items:flex-end"><label class="f" style="flex:1 1 260px">Vincular marca já cadastrada<select id="mercVinc"><option value="">Escolha…</option>${outros.map(c=>`<option value="${c.id}">${esc(c.nome)} · ${esc(nomeMarca(c.id))}</option>`).join('')}</select></label><button class="btn ghost" data-a="mercVincular">Vincular</button></div>`:''}
-     <div class="row" style="align-items:flex-end"><label class="f" style="flex:1 1 260px">Marca nova, ainda não cadastrada<input id="mercNovaMarca" placeholder="Nome da marca / marca"></label><button class="btn ghost" data-a="mercNovaMarca">Cadastrar e vincular</button></div>
+     <div class="row" style="align-items:flex-end"><label class="f" style="flex:1 1 260px">Cliente novo, ainda não cadastrado (cria o cliente e a marca com o mesmo nome)<input id="mercNovaMarca" placeholder="Nome do cliente / marca"></label><button class="btn ghost" data-a="mercNovaMarca">Cadastrar e vincular</button></div>
      <p class="muted">Ao vincular, a marca começa vendendo todos os produtos dela neste PDV. Ajuste em "Produtos neste PDV".</p></div></div>
    ${ui.confMerc2?modalConfMerc2(L,cls):''}</section>`;
 }
