@@ -283,7 +283,7 @@ document.addEventListener('submit',e=>{
   const f=e.target.closest('form[data-f]');if(!f)return;e.preventDefault();
   const d=new FormData(f),v=k=>String(d.get(k)||'').trim();ui.erro='';ui.msg='';const fKeep={f:f.dataset.f,vals:[...d.entries()].filter(([,x])=>typeof x==='string')};
   switch(f.dataset.f){
-    case 'nvCriar':{const em=v('email'),se=String(d.get('senha')||''),se2=String(d.get('senha2')||'');if(se!==se2){ui.erro='As duas senhas não são iguais.';break;}nvCriarConta(em,se);return;}
+    case 'nvCriar':{const bt=f.querySelector('button.btn');if(bt){bt.disabled=true;bt.textContent='Criando…';}const em=v('email'),se=String(d.get('senha')||''),se2=String(d.get('senha2')||'');if(se!==se2){ui.erro='As duas senhas não são iguais.';break;}nvCriarConta(em,se);return;}
     case 'pdvNovoCli':{const l=f.dataset.l,nome=v('nome');const id=uid();S.clientes.push({id,nome,cnpj:'',endereco:'',contato:'',telefone:'',email:'',ativo:true,lojas:[]});const mid=uid();S.marcas.push({id:mid,clienteId:id,nome,ativo:true,lojas:[l]});log(`Cadastrou o cliente ${nome} no PDV ${nomeLoja(l)}`);ui.pdvNovoCli=null;ui.aj=l+'|'+id;ui.lojaCfg=l;ui.cliSel=id;ui.msg=`${nome} cadastrado neste PDV. Agora adicione os itens dele.`;break;}
     case 'nvLogin':{const em=v('email');ui.lgEmail=em;const se=String(d.get('senha')||'');(async()=>{const {error}=await NV.sb.auth.signInWithPassword({email:em,password:se});if(error){ui.erro='E-mail ou senha incorretos.';render();return;}ui.erro='';await nvEntrar();})();return;}
     case 'novoGrupo':{const id=uid();S.grupos=S.grupos||[];S.grupos.push({id,nome:v('nome'),inicio:v('inicio'),ativo:true});log(`Criou o grupo de rota ${v('nome')}`);ui.grp=id;ui.vn={};ui.msg='Grupo criado. Agora adicione os promotores.';break;}
