@@ -102,6 +102,12 @@ document.addEventListener('click',e=>{
     case 'pdvSalvar':{const n=ui.nl||{},er=validaNl(n);if(er){ui.erro=er;break;}const nid=uid(),l={id:nid,ativo:true};aplicaNl(l,n);S.lojas.push(l);log(`Cadastrou o PDV ${l.nome}`);ui.novaMerc=false;ui.pdvOpen=Object.assign(ui.pdvOpen||{},{[nid]:true});ui.msg=`“${l.nome}” cadastrado. Agora vincule os clientes atendidos nele.`;break;}
     case 'pdvNovoCliTog':ui.pdvNovoCli=id||null;break;
     case 'escTog':ui.esc=b.dataset.k||null;break;
+    case 'impAbrir':ui.imp={etapa:'arquivo'};ui.novaMerc=false;break;
+    case 'impFechar':ui.imp=null;break;
+    case 'impModelo':impModelo();return;
+    case 'impOk':impAplicar();break;
+    case 'impErros':impBaixarErros();return;
+    case 'geoBuscar':geoBuscar();return;
     case 'secTog':{ui.secAberta=ui.secAberta||{};ui.secAberta[b.dataset.k]=!ui.secAberta[b.dataset.k];break;}
     case 'editDados':ui.editDados=!ui.editDados;break;
     case 'novaLojaTog':ui.novaLoja=!ui.novaLoja;if(b.dataset.m)ui.marcaCtx=b.dataset.m;ui.nl={raio:'150'};ui.nlSel=[];ui.nlQ='';ui.nlCat='';ui.nlTodos=false;break;
@@ -219,6 +225,7 @@ document.addEventListener('change',e=>{
   else if(a==='lojaCfg'){ui.lojaCfg=t.value;}
   else if(a==='lojaQ'){ui.lojaQ=t.value;}
   else if(a==='mkQ'){ui.mkQ=t.value;}
+  else if(a==='impArq'){const f=t.files&&t.files[0];if(f)impLer(f);t.value='';return;}
   else if(a==='pdvItemAdd'){const L=t.dataset.l;S.mix[L]=(S.mix[L]||[]).filter(x=>x!==t.dataset.id);log(`Incluiu ${get('skus',t.dataset.id).nome} na ${nomeLoja(L)}`);}
   else if(a==='pdvQ'){ui.pdvQ=t.value;}
   else if(a==='pdvSt'){ui.pdvSt=t.value;}
