@@ -64,5 +64,5 @@ setInterval(()=>{if(NV.fila.length)nvEnviaFotos();},30000);
 async function nvCriarConta(email,senha){
   const {data,error}=await NV.sb.auth.signUp({email,password:senha,options:{emailRedirectTo:location.origin}});
   if(error){const m=error.message||'';ui.erro=/registered|exists/i.test(m)?'Esse e-mail já tem senha. Use “Entrar”.':/security purposes|after \d+ seconds|rate limit/i.test(m)?'Você já pediu isso agora há pouco. Veja se chegou um e-mail de confirmação; se não chegou, espere 1 minuto e tente de novo.':/password/i.test(m)?'A senha precisa ter pelo menos 6 caracteres.':'Não consegui criar a senha: '+m;render();return;}
-  if(data&&data.session){ui.lgNovo=false;await nvEntrar();return;}
-  ui.lgNovo=false;ui.msgLogin='Senha criada! Abra o e-mail que enviamos para confirmar e depois toque em Entrar.';render();}
+  if(data&&data.session){ui.lgNovo=false;ui.erro='';ui.msgLogin='✅ Senha criada com sucesso! Entrando…';ui.lgEmail=email;render();setTimeout(()=>nvEntrar(),1200);return;}
+  ui.lgNovo=false;ui.lgEmail=email;ui.msgLogin='✅ Senha criada! Falta só confirmar: abra o e-mail que enviamos (veja também o spam), toque no link e depois volte aqui e toque em Entrar.';render();}

@@ -113,6 +113,7 @@ document.addEventListener('click',e=>{
     case 'exVoltarCli':ui.exSku=null;ui.erro='';break;
     case 'exVoltarPdv':ui.exCli=null;ui.exSku=null;ui.erro='';break;
     case 'exSalvarItem':{const v=get('visitas',ui.execId),f=faltaItem(v,b.dataset.sku);if(f.length){ui.erro='Falta: '+f.join(', ')+'.';break;}ui.exSku=null;ui.msg=`${get('skus',b.dataset.sku).nome} salvo.`;window.scrollTo(0,0);break;}
+    case 'verSenha':{const i=b.parentElement.querySelector('input');const on=i.type==='password';i.type=on?'text':'password';b.textContent=on?'🙈 ocultar':'👁 mostrar';return;}
     case 'lgNovo':ui.lgNovo=!ui.lgNovo;ui.erro='';ui.msgLogin='';break;
     case 'secTog':{ui.secAberta=ui.secAberta||{};ui.secAberta[b.dataset.k]=!ui.secAberta[b.dataset.k];break;}
     case 'editDados':ui.editDados=!ui.editDados;break;
@@ -222,7 +223,7 @@ document.addEventListener('click',e=>{
 });
 function atualizaLinha(t){const sk=t.dataset.sku,x=get('visitas',ui.execId).skus[sk];x.linhas[+t.dataset.i][t.dataset.k]=t.value;
   const tt=$('tot-'+sk),si=$('sit-'+sk);if(tt)tt.textContent=`Total: ${totalSku(x)} un.`;if(si)si.innerHTML=situacao(x,get('skus',sk));save();}
-document.addEventListener('input',e=>{const t=e.target;if(t.dataset.b==='ln')atualizaLinha(t);else if(t.dataset.nl){ui.nl=ui.nl||{};ui.nl[t.dataset.nl]=t.value;}else if(t.dataset.it&&t.tagName==='INPUT'){ui.it=ui.it||{};ui.it[t.dataset.it]=t.value;}else if(t.dataset.wz&&t.tagName==='INPUT'){ui.wzd=ui.wzd||{};ui.wzd[t.dataset.wz]=t.value;}});
+document.addEventListener('input',e=>{const t=e.target;if(t.form&&t.form.dataset.f==='nvCriar'){const a=t.form.elements.senha.value,b2=t.form.elements.senha2.value,el=document.getElementById('pwchk');if(el)el.innerHTML=`<span class="${a.length>=6?'ok':''}">${a.length>=6?'✓':'○'} pelo menos 6 caracteres</span><span class="${a&&a===b2?'ok':''}">${a&&a===b2?'✓':'○'} as duas senhas iguais</span>`;return;}if(t.dataset.b==='ln')atualizaLinha(t);else if(t.dataset.nl){ui.nl=ui.nl||{};ui.nl[t.dataset.nl]=t.value;}else if(t.dataset.it&&t.tagName==='INPUT'){ui.it=ui.it||{};ui.it[t.dataset.it]=t.value;}else if(t.dataset.wz&&t.tagName==='INPUT'){ui.wzd=ui.wzd||{};ui.wzd[t.dataset.wz]=t.value;}});
 function alertMsg(m){ui.erro=m;render();}
 document.addEventListener('change',e=>{
   const t=e.target,a=t.dataset.a,bnd=t.dataset.b,fe=t.dataset.fe;
@@ -283,7 +284,7 @@ document.addEventListener('submit',e=>{
   const f=e.target.closest('form[data-f]');if(!f)return;e.preventDefault();
   const d=new FormData(f),v=k=>String(d.get(k)||'').trim();ui.erro='';ui.msg='';const fKeep={f:f.dataset.f,vals:[...d.entries()].filter(([,x])=>typeof x==='string')};
   switch(f.dataset.f){
-    case 'nvCriar':{const bt=f.querySelector('button.btn');if(bt){bt.disabled=true;bt.textContent='Criando…';}const em=v('email'),se=String(d.get('senha')||''),se2=String(d.get('senha2')||'');if(se!==se2){ui.erro='As duas senhas não são iguais.';break;}nvCriarConta(em,se);return;}
+    case 'nvCriar':{const bt=f.querySelector('button.btn');if(bt){bt.disabled=true;bt.textContent='Criando…';}const em=v('email'),se=String(d.get('senha')||''),se2=String(d.get('senha2')||'');if(se!==se2){ui.erro='As duas senhas não são iguais.';ui.restore={f:'nvCriar',vals:[['email',em]]};break;}if(se.length<6){ui.erro='A senha precisa ter pelo menos 6 caracteres.';ui.restore={f:'nvCriar',vals:[['email',em]]};break;}nvCriarConta(em,se);return;}
     case 'pdvNovoCli':{const l=f.dataset.l,nome=v('nome');const id=uid();S.clientes.push({id,nome,cnpj:'',endereco:'',contato:'',telefone:'',email:'',ativo:true,lojas:[]});const mid=uid();S.marcas.push({id:mid,clienteId:id,nome,ativo:true,lojas:[l]});log(`Cadastrou o cliente ${nome} no PDV ${nomeLoja(l)}`);ui.pdvNovoCli=null;ui.aj=l+'|'+id;ui.lojaCfg=l;ui.cliSel=id;ui.msg=`${nome} cadastrado neste PDV. Agora adicione os itens dele.`;break;}
     case 'nvLogin':{const em=v('email');ui.lgEmail=em;const se=String(d.get('senha')||'');(async()=>{const {error}=await NV.sb.auth.signInWithPassword({email:em,password:se});if(error){ui.erro='E-mail ou senha incorretos.';render();return;}ui.erro='';await nvEntrar();})();return;}
     case 'novoGrupo':{const id=uid();S.grupos=S.grupos||[];S.grupos.push({id,nome:v('nome'),inicio:v('inicio'),ativo:true});log(`Criou o grupo de rota ${v('nome')}`);ui.grp=id;ui.vn={};ui.msg='Grupo criado. Agora adicione os promotores.';break;}
