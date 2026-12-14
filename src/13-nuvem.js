@@ -32,11 +32,11 @@ function nvTempoReal(){if(NV.ch)NV.sb.removeChannel(NV.ch);
 async function nvEntrar(){
   const {data:u}=await NV.sb.auth.getUser();if(!u||!u.user)return false;
   const {data:m,error}=await NV.sb.from('membros').select('agencia_id,papel,nome,agencias(nome)').eq('user_id',u.user.id).maybeSingle();
-  if(error||!m){ui.erro='Seu usuário ainda não está ligado a uma agência (tabela membros).';await NV.sb.auth.signOut();return false;}
-  NV.ag=m.agencia_id;NV.papel=m.papel;NV.agNome=(m.agencias&&m.agencias.nome)||'Minha agência';NV.nome=m.nome||u.user.email;
+  if(error||!m){ui.erro='Seu e-mail ainda não está liberado. Peça ao gestor para conferir o seu cadastro de promotor (o e-mail precisa ser o mesmo).';await NV.sb.auth.signOut();return false;}
+  NV.ag=m.agencia_id;NV.papel=m.papel;NV.email=u.user.email;NV.agNome=(m.agencias&&m.agencias.nome)||'Minha agência';NV.nome=m.nome||u.user.email;
   NV.carregando=true;render();
   try{const [s,n]=await nvCarregar();S=s;NV.vazio=n===0;}catch(e){NV.carregando=false;ui.erro='Não consegui carregar os dados da nuvem.';render();return false;}
-  NV.carregando=false;ui.perfil=NV.papel==='gestor'?'gestor':NV.papel;ui.tela='inicio';nvTempoReal();nvStatus('Conectado ✓');render();return true;}
+  NV.carregando=false;if(NV.papel!=='gestor')NV.vazio=false;ui.perfil=NV.papel==='gestor'?'gestor':NV.papel;ui.tela='inicio';nvTempoReal();nvStatus('Conectado ✓');render();return true;}
 function nvTelaCarregando(){return `<div class="login"><div class="r" style="flex:1"><div class="card" style="max-width:420px;padding:28px;gap:12px;text-align:center"><div class="lvlogo" style="color:#10231C">PROX<span>VI</span></div><p>Carregando os dados da ${esc(NV.agNome||'agência')}…</p></div></div></div>`;}
 function nvTelaVazio(){return `<div class="login"><div class="r" style="flex:1"><div class="card" style="max-width:520px;padding:28px;gap:14px"><div class="lvlogo" style="color:#10231C">PROX<span>VI</span></div>
   <h2 style="font-size:22px">Bem-vinda, ${esc(NV.nome||'')}!</h2><p>A <strong>${esc(NV.agNome)}</strong> ainda não tem nenhum dado. Como quer começar?</p>
@@ -46,3 +46,23 @@ function nvTelaVazio(){return `<div class="login"><div class="r" style="flex:1">
 async function nvSair(){try{if(NV.sb)await NV.sb.auth.signOut();}catch(e){}location.reload();}
 
 if(NV.sb){NV.sb.auth.getSession().then(({data})=>{if(data&&data.session)nvEntrar();}).catch(()=>{});}
+
+/* fotos na nuvem (bucket privado "fotos") */
+NV.fotoPend={};NV.fila=[];
+try{NV.fila=JSON.parse(localStorage.getItem('proxvi-fila-fotos')||'[]');NV.fila.forEach(f=>{FOTOS[f.id]=f.url;});}catch(e){NV.fila=[];}
+function nvFoto(id){if(!NV.sb||NV.fotoPend[id])return '';NV.fotoPend[id]=1;
+  NV.sb.storage.from('fotos').createSignedUrl(id.slice(3),3600).then(({data})=>{if(data&&data.signedUrl){FOTOS[id]=data.signedUrl;render();}else NV.fotoPend[id]=0;}).catch(()=>{NV.fotoPend[id]=0;});return '';}
+function nvGuardaFila(){try{localStorage.setItem('proxvi-fila-fotos',JSON.stringify(NV.fila));}catch(e){}}
+function nvFilaFoto(id,url){NV.fila.push({id,url});nvGuardaFila();nvEnviaFotos();}
+let nvEnviando=false;
+async function nvEnviaFotos(){if(nvEnviando||!NV.sb||!NV.ag||!NV.fila.length)return;nvEnviando=true;
+  while(NV.fila.length){const f=NV.fila[0];
+    try{const blob=await (await fetch(f.url)).blob();const {error}=await NV.sb.storage.from('fotos').upload(f.id.slice(3),blob,{contentType:'image/jpeg',upsert:true});if(error)break;NV.fila.shift();nvGuardaFila();}catch(e){break;}}
+  nvEnviando=false;nvStatus(NV.fila.length?`${NV.fila.length} foto(s) aguardando internet`:'Salvo na nuvem ✓');}
+window.addEventListener('online',()=>{nvEnviaFotos();nvFlush();});
+setInterval(()=>{if(NV.fila.length)nvEnviaFotos();},30000);
+async function nvCriarConta(email,senha){
+  const {data,error}=await NV.sb.auth.signUp({email,password:senha,options:{emailRedirectTo:location.origin}});
+  if(error){ui.erro=/registered|exists/i.test(error.message)?'Esse e-mail já tem senha. Use “Entrar”.':'Não consegui criar a senha: '+error.message;render();return;}
+  if(data&&data.session){ui.lgNovo=false;await nvEntrar();return;}
+  ui.lgNovo=false;ui.msgLogin='Senha criada! Abra o e-mail que enviamos para confirmar e depois toque em Entrar.';render();}

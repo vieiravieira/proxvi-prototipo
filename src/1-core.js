@@ -10,7 +10,7 @@ const agora=()=>Date.now();
 const hhmm=t=>{const d=new Date(t);return `${pad(d.getDate())}/${pad(d.getMonth()+1)} ${pad(d.getHours())}:${pad(d.getMinutes())}`;};
 const DIAS=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
 const FOTOS={};
-const fotoSrc=id=>!id?'':(id.startsWith('data:')?id:(FOTOS[id]||''));
+const fotoSrc=id=>!id?'':(id.startsWith('data:')?id:(FOTOS[id]||(id.startsWith('sb:')&&typeof nvFoto==='function'?nvFoto(id):'')));
 function fotoDemo(txt,cor){const svg=`<svg xmlns='http://www.w3.org/2000/svg' width='800' height='600'><rect width='800' height='600' fill='${cor}'/><rect x='80' y='120' width='640' height='22' fill='#ffffff55'/><rect x='80' y='300' width='640' height='22' fill='#ffffff55'/><rect x='80' y='480' width='640' height='22' fill='#ffffff55'/><text x='400' y='250' font-family='sans-serif' font-size='44' fill='white' text-anchor='middle'>${txt}</text><text x='400' y='420' font-family='sans-serif' font-size='22' fill='white' text-anchor='middle'>foto de exemplo</text></svg>`;return 'data:image/svg+xml;utf8,'+encodeURIComponent(svg);}
 function distM(a,b,c,d){const R=6371000,r=x=>x*Math.PI/180;const dl=r(c-a),dn=r(d-b);const h=Math.sin(dl/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(dn/2)**2;return Math.round(2*R*Math.asin(Math.sqrt(h)));}
 
@@ -126,7 +126,9 @@ function login(){
   <div class="r"><div class="card" style="width:100%;max-width:420px;padding:28px;gap:16px">
   <h2 style="font-size:20px">Entrar</h2>${ui.erro?`<div class="err">${esc(ui.erro)}</div>`:''}
   ${NV.sb?`<form data-f="nvLogin" style="display:flex;flex-direction:column;gap:12px"><label class="f">E-mail<input type="email" name="email" required autocomplete="username" placeholder="voce@agencia.com.br" value="${esc(ui.lgEmail||'')}"></label>
-  <label class="f">Senha<input type="password" name="senha" required autocomplete="current-password" placeholder="••••••••"></label><button class="btn">Entrar</button></form>`:'<p class="muted">Sem conexão com o servidor agora.</p>'}
+  <label class="f">Senha<input type="password" name="senha" required autocomplete="current-password" placeholder="••••••••"></label><button class="btn">Entrar</button></form>
+  ${ui.msgLogin?`<div class="okmsg">${esc(ui.msgLogin)}</div>`:''}
+  ${ui.lgNovo?`<form data-f="nvCriar" style="display:flex;flex-direction:column;gap:10px;border-top:1px solid #E6EBE8;padding-top:12px"><strong>Primeiro acesso: crie sua senha</strong><span class="muted" style="font-size:14px">Use o e-mail que a agência cadastrou para você.</span><label class="f">E-mail<input type="email" name="email" required></label><label class="f">Nova senha (mínimo 6)<input type="password" name="senha" minlength="6" required autocomplete="new-password"></label><label class="f">Repita a senha<input type="password" name="senha2" minlength="6" required autocomplete="new-password"></label><button class="btn">Criar senha</button><button type="button" class="lnk" data-a="lgNovo">cancelar</button></form>`:`<button class="lnk" data-a="lgNovo">Primeiro acesso? Criar senha</button>`}`:'<p class="muted">Sem conexão com o servidor agora.</p>'}
   <p class="muted" style="border-top:1px solid #E6EBE8;padding-top:12px">Só quer conhecer? Veja a demonstração (não salva na nuvem):</p>
   <div class="demo">
    <button data-a="entrar" data-p="admin"><strong>Super Admin</strong><small>dona da plataforma</small></button>
